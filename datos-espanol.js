@@ -34,7 +34,7 @@ const ES_UNITS = [
   learn:[
    {h:["La m con las vocales","M with the vowels"], p:["Así se escribe: <b>m M</b>. La m con una vocal forma una sílaba. Toca cada sílaba para oírla.","This is how it is written: <b>m M</b>. M with a vowel makes a syllable. Tap each syllable to hear it."], tiles:["ma","me","mi","mo","mu"]},
    {h:["Palabras con m","Words with m"], pics:[["🖐️","mano","hand"],["🏍️","moto","motorbike"],["🗺️","mapa","map"],["🍯","miel","honey"],["🍈","melón","melon"]]},
-   {h:["Leemos","Let's read"], lines:[["Mi mano.","My hand."],["Mi moto.","My motorbike."],["Mi mamá me mima.","My mum spoils me."]]}
+   {h:["Leemos","Let's read"], lines:[["Mi mano.","My hand."],["Mi moto.","My motorbike."],["Amo a mi mamá.","I love my mum."]]}
   ],
   quiz:[
    {q:["Escucha y toca","Listen and tap"], say:"moto", po:[["🏍️","moto","motorbike"],["🗺️","mapa","map"],["🖐️","mano","hand"]]},
