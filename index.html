@@ -258,8 +258,23 @@ body.dev-android .dev-only.android, body.dev-iphone .dev-only.iphone{display:blo
 .f-sol h2{font-size:15pt}
 .f-sol .sol-u{margin-bottom:12px;break-inside:avoid}
 .box{font-family:Arial,sans-serif}
+.f-esp{font-family:"Twemoji Country Flags","Andika","Atkinson Hyperlegible",sans-serif}
+.f-tr{width:100%;border-collapse:collapse}
+.f-tr td{padding:4px 8px;vertical-align:middle;border-bottom:1px dotted #ccc}
+.f-em{font-size:24pt;line-height:1.1}
+.f-em-s{font-size:16pt}
+.f-trace{font-family:"Andika",sans-serif;font-size:28pt;letter-spacing:.08em;color:#fff;-webkit-text-stroke:1.2px #888;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.f-copy-td{width:45%}
+.f-copy{height:42px;border-bottom:1.5px solid #777;background:linear-gradient(to bottom,transparent 49%,#d6d6d6 49%,#d6d6d6 52%,transparent 52%);margin-bottom:6px}
+.f-match-esp td{vertical-align:middle}
+.f-word{font-size:15pt;font-weight:700}
+.f-esp .f-opt{display:inline-block;padding:0 22px 0 18px;font-size:14pt}
+.f-model{font-size:15pt;font-weight:700;margin-top:6px}
 /* Español interactivo: letra Andika, tarjetas de dibujo y de sílaba que se tocan para oír */
-body.esp-on{--font-body:"Andika","Atkinson Hyperlegible","Segoe UI",Verdana,sans-serif}
+/* Banderas: Windows no dibuja los emoji de bandera (salen letras). Esta fuente solo cubre las banderas (unicode-range);
+   paquete country-flag-emoji-polyfill (MIT), gráficos Twemoji (CC-BY 4.0). */
+@font-face{font-family:"Twemoji Country Flags";unicode-range:U+1F1E6-1F1FF,U+1F3F4,U+E0062-E0063,U+E0065,U+E0067,U+E006C,U+E006E,U+E0073-E0074,U+E0077,U+E007F;src:url("https://cdn.jsdelivr.net/npm/country-flag-emoji-polyfill@0.1.8/dist/TwemojiCountryFlags.woff2") format("woff2");font-display:swap}
+body.esp-on{--font-body:"Twemoji Country Flags","Andika","Atkinson Hyperlegible","Segoe UI",Verdana,sans-serif}
 body.esp-on main{font-size:1.06rem}
 .pics{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px;margin-top:10px}
 .pic{display:flex;flex-direction:column;align-items:center;gap:2px;border:2px solid var(--line);background:var(--surface);border-radius:12px;padding:10px 6px;text-align:center;cursor:pointer;color:var(--ink)}
@@ -1461,7 +1476,42 @@ calc:{
 
 /* ---------- Fichas imprimibles ---------- */
 function en(p){ return S.en && p ? `<span class="en" lang="en">${p}</span>` : ""; }
+/* Ficha de Español interactivo: repasar y copiar, unir dibujo y palabra, marcar y copiar una frase.
+   Las preguntas que en pantalla se escuchan («Escucha y toca») las lee en voz alta el docente: la palabra está en el solucionario. */
+function espPics(u){ const seen = {}, out = []; u.learn.forEach(l=>(l.pics||[]).forEach(p=>{ if (!seen[p[1]]){ seen[p[1]] = 1; out.push(p); } })); return out.slice(0, 6); }
+function espLines(u){ const l = u.learn.find(x=>x.lines); return l ? l.lines.slice(0, 2) : []; }
+function fichaESP(u){
+  const C = COURSES[u.c], lab = unitLabel(u);
+  let n = 1;
+  let h = `<section class="ficha f-esp"><div class="f-head"><div><p class="f-eyebrow">Aula Digital EIPA · ${C.t[0]} · ${B[u.b][0]} · ${lab[0]}</p><h2>${u.ic ? u.ic+" " : ""}${u.t[0]}</h2>${en(u.t[1])}</div><div class="f-id"><p>Nombre: ______________________</p><p>Fecha: _____________</p></div></div>`;
+  const tr = u.trace || espPics(u).slice(0, 4).map(p=>[p[0], p[1]]);
+  h += `<h3>${n++}. Repasa y copia.${en("Trace and copy.")}</h3><table class="f-tr">${tr.map(t=>`<tr><td class="f-em">${t[0]}</td><td><span class="f-trace">${t[1]}</span></td><td class="f-copy-td"><div class="f-copy"></div></td></tr>`).join("")}</table>`;
+  const pics = espPics(u), psh = shuffle(pics, u.id+"m");
+  if (pics.length){
+    h += `<h3>${n++}. Une el dibujo con la palabra. Escribe la letra.${en("Match the picture with the word. Write the letter.")}</h3><table class="f-match f-match-esp">`;
+    pics.forEach((p,i)=>{ const w = psh[i][0]; h += `<tr><td>____ ${i+1}. <span class="f-em">${p[0]}</span></td><td><b>${LETTERS[i]}.</b> <span class="f-word">${w[1]}</span></td></tr>`; });
+    h += `</table>`; }
+  h += `<h3>${n++}. Marca la respuesta.${en("Tick the answer.")}</h3>`;
+  u.quiz.forEach((q,qi)=>{ const isPic = !!q.po, opts = shuffle(q.po || q.o, u.id+"q"+qi);
+    const ask = q.say ? ["👂 Escucha a tu docente y marca.","Listen to your teacher and tick."] : q.q;
+    h += `<div class="f-q"><p><b>${qi+1}.</b> ${ask[0]}${en(ask[1])}${q.pic ? ` <span class="f-em">${q.pic}</span>` : ""}</p>${opts.map(([o])=>`<span class="f-opt"><span class="box">☐</span> ${isPic ? `<span class="f-em-s">${o[0]}</span> ${o[1]}` : o[0]}</span>`).join("")}</div>`; });
+  const ln = espLines(u);
+  if (ln.length) h += `<h3>${n}. Lee y copia la frase.${en("Read and copy the sentence.")}</h3>${ln.map(x=>`<p class="f-model">${x[0]}${en(x[1])}</p><div class="f-copy"></div>`).join("")}`;
+  else h += `<h3>${n}. Escribe tu nombre.${en("Write your name.")}</h3><div class="f-copy"></div><div class="f-copy"></div>`;
+  return h + `</section>`;
+}
+function solESP(u){
+  const lab = unitLabel(u); let n = 2;
+  let h = `<div class="sol-u"><h3>${COURSES[u.c].t[0]} · ${B[u.b][0]} · ${lab[0]}. ${u.t[0]}</h3>`;
+  const pics = espPics(u);
+  if (pics.length){ const psh = shuffle(pics, u.id+"m"), pos = {}; psh.forEach(([w,oi],i)=>{ pos[oi] = LETTERS[i]; });
+    h += `<p><b>${n++}.</b> ${pics.map((p,i)=>`${i+1}-${pos[i]}`).join(" · ")}</p>`; }
+  h += `<p><b>${n}.</b> ${u.quiz.map((q,qi)=>{ const opts = shuffle(q.po || q.o, u.id+"q"+qi), k = opts.findIndex(([,oi])=>oi===0), ok = q.po ? q.po[0][1] : q.o[0][0];
+    return `${qi+1}: ${q.say ? `di «${q.say}» → ` : ""}${ok} (opción ${k+1})`; }).join(" · ")}</p>`;
+  return h + `</div>`;
+}
 function fichaHTML(u){
+  if (u.c==="esp") return fichaESP(u);
   const C = COURSES[u.c], lab = unitLabel(u);
   let n = 1;
   let h = `<section class="ficha"><div class="f-head"><div><p class="f-eyebrow">Aula Digital EIPA · ${C.t[0]} · ${B[u.b][0]} · ${lab[0]}</p><h2>${u.t[0]}</h2>${en(u.t[1])}</div><div class="f-id"><p>Nombre: ______________________</p><p>Fecha: _____________</p></div></div>`;
@@ -1479,6 +1529,7 @@ function fichaHTML(u){
   return h;
 }
 function solHTML(u){
+  if (u.c==="esp") return solESP(u);
   const lab = unitLabel(u); let n = 1;
   let h = `<div class="sol-u"><h3>${COURSES[u.c].t[0]} · ${B[u.b][0].split(":")[0]} · ${lab[0]}. ${u.t[0]}</h3>`;
   if (u.words && u.words.length){ const wsh = shuffle(u.words, u.id+"w"), pos = {}; wsh.forEach(([w,oi],i)=>{ pos[oi] = LETTERS[i]; });
