@@ -1,0 +1,306 @@
+/* Español interactivo · Aula Digital EIPA
+   Para empezar a leer, escribir y hablar en español (alfabetización y primeros pasos, pre-A1 → A1).
+   Bloque L: Leer y escribir (vocales y consonantes, en el orden de las fichas de iniciación a la lectura).
+   Bloque H: Hablar y entender (español para el día a día).
+   Formato como en los demás cursos: textos en pares [español, inglés]; en las preguntas, la primera opción es la correcta
+   (se barajan al mostrarlas). Además:
+   - learn: pics [[emoji, palabra, inglés]] (tarjetas que se tocan para oír), tiles ["ma", …] (sílabas), lines [[frase, inglés]].
+   - quiz: say "texto que se oye", pic "emoji grande en el enunciado", po [[emoji, palabra, inglés]] (opciones con dibujo).
+   - trace [[emoji, palabra]]: palabras para repasar con trazo punteado en la ficha impresa.
+   Trato de tú. Nada infantil: contextos de la vida diaria en Gran Canaria. */
+const ES_UNITS = [
+/* ======================= L · LEER Y ESCRIBIR ======================= */
+{ id:"el1", c:"esp", b:"L", ic:"🅰️", t:["Las vocales","The vowels"],
+  goal:["Reconocer, oír y escribir las cinco vocales: a, e, i, o, u.","Recognise, hear and write the five vowels: a, e, i, o, u."],
+  learn:[
+   {h:["Las cinco vocales","The five vowels"], p:["En español hay cinco vocales: <b>a e i o u</b>. Siempre suenan igual. Toca cada una para oírla.","Spanish has five vowels: <b>a e i o u</b>. They always sound the same. Tap each one to hear it."], tiles:["a","e","i","o","u"]},
+   {h:["Mayúsculas y minúsculas","Capital and small letters"], p:["Cada letra tiene dos formas: <b>A a · E e · I i · O o · U u</b>. La mayúscula va al principio del nombre: <b>Ana</b>.","Each letter has two forms: <b>A a · E e · I i · O o · U u</b>. The capital goes at the start of a name: <b>Ana</b>."], tiles:["A","E","I","O","U"]},
+   {h:["Palabras que empiezan por vocal","Words that start with a vowel"], pics:[["✈️","avión","plane"],["💶","euro","euro"],["🏝️","isla","island"],["👁️","ojo","eye"],["🍇","uva","grape"]]}
+  ],
+  quiz:[
+   {q:["Escucha y toca","Listen and tap"], say:"avión", po:[["✈️","avión","plane"],["🍇","uva","grape"],["👁️","ojo","eye"]]},
+   {q:["Escucha y toca","Listen and tap"], say:"uva", po:[["🍇","uva","grape"],["🏝️","isla","island"],["💶","euro","euro"]]},
+   {q:["¿Qué palabra empieza por e?","Which word starts with e?"], po:[["💶","euro","euro"],["🍇","uva","grape"],["✈️","avión","plane"]]},
+   {q:["¿Con qué letra empieza?","Which letter does it start with?"], pic:"👁️", o:[["o"],["e"],["i"]]},
+   {q:["¿Con qué letra empieza?","Which letter does it start with?"], pic:"🏝️", o:[["i"],["a"],["u"]]},
+   {q:["Escucha y toca la letra","Listen and tap the letter"], say:"e", o:[["e"],["a"],["o"]]},
+   {q:["Escucha y toca la letra","Listen and tap the letter"], say:"u", o:[["u"],["i"],["o"]]}
+  ],
+  practice:[["Di las vocales en voz alta con un compañero.","Say the vowels aloud with a classmate."],["Escribe las vocales en tu cuaderno: a e i o u.","Write the vowels in your notebook: a e i o u."],["Busca en la calle un cartel con la letra a.","Find a sign in the street with the letter a."]],
+  trace:[["👁️","ojo"],["🍇","uva"],["🏝️","isla"],["💶","euro"]]
+},
+{ id:"el2", c:"esp", b:"L", ic:"Ⓜ️", t:["La letra m","The letter m"],
+  goal:["Leer y escribir ma, me, mi, mo, mu y palabras con m.","Read and write ma, me, mi, mo, mu and words with m."],
+  learn:[
+   {h:["La m con las vocales","M with the vowels"], p:["Así se escribe: <b>m M</b>. La m con una vocal forma una sílaba. Toca cada sílaba para oírla.","This is how it is written: <b>m M</b>. M with a vowel makes a syllable. Tap each syllable to hear it."], tiles:["ma","me","mi","mo","mu"]},
+   {h:["Palabras con m","Words with m"], pics:[["🖐️","mano","hand"],["🏍️","moto","motorbike"],["🗺️","mapa","map"],["🍯","miel","honey"],["🍈","melón","melon"]]},
+   {h:["Leemos","Let's read"], lines:[["Mi mano.","My hand."],["Mi moto.","My motorbike."],["Mi mamá me mima.","My mum spoils me."]]}
+  ],
+  quiz:[
+   {q:["Escucha y toca","Listen and tap"], say:"moto", po:[["🏍️","moto","motorbike"],["🗺️","mapa","map"],["🖐️","mano","hand"]]},
+   {q:["Escucha y toca","Listen and tap"], say:"mano", po:[["🖐️","mano","hand"],["🍯","miel","honey"],["🏍️","moto","motorbike"]]},
+   {q:["Completa: _pa","Complete: _pa"], pic:"🗺️", o:[["ma"],["mo"],["mu"]]},
+   {q:["Completa: _el","Complete: _el"], pic:"🍯", o:[["mi"],["ma"],["me"]]},
+   {q:["Completa: _no","Complete: _no"], pic:"🖐️", o:[["ma"],["mo"],["me"]]},
+   {q:["Escucha y toca la sílaba","Listen and tap the syllable"], say:"mu", o:[["mu"],["ma"],["mi"]]},
+   {q:["¿Qué palabra empieza por m?","Which word starts with m?"], po:[["🏍️","moto","motorbike"],["🍇","uva","grape"],["👁️","ojo","eye"]]}
+  ],
+  practice:[["Lee en voz alta: ma, me, mi, mo, mu.","Read aloud: ma, me, mi, mo, mu."],["Escribe tres palabras con m en tu cuaderno.","Write three words with m in your notebook."]],
+  trace:[["🖐️","mano"],["🏍️","moto"],["🗺️","mapa"],["🍯","miel"]]
+},
+{ id:"el3", c:"esp", b:"L", ic:"🥔", t:["La letra p","The letter p"],
+  goal:["Leer y escribir pa, pe, pi, po, pu y palabras con p.","Read and write pa, pe, pi, po, pu and words with p."],
+  learn:[
+   {h:["La p con las vocales","P with the vowels"], p:["Así se escribe: <b>p P</b>. Toca cada sílaba para oírla.","This is how it is written: <b>p P</b>. Tap each syllable to hear it."], tiles:["pa","pe","pi","po","pu"]},
+   {h:["Palabras con p","Words with p"], pics:[["🥔","papa","potato"],["🍐","pera","pear"],["🦶","pie","foot"],["🍗","pollo","chicken"],["🚪","puerta","door"],["🥖","pan","bread"]]},
+   {h:["Leemos","Let's read"], p:["En Canarias, la patata se llama <b>papa</b>. Ojo: <b>papá</b> (con tilde) es el padre.","In the Canary Islands, a potato is called <b>papa</b>. Careful: <b>papá</b> (with an accent) is dad."], lines:[["Papá pela la papa.","Dad peels the potato."],["Pan y pera.","Bread and a pear."],["Mi pie.","My foot."]]}
+  ],
+  quiz:[
+   {q:["Escucha y toca","Listen and tap"], say:"pera", po:[["🍐","pera","pear"],["🥔","papa","potato"],["🥖","pan","bread"]]},
+   {q:["Escucha y toca","Listen and tap"], say:"puerta", po:[["🚪","puerta","door"],["🦶","pie","foot"],["🍗","pollo","chicken"]]},
+   {q:["Completa: _pa","Complete: _pa"], pic:"🥔", o:[["pa"],["po"],["pe"]]},
+   {q:["Completa: _e","Complete: _e"], pic:"🦶", o:[["pi"],["pa"],["pu"]]},
+   {q:["Completa: _llo","Complete: _llo"], pic:"🍗", o:[["po"],["pa"],["pe"]]},
+   {q:["Escucha y toca la sílaba","Listen and tap the syllable"], say:"pe", o:[["pe"],["pa"],["pu"]]},
+   {q:["¿Qué palabra empieza por p?","Which word starts with p?"], po:[["🥖","pan","bread"],["🍯","miel","honey"],["🏝️","isla","island"]]}
+  ],
+  practice:[["Lee en voz alta: pa, pe, pi, po, pu.","Read aloud: pa, pe, pi, po, pu."],["Busca en el supermercado dos productos con p.","Find two products with p in the supermarket."]],
+  trace:[["🥔","papa"],["🦶","pie"],["🥖","pan"],["🍐","pera"]]
+},
+{ id:"el4", c:"esp", b:"L", ic:"🌙", t:["La letra l","The letter l"],
+  goal:["Leer y escribir la, le, li, lo, lu y palabras con l.","Read and write la, le, li, lo, lu and words with l."],
+  learn:[
+   {h:["La l con las vocales","L with the vowels"], p:["Así se escribe: <b>l L</b>. Toca cada sílaba para oírla.","This is how it is written: <b>l L</b>. Tap each syllable to hear it."], tiles:["la","le","li","lo","lu"]},
+   {h:["Palabras con l","Words with l"], pics:[["🌙","luna","moon"],["🥛","leche","milk"],["🍋","limón","lemon"],["📚","libro","book"],["💡","luz","light"]]},
+   {h:["Leemos","Let's read"], lines:[["La luna.","The moon."],["Leche y limón.","Milk and lemon."],["Mi libro.","My book."]]}
+  ],
+  quiz:[
+   {q:["Escucha y toca","Listen and tap"], say:"leche", po:[["🥛","leche","milk"],["🍋","limón","lemon"],["🌙","luna","moon"]]},
+   {q:["Escucha y toca","Listen and tap"], say:"libro", po:[["📚","libro","book"],["💡","luz","light"],["🥛","leche","milk"]]},
+   {q:["Completa: _na","Complete: _na"], pic:"🌙", o:[["lu"],["la"],["li"]]},
+   {q:["Completa: _món","Complete: _món"], pic:"🍋", o:[["li"],["le"],["lo"]]},
+   {q:["Completa: _z","Complete: _z"], pic:"💡", o:[["lu"],["la"],["le"]]},
+   {q:["Escucha y toca la sílaba","Listen and tap the syllable"], say:"lo", o:[["lo"],["la"],["li"]]},
+   {q:["¿Qué palabra empieza por l?","Which word starts with l?"], po:[["🍋","limón","lemon"],["🍐","pera","pear"],["🏍️","moto","motorbike"]]}
+  ],
+  practice:[["Lee en voz alta: la, le, li, lo, lu.","Read aloud: la, le, li, lo, lu."],["Escribe tu lista: leche, limón, pan.","Write your list: milk, lemon, bread."]],
+  trace:[["🌙","luna"],["🥛","leche"],["📚","libro"],["🍋","limón"]]
+},
+{ id:"el5", c:"esp", b:"L", ic:"☀️", t:["La letra s","The letter s"],
+  goal:["Leer y escribir sa, se, si, so, su y palabras con s.","Read and write sa, se, si, so, su and words with s."],
+  learn:[
+   {h:["La s con las vocales","S with the vowels"], p:["Así se escribe: <b>s S</b>. Toca cada sílaba para oírla.","This is how it is written: <b>s S</b>. Tap each syllable to hear it."], tiles:["sa","se","si","so","su"]},
+   {h:["Palabras con s","Words with s"], pics:[["☀️","sol","sun"],["🧂","sal","salt"],["🍲","sopa","soup"],["🪑","silla","chair"],["🛋️","sofá","sofa"],["🍉","sandía","watermelon"]]},
+   {h:["Leemos","Let's read"], lines:[["Sopa con sal.","Soup with salt."],["Sale el sol.","The sun comes out."],["Mi silla.","My chair."]]}
+  ],
+  quiz:[
+   {q:["Escucha y toca","Listen and tap"], say:"sopa", po:[["🍲","sopa","soup"],["🧂","sal","salt"],["☀️","sol","sun"]]},
+   {q:["Escucha y toca","Listen and tap"], say:"silla", po:[["🪑","silla","chair"],["🛋️","sofá","sofa"],["🍉","sandía","watermelon"]]},
+   {q:["Completa: _l","Complete: _l"], pic:"☀️", o:[["so"],["sa"],["su"]]},
+   {q:["Completa: _fá","Complete: _fá"], pic:"🛋️", o:[["so"],["se"],["sa"]]},
+   {q:["Completa: _ndía","Complete: _ndía"], pic:"🍉", o:[["sa"],["se"],["si"]]},
+   {q:["Escucha y toca la sílaba","Listen and tap the syllable"], say:"su", o:[["su"],["so"],["si"]]},
+   {q:["¿Qué palabra empieza por s?","Which word starts with s?"], po:[["🧂","sal","salt"],["🥛","leche","milk"],["🦶","pie","foot"]]}
+  ],
+  practice:[["Lee en voz alta: sa, se, si, so, su.","Read aloud: sa, se, si, so, su."],["Escribe tres cosas de tu casa con s.","Write three things in your home with s."]],
+  trace:[["☀️","sol"],["🧂","sal"],["🍲","sopa"],["🪑","silla"]]
+},
+{ id:"el6", c:"esp", b:"L", ic:"🍅", t:["La letra t","The letter t"],
+  goal:["Leer y escribir ta, te, ti, to, tu y palabras con t.","Read and write ta, te, ti, to, tu and words with t."],
+  learn:[
+   {h:["La t con las vocales","T with the vowels"], p:["Así se escribe: <b>t T</b>. Toca cada sílaba para oírla.","This is how it is written: <b>t T</b>. Tap each syllable to hear it."], tiles:["ta","te","ti","to","tu"]},
+   {h:["Palabras con t","Words with t"], pics:[["🍅","tomate","tomato"],["☕","taza","cup"],["📞","teléfono","phone"],["🚕","taxi","taxi"],["🍵","té","tea"]]},
+   {h:["Leemos","Let's read"], lines:[["Un té en la taza.","A tea in the cup."],["Tomate y pan.","Tomato and bread."],["Mi teléfono.","My phone."]]}
+  ],
+  quiz:[
+   {q:["Escucha y toca","Listen and tap"], say:"taxi", po:[["🚕","taxi","taxi"],["📞","teléfono","phone"],["🍅","tomate","tomato"]]},
+   {q:["Escucha y toca","Listen and tap"], say:"tomate", po:[["🍅","tomate","tomato"],["☕","taza","cup"],["🍵","té","tea"]]},
+   {q:["Completa: _za","Complete: _za"], pic:"☕", o:[["ta"],["to"],["te"]]},
+   {q:["Completa: _léfono","Complete: _léfono"], pic:"📞", o:[["te"],["ti"],["ta"]]},
+   {q:["Completa: _mate","Complete: _mate"], pic:"🍅", o:[["to"],["ta"],["tu"]]},
+   {q:["Escucha y toca la sílaba","Listen and tap the syllable"], say:"ti", o:[["ti"],["te"],["tu"]]},
+   {q:["¿Qué palabra empieza por t?","Which word starts with t?"], po:[["🚕","taxi","taxi"],["🍲","sopa","soup"],["🌙","luna","moon"]]}
+  ],
+  practice:[["Lee en voz alta: ta, te, ti, to, tu.","Read aloud: ta, te, ti, to, tu."],["Busca la palabra «taxi» en la calle o en una parada.","Find the word «taxi» in the street or at a stop."]],
+  trace:[["🍵","té"],["☕","taza"],["🚕","taxi"],["🍅","tomate"]]
+},
+{ id:"el7", c:"esp", b:"L", ic:"☁️", t:["La letra n","The letter n"],
+  goal:["Leer y escribir na, ne, ni, no, nu y palabras con n.","Read and write na, ne, ni, no, nu and words with n."],
+  learn:[
+   {h:["La n con las vocales","N with the vowels"], p:["Así se escribe: <b>n N</b>. Toca cada sílaba para oírla.","This is how it is written: <b>n N</b>. Tap each syllable to hear it."], tiles:["na","ne","ni","no","nu"]},
+   {h:["Palabras con n","Words with n"], pics:[["👃","nariz","nose"],["☁️","nube","cloud"],["🍊","naranja","orange"],["🌃","noche","night"],["❄️","nieve","snow"]]},
+   {h:["Leemos","Let's read"], lines:[["Mi nariz.","My nose."],["Una naranja.","An orange."],["Es de noche.","It is night."]]}
+  ],
+  quiz:[
+   {q:["Escucha y toca","Listen and tap"], say:"nube", po:[["☁️","nube","cloud"],["🍊","naranja","orange"],["👃","nariz","nose"]]},
+   {q:["Escucha y toca","Listen and tap"], say:"noche", po:[["🌃","noche","night"],["❄️","nieve","snow"],["☁️","nube","cloud"]]},
+   {q:["Completa: _riz","Complete: _riz"], pic:"👃", o:[["na"],["no"],["ne"]]},
+   {q:["Completa: _be","Complete: _be"], pic:"☁️", o:[["nu"],["ni"],["na"]]},
+   {q:["Completa: _eve","Complete: _eve"], pic:"❄️", o:[["ni"],["nu"],["no"]]},
+   {q:["Escucha y toca la sílaba","Listen and tap the syllable"], say:"ne", o:[["ne"],["na"],["nu"]]},
+   {q:["¿Qué palabra empieza por n?","Which word starts with n?"], po:[["🍊","naranja","orange"],["☕","taza","cup"],["🪑","silla","chair"]]}
+  ],
+  practice:[["Lee en voz alta: na, ne, ni, no, nu.","Read aloud: na, ne, ni, no, nu."],["Escribe tu nombre y rodea las letras que ya conoces.","Write your name and circle the letters you already know."]],
+  trace:[["☁️","nube"],["👃","nariz"],["🌃","noche"],["🍊","naranja"]]
+},
+{ id:"el8", c:"esp", b:"L", ic:"🎲", t:["La letra d","The letter d"],
+  goal:["Leer y escribir da, de, di, do, du y palabras con d.","Read and write da, de, di, do, du and words with d."],
+  learn:[
+   {h:["La d con las vocales","D with the vowels"], p:["Así se escribe: <b>d D</b>. Toca cada sílaba para oírla.","This is how it is written: <b>d D</b>. Tap each syllable to hear it."], tiles:["da","de","di","do","du"]},
+   {h:["Palabras con d","Words with d"], pics:[["💰","dinero","money"],["🦷","diente","tooth"],["☝️","dedo","finger"],["2️⃣","dos","two"],["🎲","dado","dice"]]},
+   {h:["Leemos","Let's read"], lines:[["Dos dedos.","Two fingers."],["Mi dinero.","My money."],["Me duele el diente.","My tooth hurts."]]}
+  ],
+  quiz:[
+   {q:["Escucha y toca","Listen and tap"], say:"dinero", po:[["💰","dinero","money"],["🦷","diente","tooth"],["🎲","dado","dice"]]},
+   {q:["Escucha y toca","Listen and tap"], say:"dedo", po:[["☝️","dedo","finger"],["2️⃣","dos","two"],["💰","dinero","money"]]},
+   {q:["Completa: _do","Complete: _do"], pic:"🎲", o:[["da"],["de"],["du"]]},
+   {q:["Completa: _ente","Complete: _ente"], pic:"🦷", o:[["di"],["da"],["do"]]},
+   {q:["Completa: _s","Complete: _s"], pic:"2️⃣", o:[["do"],["da"],["de"]]},
+   {q:["Escucha y toca la sílaba","Listen and tap the syllable"], say:"du", o:[["du"],["da"],["di"]]},
+   {q:["¿Qué palabra empieza por d?","Which word starts with d?"], po:[["💰","dinero","money"],["☁️","nube","cloud"],["🚕","taxi","taxi"]]}
+  ],
+  practice:[["Lee en voz alta: da, de, di, do, du.","Read aloud: da, de, di, do, du."],["Cuenta tu dinero y di cuánto tienes.","Count your money and say how much you have."]],
+  trace:[["☝️","dedo"],["2️⃣","dos"],["🎲","dado"],["💰","dinero"]]
+},
+/* ======================= H · HABLAR Y ENTENDER ======================= */
+{ id:"eh1", c:"esp", b:"H", ic:"👋", t:["¡Hola! Saludos","Hello! Greetings"],
+  goal:["Saludar y despedirte a cualquier hora del día.","Say hello and goodbye at any time of day."],
+  learn:[
+   {h:["Saludar y despedirse","Hello and goodbye"], p:["Toca cada dibujo para oír cómo se dice.","Tap each picture to hear how to say it."], pics:[["👋","¡Hola!","Hello!"],["🌅","Buenos días","Good morning"],["🌇","Buenas tardes","Good afternoon"],["🌙","Buenas noches","Good evening / Good night"],["🙏","Gracias","Thank you"],["🚶","Adiós","Goodbye"]]},
+   {h:["Una conversación corta","A short conversation"], lines:[["¡Hola! ¿Qué tal?","Hi! How are you?"],["Bien, gracias. ¿Y tú?","Fine, thanks. And you?"],["Muy bien.","Very well."],["Hasta mañana.","See you tomorrow."]], tip:["Por la mañana: buenos días. Después de comer: buenas tardes. Por la noche: buenas noches.","In the morning: buenos días. After lunch: buenas tardes. At night: buenas noches."]}
+  ],
+  quiz:[
+   {q:["Escucha y toca","Listen and tap"], say:"buenas noches", po:[["🌙","Buenas noches","Good night"],["🌅","Buenos días","Good morning"],["🙏","Gracias","Thank you"]]},
+   {q:["Escucha y toca","Listen and tap"], say:"gracias", po:[["🙏","Gracias","Thank you"],["👋","¡Hola!","Hello!"],["🚶","Adiós","Goodbye"]]},
+   {q:["Escucha y toca","Listen and tap"], say:"hola", po:[["👋","¡Hola!","Hello!"],["🚶","Adiós","Goodbye"],["🌇","Buenas tardes","Good afternoon"]]},
+   {q:["Son las 9 de la mañana. Dices…","It's 9 in the morning. You say…"], pic:"🌅", o:[["Buenos días","Good morning"],["Buenas noches","Good night"],["Adiós","Goodbye"]]},
+   {q:["—¿Qué tal? —…","—How are you? —…"], o:[["Bien, gracias.","Fine, thanks."],["Me llamo Ana.","My name is Ana."],["Adiós.","Goodbye."]]},
+   {q:["Te vas a casa. Dices…","You are going home. You say…"], pic:"🚶", o:[["Hasta mañana","See you tomorrow"],["Hola","Hello"],["Buenos días","Good morning"]]}
+  ],
+  practice:[["Saluda a tres compañeros: «¡Hola! ¿Qué tal?».","Greet three classmates: «Hi! How are you?»."],["Al salir, di «Hasta mañana» a tu docente.","When you leave, say «See you tomorrow» to your teacher."]],
+  trace:[["👋","hola"],["🙏","gracias"],["🚶","adiós"]]
+},
+{ id:"eh2", c:"esp", b:"H", ic:"🙋", t:["Me llamo… Soy de…","My name is… I'm from…"],
+  goal:["Decir tu nombre, tu país y dónde vives, y preguntarlo.","Say your name, your country and where you live, and ask about them."],
+  learn:[
+   {h:["Me presento","Introducing myself"], pics:[["🙋","Me llamo…","My name is…"],["🌍","Soy de…","I'm from…"],["🏠","Vivo en…","I live in…"],["🗣️","Hablo…","I speak…"]]},
+   {h:["Países","Countries"], pics:[["🇪🇸","España","Spain"],["🇳🇬","Nigeria","Nigeria"],["🇬🇲","Gambia","The Gambia"],["🇸🇳","Senegal","Senegal"],["🇲🇱","Malí","Mali"],["🇲🇦","Marruecos","Morocco"]]},
+   {h:["Preguntas y respuestas","Questions and answers"], lines:[["¿Cómo te llamas?","What's your name?"],["Me llamo Ana.","My name is Ana."],["¿De dónde eres?","Where are you from?"],["Soy de Senegal.","I'm from Senegal."],["Vivo en Las Palmas.","I live in Las Palmas."]]}
+  ],
+  quiz:[
+   {q:["—¿Cómo te llamas? —…","—What's your name? —…"], o:[["Me llamo Kofi.","My name is Kofi."],["Soy de Gambia.","I'm from The Gambia."],["Vivo en Las Palmas.","I live in Las Palmas."]]},
+   {q:["—¿De dónde eres? —…","—Where are you from? —…"], o:[["Soy de Nigeria.","I'm from Nigeria."],["Me llamo Rosa.","My name is Rosa."],["Muy bien.","Very well."]]},
+   {q:["Escucha y toca","Listen and tap"], say:"Soy de Marruecos", po:[["🇲🇦","Marruecos","Morocco"],["🇸🇳","Senegal","Senegal"],["🇪🇸","España","Spain"]]},
+   {q:["Escucha y toca","Listen and tap"], say:"Vivo en Las Palmas", po:[["🏠","Vivo en Las Palmas","I live in Las Palmas"],["🌍","Soy de Malí","I'm from Mali"],["🙋","Me llamo Luis","My name is Luis"]]},
+   {q:["—¿Dónde vives? —…","—Where do you live? —…"], o:[["Vivo en Schamann.","I live in Schamann."],["Soy de Ghana.","I'm from Ghana."],["Hasta mañana.","See you tomorrow."]]},
+   {q:["—¿Qué idiomas hablas? —…","—Which languages do you speak? —…"], o:[["Hablo inglés y un poco de español.","I speak English and a little Spanish."],["Me llamo Fátima.","My name is Fátima."],["Bien, gracias.","Fine, thanks."]]}
+  ],
+  practice:[["Preséntate a un compañero: nombre, país y dónde vives.","Introduce yourself to a classmate: name, country and where you live."],["Escribe tu nombre y tu país en el cuaderno.","Write your name and your country in your notebook."]],
+  trace:[["🙋","me llamo"],["🌍","soy de"],["🏠","vivo en"]]
+},
+{ id:"eh3", c:"esp", b:"H", ic:"🔢", t:["Los números del 0 al 20","Numbers 0 to 20"],
+  goal:["Decir y entender los números hasta el 20: precios, edad y teléfono.","Say and understand numbers up to 20: prices, age and phone numbers."],
+  learn:[
+   {h:["Del 1 al 10","1 to 10"], pics:[["1️⃣","uno","one"],["2️⃣","dos","two"],["3️⃣","tres","three"],["4️⃣","cuatro","four"],["5️⃣","cinco","five"],["6️⃣","seis","six"],["7️⃣","siete","seven"],["8️⃣","ocho","eight"],["9️⃣","nueve","nine"],["🔟","diez","ten"]]},
+   {h:["Del 11 al 20","11 to 20"], p:["11 once · 12 doce · 13 trece · 14 catorce · 15 quince · 16 dieciséis · 17 diecisiete · 18 dieciocho · 19 diecinueve · 20 veinte. Y el <b>0 es cero</b>.","11 once · 12 doce · 13 trece · 14 catorce · 15 quince · 16 dieciséis · 17 diecisiete · 18 dieciocho · 19 diecinueve · 20 veinte. And <b>0 is cero</b>."], tiles:["cero","once","doce","trece","catorce","quince","dieciséis","diecisiete","dieciocho","diecinueve","veinte"]},
+   {h:["Con números","Using numbers"], lines:[["Son cinco euros.","It's five euros."],["Tengo dos hijos.","I have two children."],["¿Cuántos años tienes? Tengo veinte años.","How old are you? I'm twenty."]]}
+  ],
+  quiz:[
+   {q:["Escucha y toca","Listen and tap"], say:"tres", po:[["3️⃣","tres","three"],["8️⃣","ocho","eight"],["6️⃣","seis","six"]]},
+   {q:["Escucha y toca","Listen and tap"], say:"diez", po:[["🔟","diez","ten"],["2️⃣","dos","two"],["7️⃣","siete","seven"]]},
+   {q:["Escucha y elige el número","Listen and choose the number"], say:"quince", o:[["15"],["50"],["5"]]},
+   {q:["Escucha y elige el número","Listen and choose the number"], say:"doce", o:[["12"],["2"],["20"]]},
+   {q:["2 + 3 = …","2 + 3 = …"], o:[["cinco","five"],["seis","six"],["cuatro","four"]]},
+   {q:["¿Cuántos euros hay?","How many euros are there?"], pic:"💶💶💶💶", o:[["cuatro","four"],["tres","three"],["cinco","five"]]}
+  ],
+  practice:[["Di tu número de teléfono en español a un compañero.","Say your phone number in Spanish to a classmate."],["Cuenta en voz alta del 0 al 20.","Count aloud from 0 to 20."]],
+  trace:[["1️⃣","uno"],["2️⃣","dos"],["3️⃣","tres"],["🔟","diez"]]
+},
+{ id:"eh4", c:"esp", b:"H", ic:"👕", t:["Los colores y la ropa","Colours and clothes"],
+  goal:["Nombrar colores y prendas de ropa y preguntar un precio.","Name colours and clothes and ask a price."],
+  learn:[
+   {h:["Los colores","Colours"], pics:[["🔴","rojo","red"],["🔵","azul","blue"],["🟢","verde","green"],["🟡","amarillo","yellow"],["⚫","negro","black"],["⚪","blanco","white"]]},
+   {h:["La ropa","Clothes"], pics:[["👕","camiseta","T-shirt"],["👖","pantalón","trousers"],["👟","zapatillas","trainers"],["🧥","chaqueta","jacket"],["👗","vestido","dress"],["🧦","calcetines","socks"]]},
+   {h:["En la tienda","In the shop"], lines:[["Una camiseta roja.","A red T-shirt."],["Un pantalón azul.","Blue trousers."],["¿Cuánto cuesta? Diez euros.","How much is it? Ten euros."]]}
+  ],
+  quiz:[
+   {q:["Escucha y toca","Listen and tap"], say:"verde", po:[["🟢","verde","green"],["🔴","rojo","red"],["🔵","azul","blue"]]},
+   {q:["Escucha y toca","Listen and tap"], say:"zapatillas", po:[["👟","zapatillas","trainers"],["👕","camiseta","T-shirt"],["🧥","chaqueta","jacket"]]},
+   {q:["Escucha y toca","Listen and tap"], say:"pantalón", po:[["👖","pantalón","trousers"],["👗","vestido","dress"],["🧦","calcetines","socks"]]},
+   {q:["¿De qué color es?","What colour is it?"], pic:"⚫", o:[["negro","black"],["blanco","white"],["amarillo","yellow"]]},
+   {q:["¿De qué color es el limón?","What colour is the lemon?"], pic:"🍋", o:[["amarillo","yellow"],["azul","blue"],["negro","black"]]},
+   {q:["«¿Cuánto cuesta?» es para preguntar…","«¿Cuánto cuesta?» is for asking…"], o:[["el precio","the price"],["el color","the colour"],["el nombre","the name"]]}
+  ],
+  practice:[["Di el color de tu ropa de hoy: «Mi camiseta es…».","Say the colour of your clothes today: «My T-shirt is…»."],["Pregunta un precio en una tienda: «¿Cuánto cuesta?».","Ask a price in a shop: «How much is it?»."]],
+  trace:[["🔴","rojo"],["🔵","azul"],["👕","camiseta"],["👖","pantalón"]]
+},
+{ id:"eh5", c:"esp", b:"H", ic:"👨‍👩‍👧", t:["La familia","The family"],
+  goal:["Hablar de tu familia: quién es quién y cuántos hijos o hermanos tienes.","Talk about your family: who is who and how many children or siblings you have."],
+  learn:[
+   {h:["Mi familia","My family"], pics:[["👩","madre","mother"],["👨","padre","father"],["👦","hijo","son"],["👧","hija","daughter"],["🧑‍🤝‍🧑","hermanos","brothers and sisters"],["👵","abuela","grandmother"]]},
+   {h:["Hablamos de la familia","Talking about the family"], lines:[["Tengo dos hijos.","I have two children."],["Mi madre vive en Nigeria.","My mother lives in Nigeria."],["Mi hija se llama Ana.","My daughter's name is Ana."],["¿Tienes hijos? Sí, tengo una hija.","Do you have children? Yes, I have a daughter."]], tip:["Mi madre y mi padre son <b>mis padres</b>. Mis hijos y mis hijas son <b>mis hijos</b>.","My mother and my father are <b>mis padres</b>. My sons and daughters are <b>mis hijos</b>."]}
+  ],
+  quiz:[
+   {q:["Escucha y toca","Listen and tap"], say:"padre", po:[["👨","padre","father"],["👩","madre","mother"],["👵","abuela","grandmother"]]},
+   {q:["Escucha y toca","Listen and tap"], say:"hija", po:[["👧","hija","daughter"],["👦","hijo","son"],["👵","abuela","grandmother"]]},
+   {q:["La madre de mi madre es mi…","My mother's mother is my…"], o:[["abuela","grandmother"],["hermana","sister"],["hija","daughter"]]},
+   {q:["—¿Tienes hijos? —…","—Do you have children? —…"], o:[["Sí, tengo dos.","Yes, I have two."],["Soy de Senegal.","I'm from Senegal."],["Buenas tardes.","Good afternoon."]]},
+   {q:["Es mi…","He is my…"], pic:"👦", o:[["hijo","son"],["madre","mother"],["abuela","grandmother"]]},
+   {q:["Mi madre y mi padre son mis…","My mother and father are my…"], o:[["padres","parents"],["hijos","children"],["abuelos","grandparents"]]}
+  ],
+  practice:[["Enseña una foto de tu familia y di quién es quién.","Show a photo of your family and say who is who."],["Escribe cuántos hijos o hermanos tienes.","Write how many children or siblings you have."]],
+  trace:[["👩","madre"],["👨","padre"],["👦","hijo"],["👧","hija"]]
+},
+{ id:"eh6", c:"esp", b:"H", ic:"🛒", t:["La comida y las compras","Food and shopping"],
+  goal:["Nombrar alimentos básicos y comprar en una tienda.","Name basic foods and buy in a shop."],
+  learn:[
+   {h:["Alimentos","Food"], pics:[["🥖","pan","bread"],["🥛","leche","milk"],["🥚","huevos","eggs"],["🍚","arroz","rice"],["🍌","plátanos","bananas"],["🐟","pescado","fish"],["🍗","pollo","chicken"],["💧","agua","water"]]},
+   {h:["En la tienda","In the shop"], lines:[["Una barra de pan, por favor.","A loaf of bread, please."],["Quiero un kilo de plátanos.","I'd like a kilo of bananas."],["¿Cuánto es?","How much is it?"],["Son tres euros.","It's three euros."]], tip:["El plátano de Canarias es famoso en toda España.","Canary Island bananas are famous all over Spain."]}
+  ],
+  quiz:[
+   {q:["Escucha y toca","Listen and tap"], say:"huevos", po:[["🥚","huevos","eggs"],["🥛","leche","milk"],["🍚","arroz","rice"]]},
+   {q:["Escucha y toca","Listen and tap"], say:"pescado", po:[["🐟","pescado","fish"],["🍗","pollo","chicken"],["🍌","plátanos","bananas"]]},
+   {q:["Escucha y toca","Listen and tap"], say:"agua", po:[["💧","agua","water"],["🥖","pan","bread"],["🥚","huevos","eggs"]]},
+   {q:["Para pedir algo con educación dices…","To ask for something politely you say…"], o:[["…, por favor.","…, please."],["Adiós.","Goodbye."],["Buenas noches.","Good night."]]},
+   {q:["«¿Cuánto es?» quiere decir…","«¿Cuánto es?» means…"], o:[["¿Cuánto tengo que pagar?","How much do I have to pay?"],["¿Qué hora es?","What time is it?"],["¿Dónde vives?","Where do you live?"]]},
+   {q:["Pagas con dos billetes de 5 euros. Son…","You pay with two 5-euro notes. That's…"], pic:"💶💶", o:[["diez euros","ten euros"],["cinco euros","five euros"],["dos euros","two euros"]]}
+  ],
+  practice:[["Haz la lista de la compra con cinco alimentos en español.","Make a shopping list with five foods in Spanish."],["Compra algo en una tienda del barrio hablando en español.","Buy something in a local shop speaking Spanish."]],
+  trace:[["🥖","pan"],["🥛","leche"],["💧","agua"],["🥚","huevos"]]
+},
+{ id:"eh7", c:"esp", b:"H", ic:"🏠", t:["La casa","The home"],
+  goal:["Nombrar las partes de la casa y los objetos más comunes.","Name the parts of the home and common objects."],
+  learn:[
+   {h:["En casa","At home"], pics:[["🏠","casa","house"],["🛏️","cama","bed"],["🛁","baño","bathroom"],["🍳","cocina","kitchen"],["🛋️","sofá","sofa"],["🚪","puerta","door"],["🪟","ventana","window"],["🔑","llave","key"]]},
+   {h:["Mi casa","My home"], lines:[["Vivo en un piso pequeño.","I live in a small flat."],["Tengo dos habitaciones.","I have two bedrooms."],["La cocina está a la derecha.","The kitchen is on the right."]]}
+  ],
+  quiz:[
+   {q:["Escucha y toca","Listen and tap"], say:"cama", po:[["🛏️","cama","bed"],["🛋️","sofá","sofa"],["🚪","puerta","door"]]},
+   {q:["Escucha y toca","Listen and tap"], say:"llave", po:[["🔑","llave","key"],["🪟","ventana","window"],["🏠","casa","house"]]},
+   {q:["Escucha y toca","Listen and tap"], say:"cocina", po:[["🍳","cocina","kitchen"],["🛁","baño","bathroom"],["🛏️","cama","bed"]]},
+   {q:["Para dormir uso la…","To sleep I use the…"], o:[["cama","bed"],["cocina","kitchen"],["ventana","window"]]},
+   {q:["¿Qué es?","What is it?"], pic:"🛁", o:[["el baño","the bathroom"],["la puerta","the door"],["la llave","the key"]]},
+   {q:["Para abrir la puerta uso la…","To open the door I use the…"], o:[["llave","key"],["cama","bed"],["leche","milk"]]}
+  ],
+  practice:[["Dibuja tu casa y escribe el nombre de cada parte.","Draw your home and write the name of each room."],["Explica a un compañero cuántas habitaciones tiene tu casa.","Tell a classmate how many bedrooms your home has."]],
+  trace:[["🏠","casa"],["🛏️","cama"],["🔑","llave"],["🚪","puerta"]]
+},
+{ id:"eh8", c:"esp", b:"H", ic:"🩺", t:["El cuerpo y el médico","The body and the doctor"],
+  goal:["Nombrar partes del cuerpo y decir qué te duele en el centro de salud.","Name parts of the body and say what hurts at the health centre."],
+  learn:[
+   {h:["El cuerpo","The body"], pics:[["👁️","ojo","eye"],["👂","oreja","ear"],["👃","nariz","nose"],["🦷","diente","tooth"],["✋","mano","hand"],["💪","brazo","arm"],["🦵","pierna","leg"],["🦶","pie","foot"]]},
+   {h:["En el centro de salud","At the health centre"], pics:[["🤒","fiebre","fever"],["💊","pastillas","pills"],["📅","cita","appointment"],["🏥","centro de salud","health centre"]]},
+   {h:["Qué te pasa","What's wrong"], lines:[["Me duele la cabeza.","I have a headache."],["Me duele el pie.","My foot hurts."],["Tengo fiebre.","I have a temperature."],["Quiero pedir cita con el médico.","I want to make an appointment with the doctor."]], tip:["Si es muy grave, llama al <b>112</b>. Es gratis y te atienden también en inglés.","If it is very serious, call <b>112</b>. It is free and they also speak English."]}
+  ],
+  quiz:[
+   {q:["Escucha y toca","Listen and tap"], say:"pierna", po:[["🦵","pierna","leg"],["💪","brazo","arm"],["🦶","pie","foot"]]},
+   {q:["Escucha y toca","Listen and tap"], say:"oreja", po:[["👂","oreja","ear"],["👃","nariz","nose"],["👁️","ojo","eye"]]},
+   {q:["Escucha y toca","Listen and tap"], say:"Tengo fiebre", po:[["🤒","Tengo fiebre","I have a temperature"],["🦷","Me duele un diente","I have toothache"],["💊","Las pastillas","The pills"]]},
+   {q:["Te duele aquí. Dices…","It hurts here. You say…"], pic:"🦷", o:[["Me duele un diente.","I have toothache."],["Me duele el pie.","My foot hurts."],["Tengo frío.","I'm cold."]]},
+   {q:["Para ir al médico, primero pides…","To see the doctor, first you ask for…"], o:[["cita","an appointment"],["pan","bread"],["una llave","a key"]]},
+   {q:["Si es muy grave, llamas al…","If it is very serious, you call…"], o:[["112","112"],["010","010"],["020","020"]]}
+  ],
+  practice:[["Señala y nombra cinco partes del cuerpo.","Point to and name five parts of the body."],["Practica en pareja: «¿Qué te pasa? —Me duele…».","Practise in pairs: «What's wrong? —My … hurts»."]],
+  trace:[["✋","mano"],["🦶","pie"],["👁️","ojo"],["🦷","diente"]]
+}
+];
