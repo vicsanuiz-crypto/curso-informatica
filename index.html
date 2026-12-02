@@ -6,7 +6,7 @@
 <title>Aula Digital EIPA</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Lexend:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Lexend:wght@500;700&family=Andika:wght@400;700&display=swap" rel="stylesheet">
 <style>
 /* Plan: aula de adultos que empiezan de cero. Letra muy legible, azul de pantalla + amarillo de aviso.
    Layout: índice de unidades a la izquierda, unidad a la derecha; en móvil, una sola columna. */
@@ -258,6 +258,31 @@ body.dev-android .dev-only.android, body.dev-iphone .dev-only.iphone{display:blo
 .f-sol h2{font-size:15pt}
 .f-sol .sol-u{margin-bottom:12px;break-inside:avoid}
 .box{font-family:Arial,sans-serif}
+/* Español interactivo: letra Andika, tarjetas de dibujo y de sílaba que se tocan para oír */
+body.esp-on{--font-body:"Andika","Atkinson Hyperlegible","Segoe UI",Verdana,sans-serif}
+body.esp-on main{font-size:1.06rem}
+.pics{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px;margin-top:10px}
+.pic{display:flex;flex-direction:column;align-items:center;gap:2px;border:2px solid var(--line);background:var(--surface);border-radius:12px;padding:10px 6px;text-align:center;cursor:pointer;color:var(--ink)}
+.pic:hover,.tile:hover,.say-btn:hover{border-color:var(--accent)}
+.pic .em,.opt-pic .em{font-size:3rem;line-height:1.15}
+.pic .es{font-weight:700;font-size:1.15rem}
+.pic .en,.opt-pic .en{font-size:.82rem;margin-top:0}
+.tiles{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+.tile{min-width:3.2em;border:2px solid var(--accent);background:var(--surface);color:var(--accent);border-radius:12px;padding:6px 14px;font-size:2rem;font-weight:700;line-height:1.2;cursor:pointer}
+.lines{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:8px}
+.lines li{display:flex;gap:10px;align-items:flex-start}
+.lines .es{font-weight:700}
+.say-btn{flex:none;border:2px solid var(--line);background:var(--surface-2);border-radius:8px;padding:4px 10px;cursor:pointer;color:var(--ink)}
+.say-btn.big{font-size:1.1rem;padding:8px 16px;font-weight:700}
+.q-media{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:8px}
+.q-pic{font-size:3.6rem;line-height:1}
+.opts.opts-pic{grid-template-columns:repeat(auto-fill,minmax(120px,1fr))}
+.opt.opt-pic{display:flex;flex-direction:column;align-items:center;text-align:center;gap:2px;padding:10px 6px}
+.opt-pic .em{font-size:2.5rem}
+.opt-pic .es{font-weight:700}
+body.esp-on .opt{font-size:1.12rem}
+.opts.opts-short{grid-template-columns:repeat(auto-fill,minmax(88px,1fr))}
+body.esp-on .opts-short .opt{font-size:1.8rem;font-weight:700;text-align:center;padding:8px 10px}
 @media print{
   @page{size:A4;margin:14mm}
   html{font-size:12pt}
@@ -365,7 +390,7 @@ details.nav-block > summary::-webkit-details-marker{display:none}
   <div class="top-in">
     <a class="brand" href="#inicio">
       <svg class="logo" viewBox="0 0 40 40" aria-hidden="true"><rect x="3" y="6" width="26" height="18" rx="3" fill="#0a58a8"/><rect x="13" y="24" width="6" height="5" fill="#0a58a8"/><rect x="9" y="29" width="14" height="3" rx="1.5" fill="#0a58a8"/><rect x="25" y="14" width="13" height="23" rx="3" fill="#f2b705" stroke="#13202c" stroke-width="1.5"/><circle cx="31.5" cy="33" r="1.4" fill="#13202c"/></svg>
-      <span><b>Aula Digital EIPA</b><small>Informática · IA · LibreOffice</small></span>
+      <span><b>Aula Digital EIPA</b><small>Informática · IA · LibreOffice · Español</small></span>
     </a>
     <div class="ctrls">
       <button class="chip" id="t-en" aria-pressed="true" title="Mostrar u ocultar los subtítulos en inglés">English subtitles</button>
@@ -387,6 +412,7 @@ details.nav-block > summary::-webkit-details-marker{display:none}
 
 <script src="datos-ia.js"></script>
 <script src="datos-libreoffice.js"></script>
+<script src="datos-espanol.js"></script>
 <script>
 /* ---------- Ilustraciones ---------- */
 const SVG = {
@@ -459,7 +485,9 @@ const B = {
  N2:["Nivel 2 · La IA en mi día a día","Level 2 · AI in my daily life"],
  N3:["Nivel 3 · Crear con IA","Level 3 · Creating with AI"],
  W:["Writer: documentos de texto","Writer: text documents"],
- K:["Calc: hojas de cálculo","Calc: spreadsheets"]
+ K:["Calc: hojas de cálculo","Calc: spreadsheets"],
+ L:["Leer y escribir","Reading and writing"],
+ H:["Hablar y entender","Speaking and understanding"]
 };
 const DEV = {pc:["Ordenador","Computer"], movil:["Móvil","Phone"], ambos:["Ordenador y móvil","Computer and phone"]};
 
@@ -470,7 +498,9 @@ const COURSES = {
  ia: {t:["La IA y Yo","AI and Me"], ic:"🤖", blocks:["N1","N2","N3"], word:["Sesión","Session"], pernum:true,
       d:["Usar la inteligencia artificial sin miedo: hablarle, pedirle bien, crear imágenes y vídeos y que no te engañen. Tres niveles.","Use artificial intelligence without fear: talk to it, ask well, create images and videos, and don't get tricked. Three levels."]},
  lo: {t:["LibreOffice","LibreOffice"], ic:"📝", blocks:["W","K"], word:["Unidad","Unit"], pernum:true,
-      d:["El documento de texto (Writer) y la hoja de cálculo (Calc): cartas, currículum, tablas, sumas, gráficos y un presupuesto.","Text documents (Writer) and spreadsheets (Calc): letters, CV, tables, sums, charts and a budget."]}
+      d:["El documento de texto (Writer) y la hoja de cálculo (Calc): cartas, currículum, tablas, sumas, gráficos y un presupuesto.","Text documents (Writer) and spreadsheets (Calc): letters, CV, tables, sums, charts and a budget."]},
+ esp:{t:["Español interactivo","Interactive Spanish"], ic:"🗣️", blocks:["L","H"], word:["Lección","Lesson"], pernum:true,
+      d:["Desde cero: las letras, las primeras palabras y las frases para el día a día. Con dibujos y audio.","From scratch: letters, first words and everyday phrases. With pictures and audio."]}
 };
 const CKEYS = Object.keys(COURSES);
 
@@ -832,6 +862,7 @@ const U = [
 U.forEach(u=>{ u.c = u.c || "inf"; });
 if (typeof IA_UNITS !== "undefined") U.push(...IA_UNITS);
 if (typeof LO_UNITS !== "undefined") U.push(...LO_UNITS);
+if (typeof ES_UNITS !== "undefined") U.push(...ES_UNITS);
 const unitsOf = c => U.filter(u=>u.c===c);
 function unitNum(u){ const C = COURSES[u.c], list = C.pernum ? U.filter(x=>x.c===u.c && x.b===u.b) : unitsOf(u.c); return list.indexOf(u) + 1; }
 function unitLabel(u){ const w = COURSES[u.c].word; return [`${w[0]} ${unitNum(u)}`, `${w[1]} ${unitNum(u)}`]; }
@@ -954,6 +985,15 @@ function recordAnswer(u, key, ok){
 
 /* ---------- Utilidades ---------- */
 const $ = s => document.querySelector(s);
+function escA(x){ return String(x).replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;"); }
+/* Voz en español: speak() corta lo que suene y lee el texto. Palabras y sílabas a 0,8; frases a 0,9. */
+function esVoice(){ try { const v = speechSynthesis.getVoices(); return v.find(x=>/^es[-_]ES/i.test(x.lang)) || v.find(x=>/^es([-_]|$)/i.test(x.lang)) || null; } catch(e){ return null; } }
+function hasSpanishVoice(){ return !!(window.speechSynthesis && esVoice()); }
+function speak(text, rate = 0.9){ try { if (!window.speechSynthesis || !text) return; speechSynthesis.cancel(); const ut = new SpeechSynthesisUtterance(text); ut.lang = "es-ES"; ut.rate = rate; const v = esVoice(); if (v) ut.voice = v; speechSynthesis.speak(ut); } catch(e) {} }
+function sayRate(t){ return /\s/.test(String(t).trim()) ? 0.9 : 0.8; }
+// Aviso si el aparato no tiene voz en español. En Chrome la lista de voces llega tarde: se espera un poco antes de avisar.
+function checkVoice(force){ const t = document.getElementById("novoice"); if (!t) return; let n = 0; try { n = window.speechSynthesis ? speechSynthesis.getVoices().length : 0; } catch(e) {} if (n || force || !window.speechSynthesis) t.hidden = hasSpanishVoice(); }
+try { if (window.speechSynthesis && speechSynthesis.addEventListener) speechSynthesis.addEventListener("voiceschanged", ()=>checkVoice()); } catch(e) {}
 function bi(p){ if(!p) return ""; return `<span class="es">${p[0]}</span>${p[1] ? `<span class="en" lang="en">${p[1]}</span>` : ""}`; }
 function rng(seed){ let h = 1779033703 ^ seed.length; for (let i=0;i<seed.length;i++){ h = Math.imul(h ^ seed.charCodeAt(i), 3432918353); h = h<<13 | h>>>19; }
   return () => { h = Math.imul(h ^ h>>>16, 2246822507); h = Math.imul(h ^ h>>>13, 3266489909); h ^= h>>>16; return (h>>>0)/4294967296; }; }
@@ -1003,7 +1043,7 @@ function renderHome(){
     <p class="eyebrow">Educación de personas adultas · EIPA</p>
     <h1>Aula Digital EIPA</h1>
     <p class="en" style="font-size:1.1rem">Digital Classroom</p>
-    <p class="lead">${bi(["Tres cursos, uno detrás de otro: primero el ordenador y el móvil, después la inteligencia artificial y por último los programas de oficina. Con un solo código guarda su progreso en los tres.","Three courses, one after another: first the computer and the phone, then artificial intelligence and finally office programs. One code saves your progress in all three."])}</p>
+    <p class="lead">${bi(["Tres cursos de informática y uno de español. Los de informática van uno detrás de otro: primero el ordenador y el móvil, después la inteligencia artificial y por último los programas de oficina. El de español es para quien empieza con el idioma. Con un solo código guarda su progreso en todos.","Three computing courses and one Spanish course. The computing courses go one after another: first the computer and the phone, then artificial intelligence and finally office programs. The Spanish course is for those starting with the language. One code saves your progress in all of them."])}</p>
   </div><figure class="fig" aria-hidden="true">${SVG.pc}</figure></div>
   <div class="courses">`;
   CKEYS.forEach((c,i)=>{ const C = COURSES[c], L = unitsOf(c), d = courseDone(c), sc = L.filter(u=>S.scores[u.id]);
@@ -1011,7 +1051,7 @@ function renderHome(){
     const next = L.find(u=>!S.done[u.id]) || L[0];
     const lvl = c==="ia" && NIVEL_IA ? `<span class="tag">Su nivel: ${NIVEL_IA}</span>` : "";
     h += `<article class="course-card c-${c}">
-      <p class="eyebrow">Curso ${i+1} · ${C.blocks.length} ${c==="ia"?"niveles":"bloques"} · ${L.length} ${c==="ia"?"sesiones":"unidades"}</p>
+      <p class="eyebrow">Curso ${i+1} · ${C.blocks.length} ${c==="ia"?"niveles":"bloques"} · ${L.length} ${c==="ia"?"sesiones":c==="esp"?"lecciones":"unidades"}</p>
       <h2><span aria-hidden="true">${C.ic}</span> ${C.t[0]}</h2><span class="en">${C.t[1]}</span>
       <p>${bi(C.d)}</p>
       <div class="cprog"><span class="prog-bar"><i style="width:${d/L.length*100}%"></i></span><span>${d}/${L.length}${avg!=null?` · Nota media ${fmtNota(avg)}`:""}</span>${lvl}</div>
@@ -1029,7 +1069,8 @@ function renderCourse(c){
   const intro = {
     inf:["Aprenda desde cero a usar el ordenador con Windows y el móvil, Android o iPhone. Cada unidad explica poco a poco y tiene ejercicios para practicar aquí y en su propio aparato.","Learn from scratch to use a Windows computer and a phone, Android or iPhone. Each unit explains step by step and has exercises to practise here and on your own device."],
     ia:["Tres cursos en uno. El Nivel 1 se hace hablando con la IA; el Nivel 2 la usa para la vida diaria; el Nivel 3 crea con ella. Tu docente te dice por qué nivel empezar.","Three courses in one. Level 1 is done by talking to the AI; Level 2 uses it for daily life; Level 3 creates with it. Your teacher tells you which level to start with."],
-    lo:["LibreOffice es gratuito y sirve para lo mismo que Word y Excel. Primero Writer, para escribir documentos; después Calc, para hacer cuentas y tablas. Hágalo en un ordenador con LibreOffice instalado.","LibreOffice is free and does the same as Word and Excel. First Writer, for writing documents; then Calc, for calculations and tables. Do it on a computer with LibreOffice installed."]
+    lo:["LibreOffice es gratuito y sirve para lo mismo que Word y Excel. Primero Writer, para escribir documentos; después Calc, para hacer cuentas y tablas. Hágalo en un ordenador con LibreOffice instalado.","LibreOffice is free and does the same as Word and Excel. First Writer, for writing documents; then Calc, for calculations and tables. Do it on a computer with LibreOffice installed."],
+    esp:["Para empezar a leer, escribir y hablar en español. Toca los dibujos para oír las palabras.","To start reading, writing and speaking Spanish. Tap the pictures to hear the words."]
   }[c];
   const first = unitsOf(c)[0];
   h += `<div class="hero"><div>
@@ -1041,9 +1082,9 @@ function renderCourse(c){
   </div><figure class="fig big-ic" aria-hidden="true">${c==="inf" ? SVG.pc : `<span>${C.ic}</span>`}</figure></div>
   <div class="steps">
     <div class="step"><b>1</b>${bi(["Aprendemos: leemos y escuchamos la explicación.","Learn: read and listen to the explanation."])}</div>
-    <div class="step"><b>2</b>${bi(c==="ia" ? ["Cómo se hace, paso a paso.","How to do it, step by step."] : ["Palabras clave del tema.","Key words of the unit."])}</div>
+    <div class="step"><b>2</b>${bi(c==="ia" ? ["Cómo se hace, paso a paso.","How to do it, step by step."] : c==="esp" ? ["Escuchamos y repetimos.","Listen and repeat."] : ["Palabras clave del tema.","Key words of the unit."])}</div>
     <div class="step"><b>3</b>${bi(["Practicamos aquí, con nota al terminar.","Practise here, with a mark at the end."])}</div>
-    <div class="step"><b>4</b>${bi(c==="ia" ? ["La tarea, con la IA de verdad.","The task, with a real AI."] : c==="lo" ? ["Lo hacemos en LibreOffice de verdad.","Do it in real LibreOffice."] : ["Lo hacemos en el ordenador o el móvil de verdad.","Do it on a real computer or phone."])}</div>
+    <div class="step"><b>4</b>${bi(c==="ia" ? ["La tarea, con la IA de verdad.","The task, with a real AI."] : c==="lo" ? ["Lo hacemos en LibreOffice de verdad.","Do it in real LibreOffice."] : c==="esp" ? ["Lo usamos en clase y en la calle.","Use it in class and in the street."] : ["Lo hacemos en el ordenador o el móvil de verdad.","Do it on a real computer or phone."])}</div>
   </div>`;
   for (const k of C.blocks){
     const mine = c==="ia" && NIVEL_IA && k==="N"+NIVEL_IA;
@@ -1062,17 +1103,25 @@ function learnCard(l){
   if (l.list) body += `<ul class="terms">${l.list.map(x=>`<li><span class="es"><b>${x[0]}</b> ${x[1]}</span>${x[3]?`<span class="en" lang="en"><b>${x[2]}</b> ${x[3]}</span>`:""}</li>`).join("")}</ul>`;
   if (l.steps) body += `<ol class="howto-steps">${l.steps.map(s=>`<li>${bi(s)}</li>`).join("")}</ol>`;
   if (l.android) body += `<div class="dev-only android"><span class="devtag">Android</span><p>${bi(l.android)}</p></div><div class="dev-only iphone"><span class="devtag">iPhone</span><p>${bi(l.iphone)}</p></div>`;
+  if (l.pics) body += `<div class="pics">${l.pics.map(p=>`<button class="pic" data-say="${escA(p[1])}"><span class="em" aria-hidden="true">${p[0]}</span>${bi([p[1],p[2]])}</button>`).join("")}</div>`;
+  if (l.tiles) body += `<div class="tiles">${l.tiles.map(t=>`<button class="tile" data-say="${escA(t)}">${t}</button>`).join("")}</div>`;
+  if (l.lines) body += `<ul class="lines">${l.lines.map(x=>`<li><button class="say-btn" data-say="${escA(x[0])}" aria-label="Escuchar">🔊</button><span>${bi(x)}</span></li>`).join("")}</ul>`;
   if (l.tip) body += `<p class="tip">💡 ${bi(l.tip)}</p>`;
   const img = l.img ? `<figure class="fig">${SVG[l.img]}</figure>` : "";
   return `<div class="card learn ${l.img?"has-img":""}"><div class="learn-text"><h3>${bi(l.h)}</h3>${body}<button class="listen" data-listen>🔊 Escuchar <span class="en-inline">Listen (Spanish)</span></button></div>${img}</div>`;
 }
 function quizHTML(u){
-  let n = 0;
-  return u.quiz.map((q,qi)=>{ const opts = shuffle(q.o, u.id+"q"+qi);
+  let n = 0; const esp = u.c==="esp";
+  return u.quiz.map((q,qi)=>{ const isPic = !!q.po, opts = shuffle(q.po || q.o, u.id+"q"+qi);
     const head = q.kind==="case"
       ? `<p class="kind">Supuesto práctico <span class="en-inline">Case</span></p><p class="case-box">${bi(q.q)}</p><p><b>${++n}.</b> ${bi(q.ask)}</p>`
       : `<p><b>${++n}.</b> ${bi(q.q)}</p>`;
-    return `<div class="q ${q.kind==="case"?"q-case":""}" data-u="${u.id}" data-q="${qi}">${head}<div class="opts">${opts.map(([o,oi])=>`<button class="opt" data-ok="${oi===0}">${bi(o)}</button>`).join("")}</div><p class="fb" hidden></p></div>`; }).join("");
+    const media = q.pic || q.say ? `<div class="q-media">${q.pic ? `<span class="q-pic" aria-hidden="true">${q.pic}</span>` : ""}${q.say ? `<button class="say-btn big" data-say="${escA(q.say)}">🔊 Escucha <span class="en-inline">Listen</span></button>` : ""}</div>` : "";
+    const short = esp && !isPic && opts.every(([o])=>o[0].length<=4);
+    const btns = opts.map(([o,oi])=> isPic
+      ? `<button class="opt opt-pic" data-ok="${oi===0}" data-say="${escA(o[1])}"><span class="em" aria-hidden="true">${o[0]}</span>${bi([o[1],o[2]])}</button>`
+      : `<button class="opt" data-ok="${oi===0}"${esp ? ` data-say="${escA(o[0])}"` : ""}>${bi(o)}</button>`).join("");
+    return `<div class="q ${q.kind==="case"?"q-case":""}" data-u="${u.id}" data-q="${qi}">${head}${media}<div class="opts${isPic ? " opts-pic" : short ? " opts-short" : ""}">${btns}</div><p class="fb" hidden></p></div>`; }).join("");
 }
 function sortHTML(u){
   const s = u.sort;
@@ -1081,12 +1130,13 @@ function sortHTML(u){
 function renderUnit(u){
   const L = unitsOf(u.c), idx = L.indexOf(u), C = COURSES[u.c], lab = unitLabel(u);
   const hasDev = u.learn.some(l=>l.android);
-  const where = u.where || (u.dev==="pc" ? ["Ahora en el ordenador","Now on the computer"] : u.dev==="movil" ? ["Ahora en su móvil","Now on your phone"] : ["Ahora en el ordenador o el móvil","Now on the computer or phone"]);
+  const where = u.where || (u.c==="esp" ? ["En clase y en la calle","In class and in the street"] : u.dev==="pc" ? ["Ahora en el ordenador","Now on the computer"] : u.dev==="movil" ? ["Ahora en su móvil","Now on your phone"] : ["Ahora en el ordenador o el móvil","Now on the computer or phone"]);
   let p = 0;
   let h = `<div class="unit-head">
     <p class="eyebrow">${C.t[0]} · ${B[u.b][0]} · ${lab[0]}${u.c==="inf" ? " · " + DEV[u.dev][0] : ""}</p>
     <h1>${u.ic ? `<span class="u-ic" aria-hidden="true">${u.ic}</span> ` : ""}${u.t[0]}</h1><p class="en h1en" lang="en">${u.t[1]}</p>
-    ${u.goal ? `<p class="goal"><b>${u.c==="ia" ? "Vas a aprender:" : "Va a aprender:"}</b> ${bi(u.goal)}</p>` : ""}
+    ${u.goal ? `<p class="goal"><b>${u.c==="ia" || u.c==="esp" ? "Vas a aprender:" : "Va a aprender:"}</b> ${bi(u.goal)}</p>` : ""}
+    ${u.c==="esp" ? `<p class="tip no-print" id="novoice" hidden>🔇 ${bi(["Este aparato no tiene voz en español. Pide ayuda a tu docente.","This device has no Spanish voice. Ask your teacher for help."])}</p>` : ""}
     <div class="toolbar no-print">
       ${hasDev ? `<div class="devsel" role="group" aria-label="Elija su móvil"><button data-dev="android" aria-pressed="${S.device==="android"}">Android</button><button data-dev="iphone" aria-pressed="${S.device==="iphone"}">iPhone</button></div><span class="small-note">${bi(["Elija su móvil.","Choose your phone."])}</span>` : ""}
       <button class="chip" data-print="${u.id}">🖨 Imprimir ficha <span class="en-inline">Print worksheet</span></button>
@@ -1101,7 +1151,7 @@ function renderUnit(u){
     ${scoreHTML(u)}
   </section>
   <section class="part"><h2><span class="pnum">${++p}</span> ${where[0]} <span class="en-inline">${where[1]}</span></h2>
-    <p class="small-note" style="margin-bottom:10px">${bi(u.c==="ia" ? ["Hazlo con la IA y márcalo cuando lo termines.","Do it with the AI and tick it when you finish."] : ["Haga cada paso y márquelo cuando lo termine.","Do each step and tick it when you finish."])}</p>
+    <p class="small-note" style="margin-bottom:10px">${bi(u.c==="ia" ? ["Hazlo con la IA y márcalo cuando lo termines.","Do it with the AI and tick it when you finish."] : u.c==="esp" ? ["Hazlo y márcalo cuando lo termines.","Do it and tick it when you finish."] : ["Haga cada paso y márquelo cuando lo termine.","Do each step and tick it when you finish."])}</p>
     ${u.practice.map((pr,pi)=>{ const k = u.id+"-"+pi, on = !!S.checks[k]; return `<label class="check ${on?"on":""}" for="c-${k}"><input type="checkbox" id="c-${k}" data-check="${k}" ${on?"checked":""}><span>${bi(pr)}</span></label>`; }).join("")}
     ${u.prompt ? `<div class="prompt-box"><p class="kind">Prompt para copiar <span class="en-inline">Prompt to copy</span></p><p class="ptxt">${bi(u.prompt)}</p><button class="chip" data-copy-prompt="${u.id}">📋 Copiar <span class="en-inline">Copy</span></button></div>` : ""}
   </section>
@@ -1454,10 +1504,10 @@ function guideTable(c){
 function renderGuia(){
   return `<div class="prose">
   <h2>Guía docente · Aula Digital EIPA</h2>
-  <p>El Aula Digital reúne tres cursos en orden: <b>1. Informática básica</b> (16 unidades), <b>2. La IA y Yo</b> (3 niveles de 12 sesiones) y <b>3. LibreOffice</b> (12 unidades de Writer y 12 de Calc). Todos funcionan igual: explicación con botón «Escuchar», ejercicios con nota sobre 10 (cuenta el primer intento), tareas reales para marcar y ficha imprimible con solucionario en página aparte. Todos los textos llevan subtítulos en inglés.</p>
+  <p>El Aula Digital reúne tres cursos de informática en orden: <b>1. Informática básica</b> (16 unidades), <b>2. La IA y Yo</b> (3 niveles de 12 sesiones) y <b>3. LibreOffice</b> (12 unidades de Writer y 12 de Calc). Además, <b>4. Español interactivo</b> (8 lecciones de leer y escribir y 8 de hablar y entender) es para el alumnado que empieza con el idioma. Todos funcionan igual: explicación con botón «Escuchar», ejercicios con nota sobre 10 (cuenta el primer intento), tareas reales para marcar y ficha imprimible con solucionario en página aparte. Todos los textos llevan subtítulos en inglés.</p>
   <p><b>Códigos de clase y panel.</b> Con un solo código, cada alumno guarda su progreso de los tres cursos. En el <a href="panel.html" target="_blank" rel="noopener">panel docente</a> ve las notas de cada curso en su pestaña y, en La IA y Yo, asigna el nivel de cada persona.</p>
-  <p><b>Registro.</b> Informática y LibreOffice tratan de usted; La IA y Yo mantiene el tuteo de su versión original.</p>
-  <ul class="toc"><li><a href="#g-inf">1. Informática básica</a></li><li><a href="#g-ia">2. La IA y Yo</a></li><li><a href="#g-lo">3. LibreOffice</a></li></ul>
+  <p><b>Registro.</b> Informática y LibreOffice tratan de usted; La IA y Yo y Español interactivo tutean.</p>
+  <ul class="toc"><li><a href="#g-inf">1. Informática básica</a></li><li><a href="#g-ia">2. La IA y Yo</a></li><li><a href="#g-lo">3. LibreOffice</a></li><li><a href="#g-esp">4. Español interactivo</a></li></ul>
 
   <h2 id="g-inf">1 · Informática básica</h2>
   <p>Curso de 16 unidades para alumnado adulto de EIPA que empieza desde cero en el uso del ordenador con Windows y del móvil (Android e iPhone).</p>
@@ -1495,6 +1545,16 @@ function renderGuia(){
   <p><b>Sesión tipo:</b> demostración con el proyector (10 min) · simulador y preguntas (15 min) · práctica guiada en LibreOffice con un archivo propio (25 min) · guardar en la carpeta del alumno y cierre (5 min). Los proyectos finales (unidad 12 de cada bloque) necesitan dos o tres sesiones.</p>
   <p><b>Atajos de teclado.</b> En el curso se usan sobre todo los menús, porque algunos atajos cambian según el idioma de LibreOffice. Los atajos que se citan (Ctrl+Z, Ctrl+C, Ctrl+V, Ctrl+Intro, F2, F7, Ctrl+1, Mayús+F4) funcionan igual en español.</p>
   ${guideTable("lo")}
+
+  <h2 id="g-esp">4 · Español interactivo</h2>
+  <p>Curso de alfabetización y primeros pasos en español (pre-A1 → A1) para quien empieza de cero con el idioma o con la lectura. Todo se puede hacer tocando dibujos y escuchando: cada palabra, sílaba y frase suena al tocarla (voz del aparato en español).</p>
+  <ul>
+   <li><b>Leer y escribir (L1–L8):</b> las vocales y las letras m, p, l, s, t, n y d, con sílabas, palabras con dibujo y frases cortas. Es el mismo orden que siguen las fichas de iniciación a la lectura.</li>
+   <li><b>Hablar y entender (H1–H8):</b> saludos, presentarse, números hasta el 20, colores y ropa, familia, comida y compras, la casa, y el cuerpo y el médico.</li>
+   <li><b>Ficha imprimible:</b> repaso de palabras en letra punteada, unir dibujo y palabra, las preguntas de la lección y una frase para copiar.</li>
+  </ul>
+  <p><b>Sesión tipo:</b> presentar las palabras con el proyector y repetirlas en voz alta (10 min) · cada persona toca y escucha en su aparato, con auriculares si hay (15 min) · preguntas con nota (10 min) · ficha en papel (15 min) · cierre con una frase de la lección (5 min). Si el aparato no tiene voz en español, la lección lo avisa: se puede instalar en los ajustes de voz del sistema.</p>
+  ${guideTable("esp")}
 
   <h2>Atención a la diversidad y privacidad</h2>
   <ul><li>Botón «Letra grande», lectura en voz alta y subtítulos en inglés en los tres cursos.</li><li>Trabajo en parejas: una persona lee el paso y la otra lo hace.</li><li>Cada unidad tiene una ficha imprimible con autoevaluación «solo/a – con ayuda».</li><li>El servidor solo guarda códigos al azar y notas; la lista que une cada código con cada persona la guarda el docente.</li><li>En las prácticas se usan datos inventados.</li></ul>
@@ -1534,7 +1594,7 @@ function route(){
   const main = $("#main");
   ATT = null; for (const k in RETRY) delete RETRY[k];
   if (u) CUR_C = u.c;
-  else if (/^(curso|cuaderno)\/(inf|ia|lo)$/.test(id)) CUR_C = id.split("/")[1];
+  else if (/^(curso|cuaderno)\/(inf|ia|lo|esp)$/.test(id)) CUR_C = id.split("/")[1];
   const T = " · Aula Digital EIPA";
   if (u){ main.innerHTML = renderUnit(u); main.querySelectorAll("[data-sim]").forEach(el=>SIMS[el.dataset.sim].init(el)); document.title = u.t[0] + T; }
   else if (id.startsWith("curso/") && COURSES[CUR_C]){ main.innerHTML = renderCourse(CUR_C); document.title = COURSES[CUR_C].t[0] + T; }
@@ -1543,6 +1603,8 @@ function route(){
   else if (id==="notas"){ main.innerHTML = renderNotas(); document.title = "Mis notas" + T; }
   else if (id==="guia"){ main.innerHTML = renderGuia(); document.title = "Guía docente" + T; }
   else { id = "inicio"; main.innerHTML = renderHome(); document.title = "Aula Digital EIPA"; }
+  document.body.classList.toggle("esp-on", CUR_C==="esp" && (!!u || /^(curso|cuaderno)\//.test(id)));
+  if (u && u.c==="esp"){ checkVoice(); setTimeout(()=>checkVoice(true), 1500); }
   renderNav(id);
   $("#aside").classList.remove("open"); $("#nav-toggle").setAttribute("aria-expanded","false");
   window.scrollTo(0,0);
@@ -1561,12 +1623,15 @@ $("#t-en").addEventListener("click", ()=>{ S.en = !S.en; save(); applyPrefs(); i
 $("#t-big").addEventListener("click", ()=>{ S.big = !S.big; save(); applyPrefs(); });
 $("#nav-toggle").addEventListener("click", ()=>{ const a = $("#aside"); a.classList.toggle("open"); $("#nav-toggle").setAttribute("aria-expanded", a.classList.contains("open")); });
 document.addEventListener("click", e=>{
+  const sy = e.target.closest("[data-say]");
+  if (sy && !sy.classList.contains("opt")){ speak(sy.dataset.say, sayRate(sy.dataset.say)); return; }
   const opt = e.target.closest(".opt");
+  if (opt && opt.dataset.say) speak(opt.dataset.say, sayRate(opt.dataset.say));
   if (opt && !opt.disabled){ const qd = opt.closest(".q"), u = U.find(x=>x.id===qd.dataset.u), q = u.quiz[+qd.dataset.q], fb = qd.querySelector(".fb");
     fb.hidden = false;
     recordAnswer(u, "q"+qd.dataset.q, opt.dataset.ok==="true");
     if (opt.dataset.ok==="true"){ opt.classList.add("ok"); qd.querySelectorAll(".opt").forEach(b=>b.disabled = true); fb.className = "fb ok"; fb.innerHTML = okHTML(q.w); }
-    else { opt.classList.add("bad"); fb.className = "fb bad"; fb.innerHTML = bi(["✘ No es correcto. Inténtelo otra vez.","✘ Not correct. Try again."]); }
+    else { opt.classList.add("bad"); fb.className = "fb bad"; fb.innerHTML = bi(u.c==="esp" ? ["✘ No. Prueba otra vez.","✘ No. Try again."] : ["✘ No es correcto. Inténtelo otra vez.","✘ Not correct. Try again."]); }
     return; }
   const sb = e.target.closest(".sbtn");
   if (sb){ const it = sb.closest(".sort-item"); if (it.dataset.solved) return; const u = U.find(x=>x.id===it.dataset.u), item = u.sort.items[+it.dataset.i], fb = it.querySelector(".fb");
@@ -1596,8 +1661,7 @@ document.addEventListener("click", e=>{
   if (pr){ printUnits([U.find(x=>x.id===pr.dataset.print)]); return; }
   if (e.target.closest("[data-printall]")){ try { window.print(); } catch(err) {} return; }
   const ls = e.target.closest("[data-listen]");
-  if (ls){ try { const box = ls.closest(".learn-text"); const txt = [...box.querySelectorAll(".es")].map(x=>x.textContent).join(". ");
-      speechSynthesis.cancel(); const ut = new SpeechSynthesisUtterance(txt); ut.lang = "es-ES"; ut.rate = 0.9; speechSynthesis.speak(ut); } catch(err) {} return; }
+  if (ls){ try { const box = ls.closest(".learn-text"); speak([...box.querySelectorAll(".es")].map(x=>x.textContent).join(". "), 0.9); } catch(err) {} return; }
 });
 document.addEventListener("change", e=>{ const c = e.target.closest("[data-check]"); if (!c) return; S.checks[c.dataset.check] = c.checked; save(); c.closest(".check").classList.toggle("on", c.checked); });
 document.addEventListener("submit", async e=>{
