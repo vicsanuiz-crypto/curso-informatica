@@ -92,7 +92,7 @@ th.u small{display:block;font-weight:400}
 </head>
 <body>
 <header class="top"><div class="top-in">
-  <h1>Panel docente<small>Aula Digital EIPA · Informática · IA · LibreOffice</small></h1>
+  <h1>Panel docente<small>Aula Digital EIPA · Informática · IA · LibreOffice · Español</small></h1>
   <a class="btn ghost" href="./" target="_blank" rel="noopener">Abrir el curso</a>
   <span id="who" class="small muted"></span>
   <button class="btn ghost" id="logout" hidden>Salir</button>
@@ -118,6 +118,7 @@ th.u small{display:block;font-weight:400}
 
 <script src="datos-ia.js"></script>
 <script src="datos-libreoffice.js"></script>
+<script src="datos-espanol.js"></script>
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import { getAuth, GoogleAuthProvider, signInWithPopup, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
@@ -128,14 +129,15 @@ const auth = getAuth(app), db = getFirestore(app);
 const $ = s => document.querySelector(s);
 const COURSE_URL = "vicsanuiz-crypto.github.io/curso-informatica";
 const INF = ["Hardware y software","El ratón","El teclado","Encender, apagar y el escritorio","Las ventanas","Archivos y carpetas","Escribir un documento","Internet y el navegador","El correo electrónico","Conocer el móvil","Ajustes básicos del móvil","Llamadas, contactos y WhatsApp","Cámara, fotos y aplicaciones","Contraseñas y seguridad","Timos y bulos","Trámites por internet"];
-const IAU = typeof IA_UNITS !== "undefined" ? IA_UNITS : [], LOU = typeof LO_UNITS !== "undefined" ? LO_UNITS : [];
+const IAU = typeof IA_UNITS !== "undefined" ? IA_UNITS : [], LOU = typeof LO_UNITS !== "undefined" ? LO_UNITS : [], ESU = typeof ES_UNITS !== "undefined" ? ES_UNITS : [];
 // Columnas de cada curso: {id, lab, t}. En La IA y Yo dependen del nivel de cada alumno.
 const COLS = {
   inf: INF.map((t,i)=>({id:"u"+(i+1), lab:"U"+(i+1), t})),
   lo: LOU.map(u=>({id:u.id, lab:(u.b==="W"?"W":"C")+u.id.slice(1), t:(u.b==="W"?"Writer: ":"Calc: ")+u.t[0]})),
+  esp: ESU.map(u=>({id:u.id, lab:(u.b==="L"?"L":"H")+u.id.slice(2), t:(u.b==="L"?"Leer y escribir: ":"Hablar y entender: ")+u.t[0]})),
   ia: lvl => IAU.filter(u=>u.b==="N"+lvl).map((u,i)=>({id:u.id, lab:"S"+(i+1), t:`Nivel ${lvl} · ${u.t[0]}`}))
 };
-const CNAME = {inf:"Informática básica", ia:"La IA y Yo", lo:"LibreOffice"};
+const CNAME = {inf:"Informática básica", ia:"La IA y Yo", lo:"LibreOffice", esp:"Español interactivo"};
 let curC = "inf";
 // Nivel de La IA y Yo de un alumno: el asignado o, si no hay, el que más ha usado
 function iaLevel(s){
@@ -225,7 +227,7 @@ function renderMain(){
     <div class="tabs" role="tablist">${tabs}</div>
     <div class="stats"><div class="stat"><b>${students.length}</b>alumnos</div><div class="stat"><b>${st.filter(x=>x.n>0).length}</b>han hecho algún cuestionario de ${CNAME[c]}</div><div class="stat"><b>${avg!=null?fmt(avg):"—"}</b>nota media en ${CNAME[c]}</div></div>
     ${students.length ? `<div class="tbl-wrap"><table><thead><tr><th>Código</th><th>Apodo</th>${c==="ia"?"<th>Nivel</th>":""}<th>Cuestionarios</th><th>Media</th>${head}${c==="ia"?"<th>Otros niveles</th>":""}<th>Última vez</th><th></th></tr></thead><tbody>${rows}</tbody></table></div>
-    <p class="small muted" style="margin-top:8px">${c==="ia" ? "Elija el nivel de cada alumno: el curso le abrirá ese nivel. Las columnas S1–S12 son las sesiones de su nivel; «Otros niveles» cuenta las sesiones con nota en los demás. " : c==="lo" ? "W1–W12 son las unidades de Writer y C1–C12 las de Calc. " : ""}Cada casilla muestra la mejor nota. Pase el ratón por encima para ver el título y la última nota. Se actualiza sola mientras el alumnado trabaja.</p>` : `<p class="muted">Este grupo aún no tiene códigos. Escriba cuántos alumnos tiene y pulse «Crear códigos».</p>`}
+    <p class="small muted" style="margin-top:8px">${c==="ia" ? "Elija el nivel de cada alumno: el curso le abrirá ese nivel. Las columnas S1–S12 son las sesiones de su nivel; «Otros niveles» cuenta las sesiones con nota en los demás. " : c==="lo" ? "W1–W12 son las unidades de Writer y C1–C12 las de Calc. " : c==="esp" ? "L1–L8 son las lecciones de leer y escribir y H1–H8 las de hablar y entender. " : ""}Cada casilla muestra la mejor nota. Pase el ratón por encima para ver el título y la última nota. Se actualiza sola mientras el alumnado trabaja.</p>` : `<p class="muted">Este grupo aún no tiene códigos. Escriba cuántos alumnos tiene y pulse «Crear códigos».</p>`}
     <p class="msg" id="main-msg" hidden></p>`;
 }
 $("#main").addEventListener("submit", async e=>{
