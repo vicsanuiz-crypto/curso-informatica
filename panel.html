@@ -155,7 +155,9 @@ let groups = [], cur = null, students = [], unsubG = null, unsubS = null;
 /* ---- Acceso ---- */
 $("#login").onclick = async ()=>{
   $("#login-msg").hidden = true;
-  try { await signInWithPopup(auth, new GoogleAuthProvider()); }
+  // Pedir siempre que se elija la cuenta: así se puede cambiar si antes se entró con otra
+  const prov = new GoogleAuthProvider(); prov.setCustomParameters({prompt:"select_account"});
+  try { await signInWithPopup(auth, prov); }
   catch(e){ $("#login-msg").hidden = false; $("#login-msg").textContent = "No se pudo entrar: " + (e.code || e.message); }
 };
 $("#logout").onclick = ()=> signOut(auth);
@@ -170,7 +172,9 @@ onAuthStateChanged(auth, user=>{
     renderGroups();
   }, err=>{
     $("#app").hidden = true; $("#login-view").hidden = false;
-    $("#login-msg").hidden = false; $("#login-msg").textContent = "Esta cuenta no tiene permiso para ver el panel. Entre con la cuenta del docente.";
+    // Cuenta sin permiso: se cierra su sesión para poder entrar con la buena
+    const mail = user.email; signOut(auth);
+    $("#login-msg").hidden = false; $("#login-msg").textContent = `La cuenta ${mail} no tiene permiso para ver el panel. Pulse «Entrar con Google» y elija la cuenta del docente.`;
   });
 });
 
