@@ -46,7 +46,10 @@ button{font:inherit;color:inherit;cursor:pointer}
 .en{display:block;color:var(--muted);font-style:italic;font-size:.9em;margin-top:.15em}
 .en::before{content:"EN · ";font-style:normal;font-weight:700;font-size:.75em;letter-spacing:.04em;color:var(--accent)}
 .en-inline{color:var(--muted);font-style:italic;font-weight:400;font-size:.8em}
-body.no-en .en, body.no-en .en-inline, body.no-en .svg-en{display:none}
+body.no-en .en, body.no-en .en-inline, body.no-en .svg-en, body.no-en .tr-en{display:none}
+body.sub-fr .en::before{content:"FR · "}
+.chip.subsel{display:inline-flex;align-items:center;gap:6px}
+.chip.subsel select{font:inherit;font-weight:700;border:0;background:transparent;color:inherit;cursor:pointer}
 
 /* Cabecera */
 .top{position:sticky;top:0;z-index:20;background:var(--surface);border-bottom:1px solid var(--line)}
@@ -408,7 +411,7 @@ details.nav-block > summary::-webkit-details-marker{display:none}
       <span><b>Aula Digital EIPA</b><small>Informática · IA · LibreOffice · Español</small></span>
     </a>
     <div class="ctrls">
-      <button class="chip" id="t-en" aria-pressed="true" title="Mostrar u ocultar los subtítulos en inglés">English subtitles</button>
+      <label class="chip subsel" title="Subtítulos: inglés, francés o ninguno · Subtitles · Sous-titres">💬 Subtítulos <select id="t-sub" aria-label="Subtítulos / Subtitles / Sous-titres"><option value="en">English</option><option value="fr">Français</option><option value="off">No</option></select></label>
       <button class="chip" id="t-big" aria-pressed="false">Letra grande</button>
       <a class="chip acc" id="t-acc" href="#entrar">👤 Entrar con código</a><span class="sync" id="sync" aria-live="polite"></span>
       <a class="chip" href="#guia" style="text-decoration:none;color:inherit">Guía docente</a>
@@ -885,9 +888,12 @@ let CUR_C = "inf";   // curso que se está viendo
 let NIVEL_IA = null; // nivel de La IA y Yo que asigna el docente (si lo hay)
 
 /* ---------- Estado ---------- */
-let S = {done:{}, checks:{}, scores:{}, device:"android", big:false, en:true};
+let S = {done:{}, checks:{}, scores:{}, device:"android", big:false, en:true, sub:null};
 try { const raw = localStorage.getItem("cib-eipa"); if (raw) S = Object.assign(S, JSON.parse(raw)); } catch(e) {}
 if (!S.scores) S.scores = {};
+// Subtítulos: "en" (inglés), "fr" (francés) u "off". S.en se mantiene para el resto del código.
+if (!["en","fr","off"].includes(S.sub)) S.sub = S.en === false ? "off" : "en";
+S.en = S.sub !== "off";
 function save(){
   // Con código de clase, el progreso va a la nube; en este aparato solo quedan las preferencias
   // y el progreso "sin código" que hubiera antes (LOCALP).
@@ -1073,7 +1079,7 @@ function renderHome(){
       <div class="hero-actions"><a class="btn" href="#curso/${c}">Abrir el curso <span class="en-inline" style="color:inherit">Open</span></a>${d ? `<a class="btn ghost" href="#${next.id}">Seguir: ${next.t[0]}</a>` : ""}</div>
     </article>`; });
   h += `</div>
-  <p class="small-note" style="margin-top:14px">${bi(["Use el botón «English subtitles» de arriba para mostrar u ocultar el inglés, y «Letra grande» para leer mejor.","Use the «English subtitles» button at the top to show or hide English, and «Letra grande» for bigger text."])}</p>`;
+  <p class="small-note" style="margin-top:14px">${bi(["Use el botón «Subtítulos» de arriba para elegir inglés, francés o ninguno, y «Letra grande» para leer mejor.","Use the «Subtítulos» button at the top to choose English, French or none, and «Letra grande» for bigger text."])}</p>`;
   return h;
 }
 
@@ -1521,10 +1527,10 @@ function fichaHTML(u){
     h += `</table>`; }
   h += `<h3>${n++}. Marque la respuesta correcta.${en("Tick the correct answer.")}</h3>`;
   u.quiz.forEach((q,qi)=>{ const opts = shuffle(q.o, u.id+"q"+qi);
-    h += `<div class="f-q"><p><b>${qi+1}.</b> ${q.kind==="case" ? `<i>${q.q[0]}</i> ${q.ask[0]}${en(q.q[1]+" "+q.ask[1])}` : `${q.q[0]}${en(q.q[1])}`}</p>${opts.map(([o])=>`<span class="f-opt"><span class="box">☐</span> ${o[0]}${S.en && o[1]!==o[0] ? ` <i style="color:#555">(${o[1]})</i>` : ""}</span>`).join("")}</div>`; });
-  if (u.sort){ const s = u.sort; h += `<h3>${n++}. ${s.ask[0]}${en(s.ask[1])}</h3><table class="f-tbl"><tr><th></th>${s.cats.map(c=>`<th>${c[0]}${S.en&&c[1]!==c[0]?` <i style="font-weight:400">(${c[1]})</i>`:""}</th>`).join("")}</tr>${shuffle(s.items,u.id+"s").map(([it])=>`<tr><td>${it[0]}${S.en && it[1]!==it[0] ? en(it[1]) : ""}</td>${s.cats.map(()=>`<td class="box" style="text-align:center">☐</td>`).join("")}</tr>`).join("")}</table>`; }
+    h += `<div class="f-q"><p><b>${qi+1}.</b> ${q.kind==="case" ? `<i>${q.q[0]}</i> ${q.ask[0]}${en(q.q[1]+" "+q.ask[1])}` : `${q.q[0]}${en(q.q[1])}`}</p>${opts.map(([o])=>`<span class="f-opt"><span class="box">☐</span> ${o[0]}${S.en && o[1]!==o[0] ? ` <i style="color:#555">(<span class="tr-en">${o[1]}</span>)</i>` : ""}</span>`).join("")}</div>`; });
+  if (u.sort){ const s = u.sort; h += `<h3>${n++}. ${s.ask[0]}${en(s.ask[1])}</h3><table class="f-tbl"><tr><th></th>${s.cats.map(c=>`<th>${c[0]}${S.en&&c[1]!==c[0]?` <i style="font-weight:400">(<span class="tr-en">${c[1]}</span>)</i>`:""}</th>`).join("")}</tr>${shuffle(s.items,u.id+"s").map(([it])=>`<tr><td>${it[0]}${S.en && it[1]!==it[0] ? en(it[1]) : ""}</td>${s.cats.map(()=>`<td class="box" style="text-align:center">☐</td>`).join("")}</tr>`).join("")}</table>`; }
   const where = u.where || (u.dev==="pc" ? ["En el ordenador","On the computer"] : u.dev==="movil" ? ["En el móvil","On the phone"] : ["En el ordenador o el móvil","On the device"]);
-  h += `<h3>${n++}. ${where[0]}: marque lo que sabe hacer.${en(where[1]+": tick what you can do.")}</h3><table class="f-tbl"><tr><th>Tarea${S.en?" <i style='font-weight:400'>(Task)</i>":""}</th><th>Solo/a${S.en?" <i style='font-weight:400'>(On my own)</i>":""}</th><th>Con ayuda${S.en?" <i style='font-weight:400'>(With help)</i>":""}</th></tr>${u.practice.map(p=>`<tr><td>${p[0]}${en(p[1])}</td><td class="box" style="text-align:center">☐</td><td class="box" style="text-align:center">☐</td></tr>`).join("")}</table>`;
+  h += `<h3>${n++}. ${where[0]}: marque lo que sabe hacer.${en(where[1]+": tick what you can do.")}</h3><table class="f-tbl"><tr><th>Tarea${S.en?" <i style='font-weight:400'>(<span class='tr-en'>Task</span>)</i>":""}</th><th>Solo/a${S.en?" <i style='font-weight:400'>(<span class='tr-en'>On my own</span>)</i>":""}</th><th>Con ayuda${S.en?" <i style='font-weight:400'>(<span class='tr-en'>With help</span>)</i>":""}</th></tr>${u.practice.map(p=>`<tr><td>${p[0]}${en(p[1])}</td><td class="box" style="text-align:center">☐</td><td class="box" style="text-align:center">☐</td></tr>`).join("")}</table>`;
   h += `<h3>${n}. Escriba una frase sobre lo que ha aprendido hoy.${en("Write a sentence about what you learned today.")}</h3><div class="f-lines"><div></div><div></div></div></section>`;
   return h;
 }
@@ -1541,6 +1547,7 @@ function solHTML(u){
 function printUnits(list){
   const pa = $("#print-area");
   pa.innerHTML = `<div class="cuaderno">${list.map(fichaHTML).join("")}<section class="ficha f-sol"><h2>Solucionario para el docente</h2><p style="margin-bottom:10px">Retire esta página antes de fotocopiar.</p>${list.map(solHTML).join("")}</section></div>`;
+  trApply();
   document.body.classList.add("printing");
   const off = ()=>{ document.body.classList.remove("printing"); window.removeEventListener("afterprint", off); };
   window.addEventListener("afterprint", off);
@@ -1661,16 +1668,57 @@ function route(){
   window.scrollTo(0,0);
 }
 
+/* ---------- Subtítulos en francés ----------
+   El francés se guarda en datos-fr.js (clave: el texto inglés). Se carga solo si alguien elige «Français».
+   Cada subtítulo inglés (.en, .en-inline, .svg-en, .tr-en) se cambia por su traducción; el original queda en data-en0. */
+const TR_SEL = ".en, .en-inline, .svg-en, .tr-en";
+const TR_PAT = [
+  [/^✔ Well done! ?([\s\S]*)$/, m=>"✔ Très bien ! " + trEN(m[1])],
+  [/^Quizzes done: (\d+) of (\d+)\.(?: Average \(best marks\): ([\d.,]+)\.)?$/, m=>`Questionnaires faits : ${m[1]} sur ${m[2]}.` + (m[3] ? ` Moyenne (meilleures notes) : ${m[3]}.` : "")],
+  [/^You got (\d+) of (\d+) right first time\.(?: Your best mark: ([\d.,]+)\.)?$/, m=>`${m[1]} bonnes réponses sur ${m[2]} au premier essai.` + (m[3] ? ` Meilleure note : ${m[3]}.` : "")],
+  [/^Your marks are saved in your account \(code (.+)\)\. Your teacher can see them too\.$/, m=>`Vos notes sont enregistrées dans votre compte (code ${m[1]}). Votre professeur les voit aussi.`],
+  [/^(\d+) paragraphs selected\.$/, m=>`${m[1]} paragraphes sélectionnés.`],
+  [/^(\d+) of 4 done\. Keep going!$/, m=>`${m[1]} sur 4. Continuez !`],
+  [/^Correct: (\S+) = (.+)\.$/, m=>`Juste : ${m[1]} = ${m[2]}.`],
+  [/^Calc shows an error \((.+)\)\. Check function names and the ; between parts\.$/, m=>`Calc affiche une erreur (${m[1]}). Vérifiez les noms des fonctions et les ; entre les parties.`]
+];
+function trEN(s){
+  const k = String(s).trim();
+  if (typeof FR === "undefined") return s;
+  if (FR[k]) return FR[k];
+  for (const [re, f] of TR_PAT){ const m = k.match(re); if (m) return f(m); }
+  return s; // sin traducción: se deja en inglés
+}
+let FR_LOADING = null;
+function loadFR(){
+  if (typeof FR !== "undefined") return Promise.resolve();
+  return FR_LOADING || (FR_LOADING = new Promise(res=>{ const sc = document.createElement("script"); sc.src = "datos-fr.js"; sc.onload = sc.onerror = ()=>res(); document.head.appendChild(sc); }));
+}
+function trApply(){
+  const mode = S.sub === "fr" && typeof FR !== "undefined" ? "fr" : "en";
+  document.querySelectorAll(TR_SEL).forEach(el=>{
+    if (el.dataset.en0 === undefined){ if (mode === "en") return; el.dataset.en0 = el.innerHTML; }
+    if (el.dataset.trs === mode) return;
+    el.dataset.trs = mode;
+    el.innerHTML = mode === "fr" ? trEN(el.dataset.en0) : el.dataset.en0;
+    el.setAttribute("lang", mode);
+  });
+}
+// Lo que se añade después (correcciones, notas, simuladores…) también se traduce
+new MutationObserver(()=>{ if (S.sub === "fr") trApply(); }).observe(document.body, {childList:true, subtree:true});
+
 /* ---------- Eventos ---------- */
 function applyPrefs(){
+  S.en = S.sub !== "off";
   document.body.classList.toggle("no-en", !S.en);
+  document.body.classList.toggle("sub-fr", S.sub === "fr");
   document.documentElement.classList.toggle("big", S.big);
   document.body.classList.toggle("dev-android", S.device==="android");
   document.body.classList.toggle("dev-iphone", S.device==="iphone");
-  $("#t-en").setAttribute("aria-pressed", S.en); $("#t-en").textContent = S.en ? "English subtitles: ON" : "English subtitles: OFF";
+  $("#t-sub").value = S.sub;
   $("#t-big").setAttribute("aria-pressed", S.big);
 }
-$("#t-en").addEventListener("click", ()=>{ S.en = !S.en; save(); applyPrefs(); if (location.hash==="#cuaderno") route(); });
+$("#t-sub").addEventListener("change", async e=>{ S.sub = e.target.value; save(); if (S.sub==="fr") await loadFR(); applyPrefs(); route(); trApply(); });
 $("#t-big").addEventListener("click", ()=>{ S.big = !S.big; save(); applyPrefs(); });
 $("#nav-toggle").addEventListener("click", ()=>{ const a = $("#aside"); a.classList.toggle("open"); $("#nav-toggle").setAttribute("aria-expanded", a.classList.contains("open")); });
 document.addEventListener("click", e=>{
@@ -1729,6 +1777,7 @@ document.addEventListener("submit", async e=>{
 });
 window.addEventListener("hashchange", route);
 applyPrefs(); accUI(); route();
+if (S.sub === "fr") loadFR().then(()=>{ applyPrefs(); trApply(); });
 (async ()=>{ const c = normCode(storedCode()); if (!c) return;
   const a = $("#t-acc"); if (a) a.textContent = "👤 Conectando…";
   try { await cloudLogin(c, false); route(); }
