@@ -1025,7 +1025,8 @@ function esVoices(){ try { const v = speechSynthesis.getVoices() || [], es = x=>
 // Voz y tono de cada persona de un diálogo (sp 0 o 1): con dos voces, una para cada una; si no, la segunda con otro tono
 function spVoice(sp){ const v = esVoices(); return v.length >= 2 ? {voice:v[sp ? 1 : 0], pitch:1} : {voice:v[0] || null, pitch:sp ? 1.35 : 1}; }
 let SPK = 0; // cada speak() o speakDialog() nuevo deja sin efecto el diálogo que estuviera sonando
-function utter(text, rate, sp){ const ut = new SpeechSynthesisUtterance(text), o = spVoice(sp); ut.lang = "es-ES"; ut.rate = rate; ut.pitch = o.pitch; if (o.voice) ut.voice = o.voice; return ut; }
+let UTT = null; // Chrome pierde el «onend» si la frase que suena no la guarda nadie: se guarda aquí
+function utter(text, rate, sp){ const ut = new SpeechSynthesisUtterance(text), o = spVoice(sp); ut.lang = "es-ES"; ut.rate = rate; ut.pitch = o.pitch; if (o.voice) ut.voice = o.voice; return UTT = ut; }
 function speak(text, rate = 0.9, sp = 0){ SPK++; try { if (!window.speechSynthesis || !text) return; speechSynthesis.cancel(); speechSynthesis.speak(utter(text, rate, sp)); } catch(e) {} }
 // Lee un diálogo [[persona, texto], …] turno a turno: el siguiente empieza cuando acaba el anterior
 function speakDialog(turns){ try {
