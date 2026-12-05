@@ -893,7 +893,9 @@ const unitsOf = c => U.filter(u=>u.c===c);
 function unitNum(u){ const C = COURSES[u.c], list = C.pernum ? U.filter(x=>x.c===u.c && x.b===u.b) : unitsOf(u.c); return list.indexOf(u) + 1; }
 function unitLabel(u){ const w = COURSES[u.c].word; return [`${w[0]} ${unitNum(u)}`, `${w[1]} ${unitNum(u)}`]; }
 let CUR_C = "inf";   // curso que se está viendo
-let NIVEL_IA = null; // nivel de La IA y Yo que asigna el docente (si lo hay)
+let NIVEL = {ia:null, esp:null}; // nivel que asigna el docente en los cursos con niveles (ver niveles.js)
+// Bloques del nivel del alumno (o del nivel por defecto); null en los cursos sin niveles
+function misBloques(c){ return bloquesDeNivel(c, NIVEL[c] ?? null); }
 
 /* ---------- Estado ---------- */
 let S = {done:{}, checks:{}, scores:{}, device:"android", big:false, en:true, sub:null};
@@ -935,13 +937,13 @@ async function cloudLogin(code, remember){
   const d = snap.data();
   if (!CODE) LOCALP = {done:S.done, checks:S.checks, scores:S.scores};
   CODE = code; S.done = d.done || {}; S.checks = d.checks || {}; S.scores = d.scores || {};
-  NIVEL_IA = [1,2,3].includes(d.nivelIA) ? d.nivelIA : null;
+  NIVEL = {ia:nivelValido("ia", d.nivelIA), esp:nivelValido("esp", d.nivelEsp)};
   try { sessionStorage.setItem("cib-code", code); if (remember) localStorage.setItem("cib-code", code); } catch(e) {}
   accUI(); setSync("ok");
 }
 function cloudLogout(){
   if (LOCALP){ S.done = LOCALP.done; S.checks = LOCALP.checks; S.scores = LOCALP.scores; }
-  CODE = null; LOCALP = null; NIVEL_IA = null; clearTimeout(pushT);
+  CODE = null; LOCALP = null; NIVEL = {ia:null, esp:null}; clearTimeout(pushT);
   try { sessionStorage.removeItem("cib-code"); localStorage.removeItem("cib-code"); } catch(e) {}
   accUI();
 }
@@ -1062,8 +1064,8 @@ function renderNav(cur){
     h += `<a class="nav-link nav-course ${cur==="curso/"+CUR_C?"cur":""}" href="#curso/${CUR_C}"><span class="nav-num">${C.ic}</span><span><b>${C.t[0]}</b><span class="en">${C.t[1]}</span></span></a>`;
     const curU = U.find(x=>x.id===cur);
     for (const k of C.blocks){
-      // En La IA y Yo solo se despliega el nivel que se está viendo (o el asignado)
-      const open = CUR_C!=="ia" || (curU ? curU.b===k : k===("N"+(NIVEL_IA||1)));
+      // En los cursos con niveles solo se despliega el bloque que se está viendo o los del nivel asignado
+      const mb = misBloques(CUR_C), open = !mb || (curU ? curU.b===k : mb.includes(k));
       h += `<details class="nav-block" ${open ? "open" : ""}><summary><p>${B[k][0]}<span class="en">${B[k][1]}</span></p></summary>`;
       U.forEach(u=>{ if (u.c !== CUR_C || u.b !== k) return;
         h += `<a class="nav-link ${cur===u.id?"cur":""} ${S.done[u.id]?"done":""}" href="#${u.id}"><span class="nav-num">${S.done[u.id]?"✔":unitNum(u)}</span><span>${u.t[0]}<span class="en">${u.t[1]}</span></span>${S.scores[u.id] ? `<span class="nav-score">${fmtNota(S.scores[u.id].best)}</span>` : ""}</a>`; });
@@ -1093,7 +1095,7 @@ function renderHome(){
   CKEYS.forEach((c,i)=>{ const C = COURSES[c], L = unitsOf(c), d = courseDone(c), sc = L.filter(u=>S.scores[u.id]);
     const avg = sc.length ? sc.reduce((a,u)=>a+S.scores[u.id].best,0)/sc.length : null;
     const next = L.find(u=>!S.done[u.id]) || L[0];
-    const lvl = c==="ia" && NIVEL_IA ? `<span class="tag">Su nivel: ${NIVEL_IA}</span>` : "";
+    const lvl = NIVEL[c] ? `<span class="tag">Su nivel: ${c==="ia" ? NIVEL.ia : nombreNivel(c, NIVEL[c])[0]}</span>` : "";
     h += `<article class="course-card c-${c}">
       <p class="eyebrow">Curso ${i+1} · ${C.blocks.length} ${c==="ia"?"niveles":"bloques"} · ${L.length} ${c==="ia"?"sesiones":c==="esp"?"lecciones":"unidades"}</p>
       <h2><span aria-hidden="true">${C.ic}</span> ${C.t[0]}</h2><span class="en">${C.t[1]}</span>
@@ -1117,12 +1119,14 @@ function renderCourse(c){
     esp:["Para empezar a leer, escribir y hablar en español. Toca los dibujos para oír las palabras.","To start reading, writing and speaking Spanish. Tap the pictures to hear the words."]
   }[c];
   const first = unitsOf(c)[0];
+  // «Empezar» lleva a la primera lección del nivel del alumno
+  const startOf = (c, first) => { const mb = misBloques(c); return (mb && unitsOf(c).find(u=>u.b===mb[0])) || first; };
   h += `<div class="hero"><div>
     <p class="eyebrow">Aula Digital EIPA · Curso ${CKEYS.indexOf(c)+1} de ${CKEYS.length}</p>
     <h1><span aria-hidden="true">${C.ic}</span> ${C.t[0]}</h1>
     <p class="en" style="font-size:1.1rem">${C.t[1]}</p>
     <p class="lead">${bi(intro)}</p>
-    <div class="hero-actions"><a class="btn" href="#${c==="ia" && NIVEL_IA ? "ia"+NIVEL_IA+"s1" : first.id}">Empezar <span class="en-inline" style="color:inherit">Start</span></a>${c==="inf" ? `<a class="btn ghost" href="#u10">Ir al móvil <span class="en-inline">Phone units</span></a>` : ""}${c==="lo" ? `<a class="btn ghost" href="#k1">Ir a Calc <span class="en-inline">Go to Calc</span></a>` : ""}<a class="btn ghost" href="#inicio">← Todos los cursos</a></div>
+    <div class="hero-actions"><a class="btn" href="#${startOf(c, first).id}">Empezar <span class="en-inline" style="color:inherit">Start</span></a>${c==="inf" ? `<a class="btn ghost" href="#u10">Ir al móvil <span class="en-inline">Phone units</span></a>` : ""}${c==="lo" ? `<a class="btn ghost" href="#k1">Ir a Calc <span class="en-inline">Go to Calc</span></a>` : ""}<a class="btn ghost" href="#inicio">← Todos los cursos</a></div>
   </div><figure class="fig big-ic" aria-hidden="true">${c==="inf" ? SVG.pc : `<span>${C.ic}</span>`}</figure></div>
   <div class="steps">
     <div class="step"><b>1</b>${bi(["Aprendemos: leemos y escuchamos la explicación.","Learn: read and listen to the explanation."])}</div>
@@ -1131,7 +1135,7 @@ function renderCourse(c){
     <div class="step"><b>4</b>${bi(c==="ia" ? ["La tarea, con la IA de verdad.","The task, with a real AI."] : c==="lo" ? ["Lo hacemos en LibreOffice de verdad.","Do it in real LibreOffice."] : c==="esp" ? ["Lo usamos en clase y en la calle.","Use it in class and in the street."] : ["Lo hacemos en el ordenador o el móvil de verdad.","Do it on a real computer or phone."])}</div>
   </div>`;
   for (const k of C.blocks){
-    const mine = c==="ia" && NIVEL_IA && k==="N"+NIVEL_IA;
+    const mine = !!NIVEL[c] && misBloques(c).includes(k);
     h += `<section class="bloque"><h2>${B[k][0]} <span class="en-inline">${B[k][1]}</span>${mine ? ` <span class="tag mine">Tu nivel</span>` : ""}</h2><div class="ucards">`;
     U.forEach(u=>{ if (u.c !== c || u.b !== k) return; const lab = unitLabel(u);
       h += `<a class="ucard ${S.done[u.id]?"done":""}" href="#${u.id}"><span class="meta"><span>${u.ic ? u.ic+" " : ""}${lab[0]}</span><span>${S.scores[u.id] ? `Nota: ${fmtNota(S.scores[u.id].best)}` : ""}${S.scores[u.id] && S.done[u.id] ? " · " : ""}${S.done[u.id]?"✔ Terminada":""}</span></span><h3>${u.t[0]}</h3><span class="en">${u.t[1]}</span><span><span class="tag">${c==="inf" ? DEV[u.dev][0] : B[u.b][0].split(":")[0].split(" · ")[0]}</span></span></a>`; });
@@ -1666,8 +1670,8 @@ function renderNotas(){
     <p class="small-note" style="margin-top:8px">${CODE ? bi([`Sus notas se guardan en su cuenta (código ${CODE}). Su docente también las ve.`,`Your marks are saved in your account (code ${CODE}). Your teacher can see them too.`]) : bi(["Sin código, las notas se guardan solo en este aparato. Entre con su código de clase para guardarlas en su cuenta.","Without a code, marks are saved only on this device. Sign in with your class code to save them in your account."])}</p></div>`;
   CKEYS.forEach(c=>{ const C = COURSES[c], L = unitsOf(c), hechas = L.filter(u=>S.scores[u.id]);
     const media = hechas.length ? hechas.reduce((a,u)=>a+S.scores[u.id].best,0)/hechas.length : null;
-    // En La IA y Yo solo se listan los niveles con actividad (o el asignado)
-    const show = c!=="ia" ? L : L.filter(u=>hechas.some(x=>x.b===u.b) || u.b==="N"+(NIVEL_IA||1));
+    // En los cursos con niveles solo se listan los bloques del nivel asignado y los que tienen notas
+    const mb = misBloques(c), show = !mb ? L : L.filter(u=>hechas.some(x=>x.b===u.b) || mb.includes(u.b));
     h += `<section class="bloque"><h2>${C.ic} ${C.t[0]} <span class="en-inline">${C.t[1]}</span></h2>
       <p>${bi([`Cuestionarios hechos: ${hechas.length} de ${L.length}.${media!==null ? ` Nota media (con sus mejores notas): ${fmtNota(media)}.` : ""}`,`Quizzes done: ${hechas.length} of ${L.length}.${media!==null ? ` Average (best marks): ${fmtNota(media)}.` : ""}`])}</p>
       <table class="notas-tbl"><thead><tr><th class="hide-sm">Bloque</th><th>Unidad · Unit</th><th class="hide-sm">Aciertos · Right</th><th style="text-align:right">Nota · Mark</th><th style="text-align:right">Mejor · Best</th></tr></thead><tbody>${show.map(u=>{ const sc = S.scores[u.id];
