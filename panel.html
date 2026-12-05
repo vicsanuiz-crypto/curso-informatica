@@ -141,14 +141,16 @@ const COLS = {
 };
 const CNAME = {inf:"Informática básica", ia:"La IA y Yo", lo:"LibreOffice", esp:"Español interactivo"};
 let curC = "inf";
-let espVer = "INI"; // nivel de Español cuyas columnas se ven (no cambia al repintar)
+// Nivel de Español de un alumno (sin asignar = Inicial) y las lecciones de un nivel
+const espLvl = s => nivelValido("esp", s && s.nivelEsp) || NIVELES.esp.def;
+const colsEsp = k => COLS.esp.filter(x=>bloquesDeNivel("esp", k).includes(x.b));
 // Nivel de La IA y Yo de un alumno: el asignado o, si no hay, el que más ha usado
 function iaLevel(s){
   if ([1,2,3].includes(s.nivelIA)) return s.nivelIA;
   const sc = s.scores || {}, cnt = [1,2,3].map(l=>Object.keys(sc).filter(k=>sc[k] && k.startsWith("ia"+l+"s")).length);
   return cnt[1] > cnt[0] && cnt[1] >= cnt[2] ? 2 : cnt[2] > cnt[0] ? 3 : 1;
 }
-const colsFor = (s, c) => c==="ia" ? COLS.ia(iaLevel(s)) : c==="esp" ? COLS.esp.filter(k=>bloquesDeNivel("esp", espVer).includes(k.b)) : COLS[c];
+const colsFor = (s, c) => c==="ia" ? COLS.ia(iaLevel(s)) : c==="esp" ? colsEsp(espLvl(s)) : COLS[c];
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const fmt = n => n == null ? "" : (Math.round(n*10)/10).toLocaleString("es-ES");
 const gcls = n => n >= 7 ? "hi" : n >= 5 ? "md" : "lo";
@@ -205,11 +207,11 @@ function selectGroup(id){
 function lastSeen(s){ const t = s.actualizado && s.actualizado.toDate ? s.actualizado.toDate() : null;
   return t ? t.toLocaleDateString("es-ES", {day:"numeric", month:"short"}) + " " + t.toLocaleTimeString("es-ES", {hour:"2-digit", minute:"2-digit"}) : "—"; }
 function stats(s, c){
-  // En Español, «Cuestionarios» y «Media» cuentan todo el curso, no solo las columnas que se ven
-  const sc = s.scores || {}, cols = c==="esp" ? COLS.esp : colsFor(s, c), got = cols.filter(k=>sc[k.id]);
+  // «Cuestionarios» y «Media» cuentan solo el nivel del alumno
+  const sc = s.scores || {}, cols = colsFor(s, c), got = cols.filter(k=>sc[k.id]);
   const media = got.length ? got.reduce((a,k)=>a+sc[k.id].best, 0)/got.length : null;
-  // En La IA y Yo, cuántas sesiones con nota tiene en los otros niveles
-  const otros = c==="esp" ? NIVELES.esp.lista.filter(l=>l.k!==espVer).map(l=>{ const n = COLS.esp.filter(k=>bloquesDeNivel("esp", l.k).includes(k.b) && sc[k.id]).length; return n ? `${l.t[0]}: ${n}` : ""; }).filter(Boolean).join(" · ")
+  // En La IA y Yo y en Español, cuántas lecciones con nota tiene en los otros niveles
+  const otros = c==="esp" ? NIVELES.esp.lista.filter(l=>l.k!==espLvl(s)).map(l=>{ const n = colsEsp(l.k).filter(k=>sc[k.id]).length; return n ? `${l.t[0]}: ${n}` : ""; }).filter(Boolean).join(" · ")
     : c!=="ia" ? "" : [1,2,3].filter(l=>l!==iaLevel(s)).map(l=>{ const n = COLS.ia(l).filter(k=>sc[k.id]).length; return n ? `N${l}: ${n}` : ""; }).filter(Boolean).join(" · ");
   return {n:got.length, total:cols.length, media, otros, last:lastSeen(s)};
 }
@@ -220,12 +222,18 @@ function renderMain(){
   const avg = withMark.length ? withMark.reduce((a,x)=>a+x.media,0)/withMark.length : null;
   const ncols = c==="ia" ? 12 : COLS[c].length;
   const lv = c==="ia" || c==="esp"; // cursos con nivel por alumno
-  const head = c==="ia" ? Array.from({length:12},(_,i)=>`<th class="u">S${i+1}</th>`).join("") : colsFor(null, c).map(k=>`<th class="u" title="${esc(k.t)}">${k.lab}</th>`).join("");
-  const rows = students.map((s,i)=>{ const x = st[i], sc = s.scores || {}, cols = colsFor(s, c);
+  const headOf = cols => cols.map(k=>`<th class="u" title="${esc(k.t)}">${k.lab}</th>`).join("");
+  const row = i=>{ const s = students[i], x = st[i], sc = s.scores || {}, cols = colsFor(s, c);
     const cells = cols.map(k=>{ const v = sc[k.id]; return `<td class="u">${v ? `<span class="g ${gcls(v.best)}" title="${esc(k.t)}: mejor ${fmt(v.best)} · última ${fmt(v.nota)}">${fmt(v.best)}</span>` : `<span class="muted" title="${esc(k.t)}">·</span>`}</td>`; }).join("");
     const lvl = c==="esp" ? `<td><select class="lvl" data-lvl="${s.code}" data-campo="nivelEsp" title="Nivel de Español">${[["","Sin asignar (Inicial)"], ...NIVELES.esp.lista.map(l=>[l.k, l.t[0]])].map(([v,t])=>`<option value="${v}" ${(nivelValido("esp", s.nivelEsp) || "")===v?"selected":""}>${t}</option>`).join("")}</select></td>`
       : c==="ia" ? `<td><select class="lvl" data-lvl="${s.code}" data-campo="nivelIA" title="Nivel de La IA y Yo">${[0,1,2,3].map(l=>`<option value="${l}" ${(s.nivelIA||0)===l?"selected":""}>${l ? "Nivel "+l : "Sin asignar (N"+iaLevel(s)+")"}</option>`).join("")}</select></td>` : "";
-    return `<tr><td class="code">${s.code}</td><td><input class="apodo" data-apodo="${s.code}" value="${esc(s.apodo)}" placeholder="iniciales" maxlength="20"></td>${lvl}<td>${x.n}/${x.total}</td><td>${x.media!=null ? `<span class="g ${gcls(x.media)}">${fmt(x.media)}</span>` : "—"}</td>${cells}${lv ? `<td class="small muted">${x.otros || "—"}</td>` : ""}<td class="small muted">${x.last}</td><td><button class="del" data-del="${s.code}" title="Borrar este código">✕</button></td></tr>`; }).join("");
+    return `<tr><td class="code">${s.code}</td><td><input class="apodo" data-apodo="${s.code}" value="${esc(s.apodo)}" placeholder="iniciales" maxlength="20"></td>${lvl}<td>${x.n}/${x.total}</td><td>${x.media!=null ? `<span class="g ${gcls(x.media)}">${fmt(x.media)}</span>` : "—"}</td>${cells}${lv ? `<td class="small muted">${x.otros || "—"}</td>` : ""}<td class="small muted">${x.last}</td><td><button class="del" data-del="${s.code}" title="Borrar este código">✕</button></td></tr>`; };
+  const table = (idx, head, k) => `<div class="tbl-wrap"><table${k ? ` data-nivel="${k}"` : ""}><thead><tr><th>Código</th><th>Apodo</th>${lv?"<th>Nivel</th>":""}<th>Cuestionarios</th><th>Media</th>${head}${lv?"<th>Otros niveles</th>":""}<th>Última vez</th><th></th></tr></thead><tbody>${idx.map(row).join("")}</tbody></table></div>`;
+  const all = students.map((s,i)=>i);
+  // En Español, una tabla por nivel: cada alumno sale en la de su nivel, con las lecciones de ese nivel
+  const tables = c==="esp" ? NIVELES.esp.lista.map(l=>{ const idx = all.filter(i=>espLvl(students[i])===l.k);
+      return idx.length ? `<h3 style="margin:14px 0 6px">${l.t[0]} · ${idx.length} ${idx.length===1 ? "alumno" : "alumnos"}</h3>` + table(idx, headOf(colsEsp(l.k)), l.k) : ""; }).join("")
+    : table(all, c==="ia" ? Array.from({length:12},(_,i)=>`<th class="u">S${i+1}</th>`).join("") : headOf(COLS[c]), "");
   const tabs = Object.keys(CNAME).map(k=>`<button role="tab" data-tab="${k}" aria-selected="${k===c}">${CNAME[k]}</button>`).join("");
   $("#main").innerHTML = `
     <div class="ghead"><h2>${esc(g.nombre)}</h2>
@@ -237,9 +245,8 @@ function renderMain(){
       </div></div>
     <div class="tabs" role="tablist">${tabs}</div>
     <div class="stats"><div class="stat"><b>${students.length}</b>alumnos</div><div class="stat"><b>${st.filter(x=>x.n>0).length}</b>han hecho algún cuestionario de ${CNAME[c]}</div><div class="stat"><b>${avg!=null?fmt(avg):"—"}</b>nota media en ${CNAME[c]}</div></div>
-    ${students.length && c==="esp" ? `<div class="row" style="margin:8px 0"><span class="small">Ver:</span>${NIVELES.esp.lista.map(l=>`<button class="btn ${espVer===l.k ? "" : "ghost"}" data-ver="${l.k}" aria-pressed="${espVer===l.k}">${l.t[0]}</button>`).join("")}</div>` : ""}
-    ${students.length ? `<div class="tbl-wrap"><table><thead><tr><th>Código</th><th>Apodo</th>${lv?"<th>Nivel</th>":""}<th>Cuestionarios</th><th>Media</th>${head}${lv?"<th>Otros niveles</th>":""}<th>Última vez</th><th></th></tr></thead><tbody>${rows}</tbody></table></div>
-    <p class="small muted" style="margin-top:8px">${c==="ia" ? "Elija el nivel de cada alumno: el curso le abrirá ese nivel. Las columnas S1–S12 son las sesiones de su nivel; «Otros niveles» cuenta las sesiones con nota en los demás. " : c==="lo" ? "W1–W12 son las unidades de Writer y C1–C12 las de Calc. " : c==="esp" ? "Elija el nivel de cada alumno: el curso le abrirá ese nivel. Con «Ver» cambia las columnas: L1–L16 (leer y escribir) y H1–H8 (hablar y entender) son Inicial; A1·1–A1·12, el nivel A1. «Cuestionarios» y «Media» cuentan todo el curso. " : ""}Cada casilla muestra la mejor nota. Pase el ratón por encima para ver el título y la última nota. Se actualiza sola mientras el alumnado trabaja.</p>` : `<p class="muted">Este grupo aún no tiene códigos. Escriba cuántos alumnos tiene y pulse «Crear códigos».</p>`}
+    ${students.length ? `${tables}
+    <p class="small muted" style="margin-top:8px">${c==="ia" ? "Elija el nivel de cada alumno: el curso le abrirá ese nivel. Las columnas S1–S12 son las sesiones de su nivel; «Otros niveles» cuenta las sesiones con nota en los demás. " : c==="lo" ? "W1–W12 son las unidades de Writer y C1–C12 las de Calc. " : c==="esp" ? "Elija el nivel de cada alumno: el curso le abrirá ese nivel y aquí pasará a la tabla de ese nivel. Inicial: L1–L16 (leer y escribir) y H1–H8 (hablar y entender). A1: A1·1–A1·12. «Cuestionarios» y «Media» cuentan su nivel; «Otros niveles», las lecciones con nota en los demás. " : ""}Cada casilla muestra la mejor nota. Pase el ratón por encima para ver el título y la última nota. Se actualiza sola mientras el alumnado trabaja.</p>` : `<p class="muted">Este grupo aún no tiene códigos. Escriba cuántos alumnos tiene y pulse «Crear códigos».</p>`}
     <p class="msg" id="main-msg" hidden></p>`;
 }
 $("#main").addEventListener("submit", async e=>{
@@ -259,7 +266,6 @@ $("#main").addEventListener("click", async e=>{
   const d = e.target.closest("[data-del]");
   if (d){ if (!confirm(`¿Borrar el código ${d.dataset.del} y todas sus notas? No se puede deshacer.`)) return; await deleteDoc(doc(db, "alumnos", d.dataset.del)); return; }
   const tb = e.target.closest("[data-tab]"); if (tb){ curC = tb.dataset.tab; renderMain(); return; }
-  const vb = e.target.closest("[data-ver]"); if (vb){ espVer = vb.dataset.ver; renderMain(); return; }
   if (e.target.closest("#print")) return printCards();
   if (e.target.closest("#csv")) return downloadCSV();
   if (e.target.closest("#del-group")){
