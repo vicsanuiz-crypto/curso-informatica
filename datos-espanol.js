@@ -454,5 +454,35 @@ const ES_UNITS = [
   ],
   practice:[["Señala y nombra cinco partes del cuerpo.","Point to and name five parts of the body."],["Practica en pareja: «¿Qué te pasa? —Me duele…».","Practise in pairs: «What's wrong? —My … hurts»."]],
   trace:[["✋","mano"],["🦶","pie"],["👁️","ojo"],["🦷","diente"]]
+},
+/* === A1 · SITUACIONES DE CADA DÍA === */
+{ id:"a1s1", c:"esp", b:"A1", ic:"🏛️", t:["En la oficina: tus datos","At the office: your details"],
+  goal:["Dar tus datos en una oficina: nombre, apellido, dirección y teléfono.","Give your details at an office: name, surname, address and phone number."],
+  learn:[
+   {h:["Palabras de la oficina","Office words"], pics:[["📄","el formulario","the form"],["🏠","la dirección","the address"],["📞","el teléfono","the phone number"],["📧","el correo electrónico","the email"],["✍️","la firma","the signature"],["📅","la cita","the appointment"]]},
+   {h:["Diálogo: en el ayuntamiento","Dialogue: at the town hall"], dlg:[
+     ["Funcionaria","Buenos días. ¿Qué necesitas?","Good morning. What do you need?"],
+     ["Kofi","Hola. Quiero empadronarme.","Hello. I want to register on the town census."],
+     ["Funcionaria","Muy bien. ¿Cómo te llamas?","Very well. What's your name?"],
+     ["Kofi","Me llamo Kofi Mensah.","My name is Kofi Mensah."],
+     ["Funcionaria","¿Cómo se escribe Mensah?","How do you spell Mensah?"],
+     ["Kofi","Eme, e, ene, ese, a, hache.","M, E, N, S, A, H."],
+     ["Funcionaria","Gracias. ¿Y tu dirección?","Thanks. And your address?"],
+     ["Kofi","Calle Ejemplo, número doce, en Schamann.","Calle Ejemplo, number twelve, in Schamann."]]},
+   {h:["Los números hasta 100","Numbers up to 100"], p:["Después de treinta, se dice con «y»: treinta y uno, cuarenta y cinco, noventa y nueve.","After thirty, you add «y»: thirty-one, forty-five, ninety-nine."], tiles:["treinta","cuarenta","cincuenta","sesenta","setenta","ochenta","noventa","cien"]},
+   {h:["Así se dice","How to say it"], lines:[["Me llamo Kofi. Mi apellido es Mensah.","My name is Kofi. My surname is Mensah."],["Tengo treinta y cinco años.","I am thirty-five years old."],["Mi teléfono es el 600 000 000.","My phone number is 600 000 000."],["¿Cómo se escribe? ¿Puedes repetir?","How do you spell it? Can you repeat?"]]}
+  ],
+  quiz:[
+   {q:["Escucha y toca","Listen and tap"], say:"la firma", po:[["✍️","la firma","the signature"],["📄","el formulario","the form"],["📅","la cita","the appointment"]]},
+   {q:["Escucha y toca","Listen and tap"], say:"la dirección", po:[["🏠","la dirección","the address"],["📞","el teléfono","the phone number"],["📧","el correo electrónico","the email"]]},
+   {q:["Escucha y elige","Listen and choose"], say:"cuarenta y cinco", o:[["45"],["54"],["15"]]},
+   {q:["¿Qué quiere Kofi?","What does Kofi want?"], o:[["Empadronarse.","To register on the census."],["Comprar pan.","To buy bread."],["Ir al médico.","To go to the doctor."]]},
+   {q:["Lee: «Ayuntamiento. Cita previa: de lunes a viernes, de 9:00 a 14:00». ¿Cuándo hay cita?","Read: «Town hall. Appointments: Monday to Friday, 9:00 to 14:00». When are there appointments?"], o:[["Por la mañana, de lunes a viernes.","In the morning, Monday to Friday."],["Los sábados.","On Saturdays."],["Por la noche.","At night."]]},
+   {q:["—¿Cómo se escribe tu apellido? —…","—How do you spell your surname? —…"], o:[["Ge, a, ere, ce, i, a.","G, A, R, C, I, A."],["Tengo treinta años.","I am thirty years old."],["Vivo en Telde.","I live in Telde."]]},
+   {q:["Yo ___ treinta y dos años.","I ___ thirty-two years old."], o:[["tengo","have"],["soy","am"],["vivo","live"]]},
+   {q:["Yo ___ de Senegal.","I ___ from Senegal."], o:[["soy","am"],["tengo","have"],["llamo","call"]]}
+  ],
+  practice:[["En pareja: uno es el funcionario y el otro da sus datos. Después, cambia de papel.","In pairs: one is the clerk and the other gives their details. Then swap roles."],["Rellena un formulario con datos inventados: nombre, dirección y teléfono.","Fill in a form with made-up details: name, address and phone number."]],
+  trace:[["✍️","la firma"],["🏠","la dirección"],["📞","el teléfono"]]
 }
 ];

@@ -289,6 +289,12 @@ body.esp-on main{font-size:1.06rem}
 .tile{min-width:3.2em;border:2px solid var(--accent);background:var(--surface);color:var(--accent);border-radius:12px;padding:6px 14px;font-size:2rem;font-weight:700;line-height:1.2;cursor:pointer}
 .lines{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:8px}
 .lines li{display:flex;gap:10px;align-items:flex-start}
+.dlg{display:grid;gap:8px;margin-top:10px}
+.turn{display:flex;gap:10px;align-items:flex-start;margin:0;padding:8px 12px;border-radius:12px;background:var(--surface-2);border:1px solid var(--line);max-width:58ch}
+.turn[data-sp="1"]{margin-left:clamp(0px,8vw,48px);border-color:var(--accent)}
+.turn .tx{display:block}
+.turn .who{display:block;font-size:.85em;color:var(--muted)}
+.f-dlg{margin:4px 0;font-size:13pt}
 .lines .es{font-weight:700}
 .say-btn{flex:none;border:2px solid var(--line);background:var(--surface-2);border-radius:8px;padding:4px 10px;cursor:pointer;color:var(--ink)}
 .say-btn.big{font-size:1.1rem;padding:8px 16px;font-weight:700}
@@ -428,6 +434,7 @@ details.nav-block > summary::-webkit-details-marker{display:none}
 </div>
 <div id="print-area"></div>
 
+<script src="niveles.js"></script>
 <script src="datos-ia.js"></script>
 <script src="datos-libreoffice.js"></script>
 <script src="datos-espanol.js"></script>
@@ -505,7 +512,8 @@ const B = {
  W:["Writer: documentos de texto","Writer: text documents"],
  K:["Calc: hojas de cálculo","Calc: spreadsheets"],
  L:["Leer y escribir","Reading and writing"],
- H:["Hablar y entender","Speaking and understanding"]
+ H:["Hablar y entender","Speaking and understanding"],
+ A1:["A1 · Situaciones de cada día","A1 · Everyday situations"]
 };
 const DEV = {pc:["Ordenador","Computer"], movil:["Móvil","Phone"], ambos:["Ordenador y móvil","Computer and phone"]};
 
@@ -517,7 +525,7 @@ const COURSES = {
       d:["Usar la inteligencia artificial sin miedo: hablarle, pedirle bien, crear imágenes y vídeos y que no te engañen. Tres niveles.","Use artificial intelligence without fear: talk to it, ask well, create images and videos, and don't get tricked. Three levels."]},
  lo: {t:["LibreOffice","LibreOffice"], ic:"📝", blocks:["W","K"], word:["Unidad","Unit"], pernum:true,
       d:["El documento de texto (Writer) y la hoja de cálculo (Calc): cartas, currículum, tablas, sumas, gráficos y un presupuesto.","Text documents (Writer) and spreadsheets (Calc): letters, CV, tables, sums, charts and a budget."]},
- esp:{t:["Español interactivo","Interactive Spanish"], ic:"🗣️", blocks:["L","H"], word:["Lección","Lesson"], pernum:true,
+ esp:{t:["Español interactivo","Interactive Spanish"], ic:"🗣️", blocks:["L","H","A1"], word:["Lección","Lesson"], pernum:true,
       d:["Desde cero: las letras, las primeras palabras y las frases para el día a día. Con dibujos y audio.","From scratch: letters, first words and everyday phrases. With pictures and audio."]}
 };
 const CKEYS = Object.keys(COURSES);
@@ -1010,7 +1018,22 @@ function escA(x){ return String(x).replace(/&/g,"&amp;").replace(/"/g,"&quot;").
 /* Voz en español: speak() corta lo que suene y lee el texto. Palabras y sílabas a 0,8; frases a 0,9. */
 function esVoice(){ try { const v = speechSynthesis.getVoices(); return v.find(x=>/^es[-_]ES/i.test(x.lang)) || v.find(x=>/^es([-_]|$)/i.test(x.lang)) || null; } catch(e){ return null; } }
 function hasSpanishVoice(){ return !!(window.speechSynthesis && esVoice()); }
-function speak(text, rate = 0.9){ try { if (!window.speechSynthesis || !text) return; speechSynthesis.cancel(); const ut = new SpeechSynthesisUtterance(text); ut.lang = "es-ES"; ut.rate = rate; const v = esVoice(); if (v) ut.voice = v; speechSynthesis.speak(ut); } catch(e) {} }
+// Todas las voces en español del aparato, primero las de España (puede estar vacía: Chrome las carga tarde)
+function esVoices(){ try { const v = speechSynthesis.getVoices() || [], es = x=>/^es[-_]ES/i.test(x.lang); return v.filter(es).concat(v.filter(x=>/^es([-_]|$)/i.test(x.lang) && !es(x))); } catch(e){ return []; } }
+// Voz y tono de cada persona de un diálogo (sp 0 o 1): con dos voces, una para cada una; si no, la segunda con otro tono
+function spVoice(sp){ const v = esVoices(); return v.length >= 2 ? {voice:v[sp ? 1 : 0], pitch:1} : {voice:v[0] || null, pitch:sp ? 1.35 : 1}; }
+let SPK = 0; // cada speak() o speakDialog() nuevo deja sin efecto el diálogo que estuviera sonando
+function utter(text, rate, sp){ const ut = new SpeechSynthesisUtterance(text), o = spVoice(sp); ut.lang = "es-ES"; ut.rate = rate; ut.pitch = o.pitch; if (o.voice) ut.voice = o.voice; return ut; }
+function speak(text, rate = 0.9, sp = 0){ SPK++; try { if (!window.speechSynthesis || !text) return; speechSynthesis.cancel(); speechSynthesis.speak(utter(text, rate, sp)); } catch(e) {} }
+// Lee un diálogo [[persona, texto], …] turno a turno: el siguiente empieza cuando acaba el anterior
+function speakDialog(turns){ try {
+  if (!window.speechSynthesis || !turns || !turns.length) return;
+  const tok = ++SPK, who = [...new Set(turns.map(t=>t[0]))]; speechSynthesis.cancel();
+  const say = i => { if (tok !== SPK || i >= turns.length) return;
+    const ut = utter(turns[i][1], 0.9, who.indexOf(turns[i][0]) === 1 ? 1 : 0);
+    ut.onend = ut.onerror = ()=>setTimeout(()=>say(i + 1), 350); speechSynthesis.speak(ut); };
+  say(0);
+} catch(e) {} }
 function sayRate(t){ return /\s/.test(String(t).trim()) ? 0.9 : 0.8; }
 // Aviso si el aparato no tiene voz en español. En Chrome la lista de voces llega tarde: se espera un poco antes de avisar.
 function checkVoice(force){ const t = document.getElementById("novoice"); if (!t) return; let n = 0; try { n = window.speechSynthesis ? speechSynthesis.getVoices().length : 0; } catch(e) {} if (n || force || !window.speechSynthesis) t.hidden = hasSpanishVoice(); }
@@ -1126,6 +1149,9 @@ function learnCard(l){
   if (l.android) body += `<div class="dev-only android"><span class="devtag">Android</span><p>${bi(l.android)}</p></div><div class="dev-only iphone"><span class="devtag">iPhone</span><p>${bi(l.iphone)}</p></div>`;
   if (l.pics) body += `<div class="pics">${l.pics.map(p=>`<button class="pic" data-say="${escA(p[1])}"><span class="em" aria-hidden="true">${p[0]}</span>${bi([p[1],p[2]])}</button>`).join("")}</div>`;
   if (l.tiles) body += `<div class="tiles">${l.tiles.map(t=>`<button class="tile" data-say="${escA(t)}">${t}</button>`).join("")}</div>`;
+  if (l.dlg){ const who = [...new Set(l.dlg.map(t=>t[0]))];
+    body += `<div class="dlg">${l.dlg.map(t=>{ const sp = who.indexOf(t[0]) === 1 ? 1 : 0;
+      return `<p class="turn" data-sp="${sp}"><button class="say-btn" data-say="${escA(t[1])}" data-sp="${sp}" aria-label="Escuchar">🔊</button><span class="tx"><b class="who">${t[0]}</b>${bi([t[1],t[2]])}</span></p>`; }).join("")}</div>`; }
   if (l.lines) body += `<ul class="lines">${l.lines.map(x=>`<li><button class="say-btn" data-say="${escA(x[0])}" aria-label="Escuchar">🔊</button><span>${bi(x)}</span></li>`).join("")}</ul>`;
   if (l.tip) body += `<p class="tip">💡 ${bi(l.tip)}</p>`;
   const img = l.img ? `<figure class="fig">${SVG[l.img]}</figure>` : "";
@@ -1492,6 +1518,8 @@ function fichaESP(u){
   let h = `<section class="ficha f-esp"><div class="f-head"><div><p class="f-eyebrow">Aula Digital EIPA · ${C.t[0]} · ${B[u.b][0]} · ${lab[0]}</p><h2>${u.ic ? u.ic+" " : ""}${u.t[0]}</h2>${en(u.t[1])}</div><div class="f-id"><p>Nombre: ______________________</p><p>Fecha: _____________</p></div></div>`;
   const tr = u.trace || espPics(u).slice(0, 4).map(p=>[p[0], p[1]]);
   h += `<h3>${n++}. Repasa y copia.${en("Trace and copy.")}</h3><table class="f-tr">${tr.map(t=>`<tr><td class="f-em">${t[0]}</td><td><span class="f-trace">${t[1]}</span></td><td class="f-copy-td"><div class="f-copy"></div></td></tr>`).join("")}</table>`;
+  const dg = (u.learn.find(l=>l.dlg) || {}).dlg;
+  if (dg) h += `<h3>${n++}. Lee el diálogo.${en("Read the dialogue.")}</h3>${dg.map(t=>`<p class="f-dlg"><b>${t[0]}:</b> ${t[1]}${en(t[2])}</p>`).join("")}`;
   const pics = espPics(u), psh = shuffle(pics, u.id+"m");
   if (pics.length){
     h += `<h3>${n++}. Une el dibujo con la palabra. Escribe la letra.${en("Match the picture with the word. Write the letter.")}</h3><table class="f-match f-match-esp">`;
@@ -1507,7 +1535,7 @@ function fichaESP(u){
   return h + `</section>`;
 }
 function solESP(u){
-  const lab = unitLabel(u); let n = 2;
+  const lab = unitLabel(u); let n = u.learn.some(l=>l.dlg) ? 3 : 2;
   let h = `<div class="sol-u"><h3>${COURSES[u.c].t[0]} · ${B[u.b][0]} · ${lab[0]}. ${u.t[0]}</h3>`;
   const pics = espPics(u);
   if (pics.length){ const psh = shuffle(pics, u.id+"m"), pos = {}; psh.forEach(([w,oi],i)=>{ pos[oi] = LETTERS[i]; });
@@ -1729,7 +1757,7 @@ $("#t-big").addEventListener("click", ()=>{ S.big = !S.big; save(); applyPrefs()
 $("#nav-toggle").addEventListener("click", ()=>{ const a = $("#aside"); a.classList.toggle("open"); $("#nav-toggle").setAttribute("aria-expanded", a.classList.contains("open")); });
 document.addEventListener("click", e=>{
   const sy = e.target.closest("[data-say]");
-  if (sy && !sy.classList.contains("opt")){ speak(sy.dataset.say, sayRate(sy.dataset.say)); return; }
+  if (sy && !sy.classList.contains("opt")){ speak(sy.dataset.say, sayRate(sy.dataset.say), +sy.dataset.sp || 0); return; }
   const opt = e.target.closest(".opt");
   if (opt && opt.dataset.say) speak(opt.dataset.say, sayRate(opt.dataset.say));
   if (opt && !opt.disabled){ const qd = opt.closest(".q"), u = U.find(x=>x.id===qd.dataset.u), q = u.quiz[+qd.dataset.q], fb = qd.querySelector(".fb");
@@ -1766,7 +1794,9 @@ document.addEventListener("click", e=>{
   if (pr){ printUnits([U.find(x=>x.id===pr.dataset.print)]); return; }
   if (e.target.closest("[data-printall]")){ try { window.print(); } catch(err) {} return; }
   const ls = e.target.closest("[data-listen]");
-  if (ls){ try { const box = ls.closest(".learn-text"); speak([...box.querySelectorAll(".es")].map(x=>x.textContent).join(". "), 0.9); } catch(err) {} return; }
+  if (ls){ try { const box = ls.closest(".learn-text"), dl = box.querySelector(".dlg");
+    if (dl){ speakDialog([...dl.querySelectorAll(".turn")].map(t=>[t.querySelector(".who").textContent, t.querySelector("[data-say]").dataset.say])); return; }
+    speak([...box.querySelectorAll(".es")].map(x=>x.textContent).join(". "), 0.9); } catch(err) {} return; }
 });
 document.addEventListener("change", e=>{ const c = e.target.closest("[data-check]"); if (!c) return; S.checks[c.dataset.check] = c.checked; save(); c.closest(".check").classList.toggle("on", c.checked); });
 document.addEventListener("submit", async e=>{
