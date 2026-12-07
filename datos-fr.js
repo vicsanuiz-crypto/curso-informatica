@@ -26,7 +26,6 @@ const FR = {
 "Open": "Ouvrir",
 "Use artificial intelligence without fear: talk to it, ask well, create images and videos, and don't get tricked. Three levels.": "Utiliser l'intelligence artificielle sans peur : lui parler, bien lui demander, créer des images et des vidéos, et ne pas se faire piéger. Trois niveaux.",
 "Text documents (Writer) and spreadsheets (Calc): letters, CV, tables, sums, charts and a budget.": "Documents texte (Writer) et tableurs (Calc) : lettres, CV, tableaux, sommes, graphiques et un budget.",
-"From scratch: letters, first words and everyday phrases. With pictures and audio.": "Depuis zéro : les lettres, les premiers mots et les phrases de tous les jours. Avec des images et du son.",
 "Sign in with my code": "Me connecter avec mon code",
 "Your teacher gives you a code on a piece of paper, for example MOLA-4821. With it your marks are saved and you can continue on any device. No name or password is needed.": "Votre professeur vous donne un code sur un papier, par exemple MOLA-4821. Avec ce code, vos notes sont enregistrées et vous pouvez continuer sur n'importe quel appareil. Pas besoin de nom ni de mot de passe.",
 "Your code": "Votre code",
@@ -4839,5 +4838,6 @@ const FR = {
 "When ___ to Spain? —In 2020.": "Quand ___ en Espagne ? —En 2020.",
 "did you come": "es-tu venu",
 "do you come": "viens-tu",
-"Last year ___ a cooking course.": "L'année dernière, ___ une formation de cuisine."
+"Last year ___ a cooking course.": "L'année dernière, ___ une formation de cuisine.",
+"From scratch to A2: letters, first words and real everyday situations. With pictures, dialogues and audio.": "Depuis zéro jusqu'au A2 : les lettres, les premiers mots et des situations réelles de tous les jours. Avec des images, des dialogues et du son."
 };
