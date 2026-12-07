@@ -550,7 +550,9 @@ const B = {
  H:["Hablar y entender","Speaking and understanding"],
  A1:["A1 · Situaciones de cada día","A1 · Everyday situations"],
  A2:["A2 · Situaciones de la vida diaria","A2 · Daily life situations"],
- D2:["DELE A2 · Simulacros","DELE A2 · Mock exams"]
+ D2:["DELE A2 · Simulacros","DELE A2 · Mock exams"],
+ CC:["CCSE · España: leyes y sociedad","CCSE · Spain: laws and society"],
+ CS:["CCSE · Simulacros","CCSE · Mock exams"]
 };
 const DEV = {pc:["Ordenador","Computer"], movil:["Móvil","Phone"], ambos:["Ordenador y móvil","Computer and phone"]};
 
@@ -562,7 +564,7 @@ const COURSES = {
       d:["Usar la inteligencia artificial sin miedo: hablarle, pedirle bien, crear imágenes y vídeos y que no te engañen. Tres niveles.","Use artificial intelligence without fear: talk to it, ask well, create images and videos, and don't get tricked. Three levels."]},
  lo: {t:["LibreOffice","LibreOffice"], ic:"📝", blocks:["W","K"], word:["Unidad","Unit"], pernum:true,
       d:["El documento de texto (Writer) y la hoja de cálculo (Calc): cartas, currículum, tablas, sumas, gráficos y un presupuesto.","Text documents (Writer) and spreadsheets (Calc): letters, CV, tables, sums, charts and a budget."]},
- esp:{t:["Español interactivo","Interactive Spanish"], ic:"🗣️", blocks:["L","H","A1","A2","D2"], word:["Lección","Lesson"], pernum:true,
+ esp:{t:["Español interactivo","Interactive Spanish"], ic:"🗣️", blocks:["L","H","A1","A2","D2","CC","CS"], word:["Lección","Lesson"], pernum:true,
       d:["Desde cero hasta el A2: las letras, las primeras palabras y situaciones reales del día a día. Con dibujos, diálogos y audio.","From scratch to A2: letters, first words and real everyday situations. With pictures, dialogues and audio."]}
 };
 const CKEYS = Object.keys(COURSES);
@@ -1228,6 +1230,11 @@ function sortHTML(u){
   const s = u.sort;
   return `<div class="sort"><p class="instr">${bi(s.ask)}</p>${shuffle(s.items, u.id+"s").map(([it,ii])=>`<div class="sort-item" data-u="${u.id}" data-i="${ii}"><p><b>${it[0]}</b>${it[1]!==it[0]?`<span class="en" lang="en">${it[1]}</span>`:""}</p><div class="sort-btns">${s.cats.map((c,ci)=>`<button class="sbtn" data-ci="${ci}">${bi(c)}</button>`).join("")}</div><p class="fb" hidden></p></div>`).join("")}</div>`;
 }
+// Números del banco del manual CCSE agrupados: [1001,1002,1003,1015] → "1001-1003, 1015"
+function rangos(nums){ const a = [...nums].sort((x,y)=>x-y), out = []; for (let i = 0; i < a.length; i++) { let j = i; while (j+1 < a.length && a[j+1] === a[j]+1) j++; out.push(j > i ? a[i] + "-" + a[j] : "" + a[i]); i = j; } return out.join(", "); }
+// Lecciones CCSE: línea final que manda a sus preguntas del manual oficial
+function ccseManualHTML(u){ if (!u.banco || !u.banco.length) return ""; const t = Math.floor(u.banco[0]/1000), r = rangos(u.banco);
+  return `<p class="ccse-manual">📘 ${bi([`Practica en el manual oficial las preguntas ${r} (páginas ${CCSE_FMT.pag[t]}).`, `Practise the questions ${r} in the official manual (pages ${CCSE_FMT.pag[t]}).`])} <a href="${CCSE_FMT.url}" target="_blank" rel="noopener">cervantes.org</a></p>`; }
 function renderUnit(u){
   if (u.exam) return renderExam(u);
   const L = unitsOf(u.c), idx = L.indexOf(u), C = COURSES[u.c], lab = unitLabel(u);
@@ -1255,6 +1262,7 @@ function renderUnit(u){
   <section class="part"><h2><span class="pnum">${++p}</span> ${where[0]} <span class="en-inline">${where[1]}</span></h2>
     <p class="small-note" style="margin-bottom:10px">${bi(u.c==="ia" ? ["Hazlo con la IA y márcalo cuando lo termines.","Do it with the AI and tick it when you finish."] : u.c==="esp" ? ["Hazlo y márcalo cuando lo termines.","Do it and tick it when you finish."] : ["Haga cada paso y márquelo cuando lo termine.","Do each step and tick it when you finish."])}</p>
     ${u.practice.map((pr,pi)=>{ const k = u.id+"-"+pi, on = !!S.checks[k]; return `<label class="check ${on?"on":""}" for="c-${k}"><input type="checkbox" id="c-${k}" data-check="${k}" ${on?"checked":""}><span>${bi(pr)}</span></label>`; }).join("")}
+    ${ccseManualHTML(u)}
     ${u.prompt ? `<div class="prompt-box"><p class="kind">Prompt para copiar <span class="en-inline">Prompt to copy</span></p><p class="ptxt">${bi(u.prompt)}</p><button class="chip" data-copy-prompt="${u.id}">📋 Copiar <span class="en-inline">Copy</span></button></div>` : ""}
   </section>
   <div class="finish no-print">
@@ -1899,6 +1907,7 @@ function route(){
    Cada subtítulo inglés (.en, .en-inline, .svg-en, .tr-en) se cambia por su traducción; el original queda en data-en0. */
 const TR_SEL = ".en, .en-inline, .svg-en, .tr-en";
 const TR_PAT = [
+  [/^Practise the questions (.+) in the official manual \(pages (.+)\)\.$/, m=>`Entraîne-toi aux questions ${m[1]} dans le manuel officiel (pages ${m[2]}).`],
   [/^Mock exam (\d+) · (Reading|Listening)$/, m=>`Examen blanc ${m[1]} · ${m[2]==="Reading" ? "Lecture" : "Écoute"}`],
   [/^Right answers: (\d+) of (\d+)\.$/, m=>`Bonnes réponses : ${m[1]} sur ${m[2]}.`],
   [/^✔ Well done! ?([\s\S]*)$/, m=>"✔ Très bien ! " + trEN(m[1])],

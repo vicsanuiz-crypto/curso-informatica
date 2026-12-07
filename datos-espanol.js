@@ -8,6 +8,11 @@
    - quiz: say "texto que se oye", pic "emoji grande en el enunciado", po [[emoji, palabra, inglés]] (opciones con dibujo).
    - trace [[emoji, palabra]]: palabras para repasar con trazo punteado en la ficha impresa.
    Trato de tú. Nada infantil: contextos de la vida diaria en Gran Canaria. */
+/* Cifras del examen CCSE (Instituto Cervantes), en un solo sitio: minutos, preguntas, aciertos para «Apto»,
+   preguntas por tarea del manual, páginas de cada tarea en el manual 2027 y página oficial. */
+const CCSE_FMT = {min:45, items:25, apto:15, porTarea:[10,3,2,3,7],
+  pag:{1:"5-26", 2:"27-35", 3:"36-45", 4:"46-69", 5:"70-99"},
+  url:"https://cervantes.org/es/examenes/ccse"};
 const ES_UNITS = [
 /* ======================= L · LEER Y ESCRIBIR ======================= */
 { id:"el1", c:"esp", b:"L", ic:"🅰️", t:["Las vocales","The vowels"],
@@ -1524,5 +1529,51 @@ const ES_UNITS = [
     {h:"Tarea 2 · Describir una foto (2-3 minutos)", ins:"Describe la foto: ¿dónde están estas personas? ¿Cómo son? ¿Qué hacen? ¿Qué hay alrededor?", lamina:"🎂 🎈 🎁 🌳 👫", desc:"Un grupo de amigos celebra un cumpleaños en un parque: hay una tarta y globos, y un niño abre un regalo."},
     {h:"Tarea 3 · Conversación (3-4 minutos)", ins:"Llamas por teléfono a un restaurante para reservar una mesa para tu cumpleaños. Tu docente es el camarero o la camarera. Di el día, la hora y cuántas personas sois, pregunta por la comida y pide algo especial (una tarta, una mesa en la terraza…).", lamina:"📞 🍽️ 🎂"}]},
   practice:[["Prepara las tareas de Hablar de la ficha en 12 minutos.","Prepare the Speaking tasks on the worksheet in 12 minutes."],["Haz las tareas de Hablar con tu docente o con un compañero (12 minutos).","Do the Speaking tasks with your teacher or a classmate (12 minutes)."]]
+},
+
+/* === CCSE · LECCIONES === */
+{ id:"cc1", c:"esp", b:"CC", ic:"📜", t:["La Constitución, el Rey y las lenguas","The Constitution, the King and the languages"],
+  goal:["Conocer la Constitución, la Corona, los símbolos y las lenguas de España.","Learn about the Constitution, the Crown, the symbols and the languages of Spain."],
+  banco:[1001,1002,1003,1006,1009,1010,1011,1015,1018,1028,1030,1032,1033,1034,1036,1037,1038,1042,1044,1045,1046,1049,1050,1053,1056,1059,1060,1066,1069,1072,1082,1095,1110],
+  learn:[
+   {h:["La Constitución","The Constitution"], pics:[["📜","la Constitución: la ley más importante","the Constitution: the most important law"],["🗳️","1978: el pueblo la aprueba en referéndum","1978: the people approve it in a referendum"],["👥","el poder es del pueblo español","power belongs to the Spanish people"],["⚖️","tres poderes: legislativo, ejecutivo y judicial","three powers: legislative, executive and judicial"],["🕊️","valores: libertad, justicia, igualdad y pluralismo político","values: freedom, justice, equality and political pluralism"]]},
+   {h:["El Rey y los símbolos","The King and the symbols"], pics:[["👑","Felipe VI, rey desde 2014","Felipe VI, king since 2014"],["🏰","el Palacio de la Zarzuela: la casa del rey","the Zarzuela Palace: the king's home"],["👸","la princesa de Asturias: la heredera","the Princess of Asturias: the heir"],["🇪🇸","la bandera de España: roja y amarilla","the flag of Spain: red and yellow"],["🇪🇺","la bandera europea: azul, con 12 estrellas","the European flag: blue, with 12 stars"]]},
+   {h:["Las lenguas","The languages"], pics:[["🗣️","el castellano: oficial en toda España","Castilian: official in all of Spain"],["📚","la Real Academia Española: las normas del español","the Royal Spanish Academy: the rules of Spanish"],["🌍","el Instituto Cervantes: el español en el mundo","the Instituto Cervantes: Spanish around the world"],["💬","catalán, gallego y euskera: lenguas cooficiales","Catalan, Galician and Basque: co-official languages"]]},
+   {h:["Diálogo: en la biblioteca","Dialogue: at the library"], dlg:[
+     ["Yusuf","Nieves, estudio para el examen CCSE. ¿Quién manda en España? ¿El rey?","Nieves, I'm studying for the CCSE exam. Who is in charge in Spain? The king?"],
+     ["Nieves","España es una monarquía parlamentaria. El rey es el jefe del Estado, pero no gobierna.","Spain is a parliamentary monarchy. The king is the head of State, but he doesn't govern."],
+     ["Yusuf","¿Y qué hace el rey?","And what does the king do?"],
+     ["Nieves","Es el árbitro de las instituciones: modera su trabajo. Y tiene el mando supremo de las Fuerzas Armadas.","He is the referee of the institutions: he moderates their work. And he has supreme command of the Armed Forces."],
+     ["Yusuf","¿Una mujer puede ser reina?","Can a woman be queen?"],
+     ["Nieves","Sí, en España pueden reinar hombres y mujeres. La heredera es la princesa de Asturias, la hija del rey.","Yes, in Spain men and women can reign. The heir is the Princess of Asturias, the king's daughter."],
+     ["Yusuf","¿Y quién era el rey antes de Felipe VI?","And who was king before Felipe VI?"],
+     ["Nieves","Juan Carlos I. Con él, después de Franco, volvió la democracia.","Juan Carlos I. With him, after Franco, democracy came back."]]},
+   {h:["Así se dice","How to say it"], lines:[
+     ["España es un Estado social y democrático de Derecho.","Spain is a social and democratic State under the rule of law."],
+     ["La bandera de España está en todos los edificios públicos.","The flag of Spain is on all public buildings."],
+     ["El castellano también se llama español.","Castilian is also called Spanish."],
+     ["Todos los españoles tienen el deber de conocer el castellano.","All Spaniards have the duty to know Castilian."],
+     ["En el País Vasco se habla euskera, y en Baleares, catalán.","In the Basque Country they speak Basque, and in the Balearic Islands, Catalan."],
+     ["El aranés es cooficial en Cataluña.","Aranese is co-official in Catalonia."],
+     ["El Instituto Etxepare enseña el euskera y la cultura vasca.","The Etxepare Institute teaches Basque and Basque culture."],
+     ["España es el segundo país más grande de la Unión Europea.","Spain is the second largest country in the European Union."],
+     ["España es miembro del Fondo Monetario Internacional (FMI).","Spain is a member of the International Monetary Fund (IMF)."]]}
+  ],
+  quiz:[
+   {q:["Escucha y elige","Listen and choose"], say:"España es una monarquía parlamentaria", o:[["España es una monarquía parlamentaria.","Spain is a parliamentary monarchy."],["España es una monarquía absoluta.","Spain is an absolute monarchy."],["España tiene un presidente de la república.","Spain has a president of the republic."]], w:["El rey es el jefe del Estado y hay un Parlamento.","The king is the head of State and there is a Parliament."]},
+   {q:["Escucha y elige","Listen and choose"], say:"La Constitución es de 1978", o:[["La Constitución es de 1978.","The Constitution is from 1978."],["La Constitución es de 1987.","The Constitution is from 1987."],["La Constitución es de 1998.","The Constitution is from 1998."]], w:["En 1978 el pueblo la aprobó en referéndum.","In 1978 the people approved it in a referendum."]},
+   {q:["Felipe VI es rey desde 2014. ¿Verdadero o falso?","Felipe VI has been king since 2014. True or false?"], o:[["Verdadero","True"],["Falso","False"]], w:["Felipe VI es el jefe del Estado desde 2014.","Felipe VI has been head of State since 2014."]},
+   {q:["En España, solo los hombres pueden ser reyes. ¿Verdadero o falso?","In Spain, only men can be kings. True or false?"], o:[["Falso","False"],["Verdadero","True"]], w:["Pueden reinar hombres y mujeres. La heredera es la princesa de Asturias.","Men and women can reign. The heir is the Princess of Asturias."]},
+   {q:["¿Qué hace el rey de España?","What does the King of Spain do?"], o:[["Es el jefe del Estado.","He is the head of State."],["Hace las leyes.","He makes the laws."],["Juzga los delitos.","He judges crimes."]], w:["Además, modera las instituciones y tiene el mando supremo de las Fuerzas Armadas.","He also moderates the institutions and has supreme command of the Armed Forces."]},
+   {q:["El Palacio de la Zarzuela es…","The Zarzuela Palace is…"], o:[["la casa del rey.","the king's home."],["un hospital.","a hospital."],["un estadio de fútbol.","a football stadium."]], w:["El rey vive en el Palacio de la Zarzuela.","The king lives in the Zarzuela Palace."]},
+   {q:["¿Cuáles son los tres poderes del Estado?","What are the three powers of the State?"], o:[["Legislativo, ejecutivo y judicial.","Legislative, executive and judicial."],["Legislativo, militar y judicial.","Legislative, military and judicial."],["Ejecutivo, económico y religioso.","Executive, economic and religious."]], w:["La Constitución separa los tres poderes.","The Constitution separates the three powers."]},
+   {q:["Según la Constitución, ¿de quién es el poder?","According to the Constitution, whose is the power?"], o:[["Del pueblo español.","The Spanish people's."],["Del rey.","The king's."],["De los partidos.","The parties'."]], w:["La soberanía nacional está en el pueblo español.","National sovereignty lies with the Spanish people."]},
+   {q:["Una bandera roja y amarilla. ¿De qué país es?","A red and yellow flag. Which country is it from?"], o:[["De España.","From Spain."],["De Italia.","From Italy."],["De Francia.","From France."]], w:["La bandera de España está en todos los edificios públicos.","The flag of Spain is on all public buildings."]},
+   {q:["¿Qué lengua es oficial en toda España?","Which language is official in all of Spain?"], o:[["El castellano o español.","Castilian or Spanish."],["El catalán.","Catalan."],["El portugués.","Portuguese."]], w:["Además, algunas comunidades tienen otra lengua cooficial.","Also, some regions have another co-official language."]},
+   {q:["La Real Academia Española…","The Royal Spanish Academy…"], o:[["dicta las normas del español.","sets the rules of Spanish."],["enseña español en el extranjero.","teaches Spanish abroad."],["traduce las leyes.","translates the laws."]], w:["Enseñar y difundir el español en el mundo es el trabajo del Instituto Cervantes.","Teaching and spreading Spanish around the world is the job of the Instituto Cervantes."]},
+   {q:["El euskera es cooficial en el País Vasco. ¿Verdadero o falso?","Basque is co-official in the Basque Country. True or false?"], o:[["Verdadero","True"],["Falso","False"]], w:["En Baleares es cooficial el catalán, y en Galicia, el gallego.","In the Balearic Islands Catalan is co-official, and in Galicia, Galician."]},
+   {q:["Juan Carlos I…","Juan Carlos I…"], o:[["fue rey cuando volvió la democracia, después de Franco.","was king when democracy came back, after Franco."],["es el rey de hoy.","is today's king."],["fue presidente del Gobierno.","was Prime Minister."]], w:["Hoy el rey es Felipe VI.","Today the king is Felipe VI."]}
+  ],
+  practice:[["Haz en el manual las preguntas 1001-1003, 1006, 1009-1011, 1015, 1018, 1028, 1030, 1032-1034, 1036-1038, 1042, 1044-1046, 1049-1050, 1053, 1056, 1059-1060, 1066, 1069, 1072, 1082, 1095, 1110.","Do the questions 1001-1003, 1006, 1009-1011, 1015, 1018, 1028, 1030, 1032-1034, 1036-1038, 1042, 1044-1046, 1049-1050, 1053, 1056, 1059-1060, 1066, 1069, 1072, 1082, 1095, 1110 in the manual."],["En pareja: pregunta y contesta. ¿Quién es el jefe del Estado? ¿De qué año es la Constitución? ¿Qué lenguas hay en España?","In pairs: ask and answer. Who is the head of State? What year is the Constitution from? What languages are there in Spain?"]]
 }
 ];
