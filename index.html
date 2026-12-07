@@ -424,6 +424,10 @@ details.nav-block > summary::-webkit-details-marker{display:none}
 .xopt.xl{text-align:center;font-weight:800;min-width:56px}
 .xopt[aria-pressed=true]{border-color:var(--accent);background:var(--accent);color:var(--accent-ink)}
 .x-nota{font-size:1.4rem}
+.x-play{justify-self:start}
+.x-audio{display:flex}
+.exam-trans{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:6px 0;display:grid;gap:4px}
+.exam-trans .chip{justify-self:start;margin-top:4px}
 .exam-wrong{border-left:4px solid var(--bad);padding:6px 10px;margin:6px 0;background:var(--surface-2);border-radius:6px}
 #exam-result{display:grid;gap:10px}
 #exam-result .btn{justify-self:start}
@@ -1056,16 +1060,23 @@ function spVoice(sp){ const v = esVoices(); return v.length >= 2 ? {voice:v[sp ?
 let SPK = 0; // cada speak() o speakDialog() nuevo deja sin efecto el diálogo que estuviera sonando
 let UTT = null; // Chrome pierde el «onend» si la frase que suena no la guarda nadie: se guarda aquí
 function utter(text, rate, sp){ const ut = new SpeechSynthesisUtterance(text), o = spVoice(sp); ut.lang = "es-ES"; ut.rate = rate; ut.pitch = o.pitch; if (o.voice) ut.voice = o.voice; return UTT = ut; }
-function speak(text, rate = 0.9, sp = 0){ SPK++; try { if (!window.speechSynthesis || !text) return; speechSynthesis.cancel(); speechSynthesis.speak(utter(text, rate, sp)); } catch(e) {} }
-// Lee un diálogo [[persona, texto], …] turno a turno: el siguiente empieza cuando acaba el anterior
-function speakDialog(turns){ try {
-  if (!window.speechSynthesis || !turns || !turns.length) return;
-  const tok = ++SPK, who = [...new Set(turns.map(t=>t[0]))]; speechSynthesis.cancel();
-  const say = i => { if (tok !== SPK || i >= turns.length) return;
-    const ut = utter(turns[i][1], 0.9, who.indexOf(turns[i][0]) === 1 ? 1 : 0);
-    ut.onend = ut.onerror = ()=>setTimeout(()=>say(i + 1), 350); speechSynthesis.speak(ut); };
-  say(0);
-} catch(e) {} }
+let SPK_DONE = null; // aviso pendiente del diálogo que suena (speakDialog con onDone)
+function spkCut(){ const f = SPK_DONE; SPK_DONE = null; if (f) f(); }
+function speak(text, rate = 0.9, sp = 0){ SPK++; spkCut(); try { if (!window.speechSynthesis || !text) return; speechSynthesis.cancel(); speechSynthesis.speak(utter(text, rate, sp)); } catch(e) {} }
+// Lee un diálogo [[persona, texto], …] turno a turno: el siguiente empieza cuando acaba el anterior.
+// onDone (opcional) se llama una sola vez: al acabar el último turno o si otro speak/speakDialog lo corta.
+function speakDialog(turns, onDone){
+  spkCut();
+  let called = false; const done = ()=>{ if (called) return; called = true; if (SPK_DONE === done) SPK_DONE = null; if (onDone) onDone(); };
+  try {
+    if (!window.speechSynthesis || !turns || !turns.length){ done(); return; }
+    const tok = ++SPK, who = [...new Set(turns.map(t=>t[0]))]; SPK_DONE = done; speechSynthesis.cancel();
+    const say = i => { if (tok !== SPK) return; if (i >= turns.length){ done(); return; }
+      const ut = utter(turns[i][1], 0.9, who.indexOf(turns[i][0]) === 1 ? 1 : 0);
+      ut.onend = ut.onerror = ()=>setTimeout(()=>say(i + 1), 350); speechSynthesis.speak(ut); };
+    say(0);
+  } catch(e) { done(); }
+}
 function sayRate(t){ return /\s/.test(String(t).trim()) ? 0.9 : 0.8; }
 // Aviso si el aparato no tiene voz en español. En Chrome la lista de voces llega tarde: se espera un poco antes de avisar.
 function checkVoice(force){ const t = document.getElementById("novoice"); if (!t) return; let n = 0; try { n = window.speechSynthesis ? speechSynthesis.getVoices().length : 0; } catch(e) {} if (n || force || !window.speechSynthesis) t.hidden = hasSpanishVoice(); }
@@ -1283,14 +1294,18 @@ function examEntry(u){
     <button class="btn" data-exam-start="${u.id}">Empezar <span class="en-inline" style="color:inherit">Start</span></button>
   </div></section>` + examPractice(u);
 }
+function examPlayBtn(st, k){ if (EXAM_PLAY === k) return `<button class="btn ghost x-play" data-exam-play="${k}" disabled>Sonando…</button>`;
+  const n = Math.max(0, 2 - (st.plays[k] || 0)); return `<button class="btn ghost x-play" data-exam-play="${k}"${n <= 0 ? " disabled" : ""}>🔊 Escuchar (${n})</button>`; }
+function examAudio(u, k){ const m = /^t(\d+)(?:i(\d+))?$/.exec(k); if (!m) return null; const task = u.exam.tareas[+m[1]]; return m[2] === undefined ? task.dlg : (task.items[+m[2]] || {}).dlg; }
 function examTaskHTML(u, st, task, ti, cur, n0){
+  const play = task.dlg ? `<div class="x-audio">${examPlayBtn(st, "t" + ti)}</div>` : "";
   const txt = (task.txt || []).map(t=>`<div class="x-txt">${t}</div>`).join("");
   const letras = task.letras ? `<div class="x-letras">${task.letras.map(([l,t])=>`<p><b>${l}.</b> ${t}</p>`).join("")}</div>` : "";
   const items = task.items.map((item,ii)=>{ const key = `t${ti}i${ii}`, a = st.ans[key];
     const opts = item.o ? shuffle(item.o, u.id+key).map(([o,oi],k)=>`<button class="xopt" data-k="${key}" data-v="${oi}" aria-pressed="${a===oi}"><b>${"ABC"[k]})</b> ${o}</button>`)
                         : task.letras.map(([l])=>`<button class="xopt xl" data-k="${key}" data-v="${l}" aria-pressed="${a===l}">${l}</button>`);
-    return `<div class="x-item"><p class="x-q"><b>${n0+ii+1}.</b> ${item.q}</p><div class="x-opts${item.o ? "" : " x-opts-l"}">${opts.join("")}</div></div>`; }).join("");
-  return `<div class="card exam-task" data-ti="${ti}"${ti===cur ? "" : " hidden"}><h2>${task.h}</h2><p class="x-ins">${task.ins}</p>${txt}${letras}${items}</div>`;
+    return `<div class="x-item"><p class="x-q"><b>${n0+ii+1}.</b> ${item.q}</p>${item.dlg ? examPlayBtn(st, key) : ""}<div class="x-opts${item.o ? "" : " x-opts-l"}">${opts.join("")}</div></div>`; }).join("");
+  return `<div class="card exam-task" data-ti="${ti}"${ti===cur ? "" : " hidden"}><h2>${task.h}</h2><p class="x-ins">${task.ins}</p>${play}${txt}${letras}${items}</div>`;
 }
 function examTest(u, st){
   const E = u.exam, last = E.tareas.length - 1, cur = Math.min(EXAM_TAB[u.id] || 0, last);
@@ -1316,6 +1331,7 @@ function examResult(u, st){
     <p class="x-nota"><b>${fmtNota(nota)}</b> / 10 · <b>${fmtNota(ptsDELE(nota))} / 25</b> puntos DELE</p>
     <p class="small-note">${bi(["El «Apto» pide 30 puntos en Leer + Escribir y 30 en Escuchar + Hablar. Escribir y Hablar los puntúa tu docente.","A «Pass» needs 30 points in Reading + Writing and 30 in Listening + Speaking. Your teacher marks Writing and Speaking."])}</p>
     ${wrong.length ? `<h3>${bi(["Repasa estas preguntas","Review these questions"])}</h3>${wrong.map(({x,n})=>`<div class="exam-wrong"><p><b>${n}.</b> ${x.item.q}</p><p>Respuesta correcta: <b>${x.item.o ? x.item.o[0] : x.item.ok + ". " + ((x.task.letras || []).find(l=>l[0]===x.item.ok) || ["",""])[1]}</b></p></div>`).join("")}` : ""}
+    ${examTrans(u)}
     <button class="btn ghost" data-exam-start="${u.id}">Repetir <span class="en-inline" style="color:inherit">Try again</span></button>
   </div></section>` + examPractice(u) + `
   <div class="finish no-print">
@@ -1323,18 +1339,41 @@ function examResult(u, st){
     ${idx<L.length-1 ? `<a class="btn" href="#${L[idx+1].id}">Siguiente →</a>` : `<a class="btn" href="#inicio">Todos los cursos</a>`}
   </div>`;
 }
+function examTrans(u){
+  const list = []; let n = 0;
+  u.exam.tareas.forEach((task,ti)=>{ if (task.dlg) list.push({k:"t"+ti, lab:task.h, turns:task.dlg});
+    task.items.forEach((item,ii)=>{ n++; if (item.dlg) list.push({k:`t${ti}i${ii}`, lab:`${task.h} · pregunta ${n}`, turns:item.dlg}); }); });
+  if (!list.length) return "";
+  return `<h3>${bi(["Lo que se oía","What you heard"])}</h3>` + list.map(a=>`<div class="exam-trans"><p class="x-meta">${a.lab}</p>${a.turns.map(t=>`<p><b>${t[0]}:</b> ${t[1]}</p>`).join("")}<button class="chip" data-exam-replay="${a.k}">🔊 Escuchar otra vez</button></div>`).join("");
+}
 function renderExam(u){
   const st = examLoad(u);
+  if (st && !st.fin && examLeft(u, st) <= 0) examFinish(u, st); // el tiempo se acabó fuera de la página: se entrega con lo que había
   return `<div class="exam" data-exam="${u.id}">${!st ? examEntry(u) : st.fin ? examResult(u, st) : examTest(u, st)}</div>`;
 }
-function examRepaint(u){ $("#main").innerHTML = renderExam(u); window.scrollTo(0,0); }
+function examRepaint(u){ $("#main").innerHTML = renderExam(u); window.scrollTo(0,0); examClock(u); }
+let EXAM_T = null, EXAM_PLAY = null;   // reloj de la prueba abierta · clave del audio que suena
+function examLeft(u, st){ return st.start + u.exam.min*60000 - Date.now(); }
+function examClock(u){
+  clearInterval(EXAM_T); EXAM_T = null;
+  const st0 = examLoad(u); if (!st0 || st0.fin) return;
+  const tick = ()=>{ const el = document.getElementById("exam-clock"); if (!el || !document.querySelector(`[data-exam="${u.id}"]`)){ clearInterval(EXAM_T); return; }
+    const left = examLeft(u, examLoad(u) || st0);
+    if (left <= 0){ clearInterval(EXAM_T); examDeliver(u); return; }
+    const w = left <= 5*60000; el.textContent = mmss(left); el.classList.toggle("warn", w);
+    const wm = document.getElementById("exam-warn"); if (wm) wm.hidden = !w; };
+  tick(); EXAM_T = setInterval(tick, 1000);
+}
 function examStart(u){ EXAM_TAB[u.id] = 0; examSave(u, {start:Date.now(), ans:{}, plays:{}, fin:false}); examRepaint(u); }
 function examDeliver(u){
   const st = examLoad(u); if (!st || st.fin) return;
+  clearInterval(EXAM_T); examFinish(u, st); examRepaint(u); renderNav(u.id);
+}
+function examFinish(u, st){
   const {ok, total} = examScore(u, st.ans), nota = total ? ok/total*10 : 0, prev = S.scores[u.id];
   S.scores[u.id] = {ok, total, nota, best:Math.max(nota, prev ? prev.best : 0), date:new Date().toISOString().slice(0,10)};
   S.done[u.id] = true; save();
-  st.fin = true; examSave(u, st); examRepaint(u); renderNav(u.id);
+  st.fin = true; examSave(u, st);
 }
 function fichaExam(u){ return ""; }
 function solExam(u){ return ""; }
@@ -1815,11 +1854,11 @@ function route(){
   if (id==="cuaderno") id = "cuaderno/inf";
   const u = U.find(x=>x.id===id);
   const main = $("#main");
-  ATT = null; for (const k in RETRY) delete RETRY[k];
+  ATT = null; for (const k in RETRY) delete RETRY[k]; clearInterval(EXAM_T);
   if (u) CUR_C = u.c;
   else if (/^(curso|cuaderno)\/(inf|ia|lo|esp)$/.test(id)) CUR_C = id.split("/")[1];
   const T = " · Aula Digital EIPA";
-  if (u){ main.innerHTML = renderUnit(u); main.querySelectorAll("[data-sim]").forEach(el=>SIMS[el.dataset.sim].init(el)); document.title = u.t[0] + T; }
+  if (u){ main.innerHTML = renderUnit(u); main.querySelectorAll("[data-sim]").forEach(el=>SIMS[el.dataset.sim].init(el)); document.title = u.t[0] + T; if (u.exam) examClock(u); }
   else if (id.startsWith("curso/") && COURSES[CUR_C]){ main.innerHTML = renderCourse(CUR_C); document.title = COURSES[CUR_C].t[0] + T; }
   else if (id.startsWith("cuaderno/") && COURSES[CUR_C]){ main.innerHTML = renderCuaderno(CUR_C); document.title = "Fichas: " + COURSES[CUR_C].t[0] + T; }
   else if (id==="entrar"){ main.innerHTML = renderEntrar(); document.title = "Entrar" + T; const ci = $("#code-in"); if (ci) setTimeout(()=>ci.focus(), 50); }
@@ -1901,6 +1940,13 @@ document.addEventListener("click", e=>{
     const xt = e.target.closest("[data-exam-tab],[data-exam-go]");
     if (xt){ const last = exU.exam.tareas.length - 1, cur = EXAM_TAB[exU.id] || 0;
       EXAM_TAB[exU.id] = xt.dataset.examTab !== undefined ? +xt.dataset.examTab : Math.max(0, Math.min(last, cur + +xt.dataset.examGo)); examRepaint(exU); return; }
+    const xp = e.target.closest("[data-exam-play]");
+    if (xp){ const st = examLoad(exU), k = xp.dataset.examPlay; if (!st || st.fin || EXAM_PLAY || (st.plays[k] || 0) >= 2) return;
+      st.plays[k] = (st.plays[k] || 0) + 1; examSave(exU, st); EXAM_PLAY = k; xp.disabled = true; xp.textContent = "Sonando…";
+      speakDialog(examAudio(exU, k), ()=>{ EXAM_PLAY = null; const b = document.querySelector(`[data-exam-play="${k}"]`), s2 = examLoad(exU);
+        if (b && s2) b.outerHTML = examPlayBtn(s2, k); }); return; }
+    const xr = e.target.closest("[data-exam-replay]");
+    if (xr){ speakDialog(examAudio(exU, xr.dataset.examReplay)); return; }
     if (e.target.closest("[data-exam-start]")){ examStart(exU); return; }
     if (e.target.closest("[data-exam-deliver]")){ if (confirm("¿Entregar la prueba? Ya no podrás cambiar las respuestas.")) examDeliver(exU); return; }
   }

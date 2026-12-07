@@ -4859,5 +4859,7 @@ const FR = {
 "Write task 1 on the worksheet: an email of 60-70 words.": "Écris la tâche 1 de la fiche : un courriel de 60 à 70 mots.",
 "Write task 2 on the worksheet: choose option 1 or 2 (70-80 words).": "Écris la tâche 2 de la fiche : choisis l'option 1 ou 2 (70 à 80 mots).",
 "Prepare the Speaking tasks on the worksheet in 12 minutes.": "Prépare les tâches d'oral de la fiche en 12 minutes.",
-"Do the Speaking tasks with your teacher or a classmate (12 minutes).": "Fais les tâches d'oral avec ton professeur ou avec un camarade (12 minutes)."
+"Do the Speaking tasks with your teacher or a classmate (12 minutes).": "Fais les tâches d'oral avec ton professeur ou avec un camarade (12 minutes).",
+/* Español interactivo · Simulacros DELE A2 (escuchar) */
+"What you heard": "Ce que tu as entendu"
 };
