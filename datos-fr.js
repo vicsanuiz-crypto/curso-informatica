@@ -5662,7 +5662,7 @@ const FR = {
 "La verbena is one of her paintings.": "La verbena est l'un de ses tableaux.",
 "La Liga is a competition of…": "La Liga est une compétition de…",
 "football.": "football.",
-"swimming.": "natation.",
+"cycling.": "cyclisme.",
 "golf.": "golf.",
 "The King's Cup is also football.": "La Coupe du Roi, c'est aussi du football.",
 "Which Spanish athletes are Paralympic champions?": "Quels sportifs espagnols sont champions paralympiques ?",
