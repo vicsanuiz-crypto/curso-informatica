@@ -257,6 +257,10 @@ body.dev-android .dev-only.android, body.dev-iphone .dev-only.iphone{display:blo
 .f-tbl td,.f-tbl th{border:1px solid #999;padding:5px 7px;text-align:left}
 .f-tbl th{background:#eef2f6}
 .f-lines div{border-bottom:1px solid #999;height:28px}
+.f-tarea{margin:10px 0 16px;break-inside:avoid}
+.f-tarea p{white-space:pre-line}
+.f-lamina{font-size:44pt;text-align:center;margin:8px 0}
+.f-desc{text-align:center;font-style:italic}
 .f-sol{break-before:page;page-break-before:always}
 .f-sol h2{font-size:15pt}
 .f-sol .sol-u{margin-bottom:12px;break-inside:avoid}
@@ -1375,7 +1379,15 @@ function examFinish(u, st){
   S.done[u.id] = true; save();
   st.fin = true; examSave(u, st);
 }
-function fichaExam(u){ return ""; }
+// Ficha impresa del simulacro: las tareas de Escribir (unidad «l») o de Hablar (unidad «e»), en español como en el examen.
+// Las preguntas de Leer y Escuchar no se imprimen; la corrección va en la plantilla del docente, fuera de la app.
+function fichaExam(u){
+  const F = u.ficha; if (!F) return "";
+  return `<section class="ficha f-exam"><div class="f-head"><div><p class="f-eyebrow">Aula Digital EIPA · ${COURSES[u.c].t[0]} · ${B[u.b][0]}</p><h2>${u.t[0]}</h2></div><div class="f-id"><p>Nombre: ______________________</p><p>Fecha: _____________</p></div></div>
+    <h3>${F.t} · ⏱ ${F.min} min${F.prep ? ` + ${F.prep} min de preparación` : ""}</h3>
+    ${F.tareas.map(t=>`<div class="f-tarea"><h3>${t.h}${t.pal ? ` · ${t.pal}` : ""}</h3><p>${t.ins}</p>${t.lamina ? `<p class="f-lamina">${t.lamina}</p>${t.desc ? `<p class="f-desc">${t.desc}</p>` : ""}` : ""}${t.lineas ? `<div class="f-lines">${'<div class="f-line"></div>'.repeat(t.lineas)}</div>` : ""}</div>`).join("")}
+  </section>`;
+}
 function solExam(u){ return ""; }
 
 /* ---------- Mini evaluador de fórmulas para el simulador de Calc ----------
