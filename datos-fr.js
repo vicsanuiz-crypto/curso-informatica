@@ -5838,5 +5838,9 @@ const FR = {
 "Only if you're a student.": "Seulement si tu es étudiant.",
 "State schools are free too.": "Les écoles publiques sont gratuites aussi.",
 "Do the questions 5009, 5011-5012, 5014, 5019-5020, 5022-5024, 5026-5027, 5030, 5032-5034, 5036-5038, 5041-5048, 5051, 5056-5057, 5061-5063, 5065, 5074-5077, 5079-5081, 5083-5084 in the manual.": "Fais dans le manuel les questions 5009, 5011-5012, 5014, 5019-5020, 5022-5024, 5026-5027, 5030, 5032-5034, 5036-5038, 5041-5048, 5051, 5056-5057, 5061-5063, 5065, 5074-5077, 5079-5081, 5083-5084.",
-"In pairs: compare a normal day in Gran Canaria and in your country: timetables, meals and work.": "À deux : compare une journée normale à Gran Canaria et dans ton pays : horaires, repas et travail."
+"In pairs: compare a normal day in Gran Canaria and in your country: timetables, meals and work.": "À deux : compare une journée normale à Gran Canaria et dans ton pays : horaires, repas et travail.",
+/* Español interactivo · CCSE · resultado del simulacro */
+"✅ Pass": "✅ Apte",
+"Not yet: you need 15 right answers": "Pas encore : il faut 15 bonnes réponses",
+"The exam uses the questions from the official manual. Practise them here:": "L'examen utilise les questions du manuel officiel. Entraîne-toi ici :"
 };

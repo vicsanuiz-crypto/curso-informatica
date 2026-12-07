@@ -1285,6 +1285,7 @@ function examSave(u, st){ try { localStorage.setItem(examKey(u), JSON.stringify(
 const EXAM_TAB = {};   // tarea que se está viendo en cada simulacro
 function mmss(ms){ const s = Math.max(0, Math.ceil(ms/1000)); return String(Math.floor(s/60)).padStart(2,"0") + ":" + String(s%60).padStart(2,"0"); }
 function examPractice(u){
+  if (!(u.practice||[]).length) return "";
   return `<section class="part"><h2>En clase <span class="en-inline">In class</span></h2>
     <p class="small-note" style="margin-bottom:10px">${bi(["Escribir y Hablar no tienen nota en la app: hazlo con la ficha y márcalo cuando lo termines.","Writing and Speaking have no mark in the app: do it with the worksheet and tick it when you finish."])}</p>
     ${(u.practice||[]).map((pr,pi)=>{ const k = u.id+"-"+pi, on = !!S.checks[k]; return `<label class="check ${on?"on":""}" for="c-${k}"><input type="checkbox" id="c-${k}" data-check="${k}" ${on?"checked":""}><span>${bi(pr)}</span></label>`; }).join("")}
@@ -1304,7 +1305,7 @@ function examEntry(u){
     .concat([["Si se cierra la página, al volver sigues donde ibas.","If the page closes, when you come back you continue where you were."]]);
   return examHead(u, true) + `${u.goal ? `<p class="goal"><b>Vas a:</b> ${bi(u.goal)}</p>` : ""}
     <p class="tip no-print" id="novoice" hidden>🔇 ${bi(["Este aparato no tiene voz en español. Pide ayuda a tu docente.","This device has no Spanish voice. Ask your teacher for help."])}</p>
-    <div class="toolbar no-print"><button class="chip" data-print="${u.id}">🖨 Imprimir ficha <span class="en-inline">Print worksheet</span></button></div></div>
+    ${u.ficha ? `<div class="toolbar no-print"><button class="chip" data-print="${u.id}">🖨 Imprimir ficha <span class="en-inline">Print worksheet</span></button></div>` : ""}</div>
   <section class="part"><div class="card exam-entry">
     <p class="x-meta">⏱ ${E.min} min · ${E.tareas.length} tareas · ${examItems(u).length} preguntas</p>
     <ul class="x-rules">${rules.map(r=>`<li>${bi(r)}</li>`).join("")}</ul>
@@ -1341,14 +1342,17 @@ function examTest(u, st){
 }
 function examResult(u, st){
   const L = unitsOf(u.c), idx = L.indexOf(u), C = COURSES[u.c], {ok, total} = examScore(u, st.ans), nota = total ? ok/total*10 : 0;
+  const ccse = u.exam.prueba==="ccse", apto = ok >= CCSE_FMT.apto;
   const wrong = examItems(u).map((x,i)=>({x, n:i+1})).filter(({x})=>x.item.o ? st.ans[x.key]!==0 : st.ans[x.key]!==x.item.ok);
-  return examHead(u, true) + `<div class="toolbar no-print"><button class="chip" data-print="${u.id}">🖨 Imprimir ficha <span class="en-inline">Print worksheet</span></button></div></div>
+  return examHead(u, true) + `${u.ficha ? `<div class="toolbar no-print"><button class="chip" data-print="${u.id}">🖨 Imprimir ficha <span class="en-inline">Print worksheet</span></button></div>` : ""}</div>
   <section class="part"><div class="card" id="exam-result">
     <p class="x-meta">${bi([`Aciertos: ${ok} de ${total}.`,`Right answers: ${ok} of ${total}.`])}</p>
-    <p class="x-nota"><b>${fmtNota(nota)}</b> / 10 · <b>${fmtNota(ptsDELE(nota))} / 25</b> puntos DELE</p>
-    <p class="small-note">${bi(["El «Apto» pide 30 puntos en Leer + Escribir y 30 en Escuchar + Hablar. Escribir y Hablar los puntúa tu docente.","A «Pass» needs 30 points in Reading + Writing and 30 in Listening + Speaking. Your teacher marks Writing and Speaking."])}</p>
-    ${wrong.length ? `<h3>${bi(["Repasa estas preguntas","Review these questions"])}</h3>${wrong.map(({x,n})=>`<div class="exam-wrong"><p><b>${n}.</b> ${x.item.q}</p><p>Respuesta correcta: <b>${x.item.o ? x.item.o[0] : x.item.ok + ". " + ((x.task.letras || []).find(l=>l[0]===x.item.ok) || ["",""])[1]}</b></p></div>`).join("")}` : ""}
+    ${ccse ? `<p class="x-nota" id="ccse-apto"><b>${ok} / ${total}</b> · ${bi(apto ? ["✅ Apto","✅ Pass"] : [`Todavía no: hacen falta ${CCSE_FMT.apto} aciertos`, `Not yet: you need ${CCSE_FMT.apto} right answers`])}</p>`
+      : `<p class="x-nota"><b>${fmtNota(nota)}</b> / 10 · <b>${fmtNota(ptsDELE(nota))} / 25</b> puntos DELE</p>
+    <p class="small-note">${bi(["El «Apto» pide 30 puntos en Leer + Escribir y 30 en Escuchar + Hablar. Escribir y Hablar los puntúa tu docente.","A «Pass» needs 30 points in Reading + Writing and 30 in Listening + Speaking. Your teacher marks Writing and Speaking."])}</p>`}
+    ${wrong.length ? `<h3>${bi(["Repasa estas preguntas","Review these questions"])}</h3>${wrong.map(({x,n})=>`<div class="exam-wrong"><p><b>${n}.</b> ${x.item.q}</p><p>Respuesta correcta: <b>${x.item.o ? x.item.o[0] : x.item.ok + ". " + ((x.task.letras || []).find(l=>l[0]===x.item.ok) || ["",""])[1]}</b></p>${x.item.w ? `<p class="x-w">${x.item.w}</p>` : ""}</div>`).join("")}` : ""}
     ${examTrans(u)}
+    ${ccse ? `<p class="small-note ccse-manual">📘 ${bi(["El examen usa las preguntas del manual oficial. Practícalas aquí:","The exam uses the questions from the official manual. Practise them here:"])} <a href="${CCSE_FMT.url}" target="_blank" rel="noopener">cervantes.org</a></p>` : ""}
     <button class="btn ghost" data-exam-start="${u.id}">Repetir <span class="en-inline" style="color:inherit">Try again</span></button>
   </div></section>` + examPractice(u) + `
   <div class="finish no-print">
@@ -1909,6 +1913,7 @@ function route(){
 const TR_SEL = ".en, .en-inline, .svg-en, .tr-en";
 const TR_PAT = [
   [/^Practise the questions (.+) in the official manual \(pages (.+)\)\.$/, m=>`Entraîne-toi aux questions ${m[1]} dans le manuel officiel (pages ${m[2]}).`],
+  [/^Mock exam (\d+)$/, m=>`Examen blanc ${m[1]}`],
   [/^Mock exam (\d+) · (Reading|Listening)$/, m=>`Examen blanc ${m[1]} · ${m[2]==="Reading" ? "Lecture" : "Écoute"}`],
   [/^Right answers: (\d+) of (\d+)\.$/, m=>`Bonnes réponses : ${m[1]} sur ${m[2]}.`],
   [/^✔ Well done! ?([\s\S]*)$/, m=>"✔ Très bien ! " + trEN(m[1])],
