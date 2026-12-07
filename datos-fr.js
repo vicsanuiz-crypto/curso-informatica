@@ -4861,5 +4861,6 @@ const FR = {
 "Prepare the Speaking tasks on the worksheet in 12 minutes.": "Prépare les tâches d'oral de la fiche en 12 minutes.",
 "Do the Speaking tasks with your teacher or a classmate (12 minutes).": "Fais les tâches d'oral avec ton professeur ou avec un camarade (12 minutes).",
 /* Español interactivo · Simulacros DELE A2 (escuchar) */
+"🔄 Connecting with your code… Wait a moment. If there is no internet, your test stays saved: try again later.": "🔄 Connexion avec ton code… Attends un moment. S'il n'y a pas d'internet, ton test reste enregistré : réessaie plus tard.",
 "What you heard": "Ce que tu as entendu"
 };

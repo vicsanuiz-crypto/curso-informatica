@@ -1069,6 +1069,8 @@ function spkCut(){ const f = SPK_DONE; SPK_DONE = null; if (f) f(); }
 function speak(text, rate = 0.9, sp = 0){ SPK++; spkCut(); try { if (!window.speechSynthesis || !text) return; speechSynthesis.cancel(); speechSynthesis.speak(utter(text, rate, sp)); } catch(e) {} }
 // Lee un diálogo [[persona, texto], …] turno a turno: el siguiente empieza cuando acaba el anterior.
 // onDone (opcional) se llama una sola vez: al acabar el último turno o si otro speak/speakDialog lo corta.
+// Calla lo que suene y avisa al diálogo pendiente (al entregar la prueba o al cambiar de página)
+function hush(){ SPK++; spkCut(); try { if (window.speechSynthesis) speechSynthesis.cancel(); } catch(e) {} }
 function speakDialog(turns, onDone){
   spkCut();
   let called = false; const done = ()=>{ if (called) return; called = true; if (SPK_DONE === done) SPK_DONE = null; if (onDone) onDone(); };
@@ -1077,7 +1079,10 @@ function speakDialog(turns, onDone){
     const tok = ++SPK, who = [...new Set(turns.map(t=>t[0]))]; SPK_DONE = done; speechSynthesis.cancel();
     const say = i => { if (tok !== SPK) return; if (i >= turns.length){ done(); return; }
       const ut = utter(turns[i][1], 0.9, who.indexOf(turns[i][0]) === 1 ? 1 : 0);
-      ut.onend = ut.onerror = ()=>setTimeout(()=>say(i + 1), 350); speechSynthesis.speak(ut); };
+      // Vigía: si la voz se cuelga y no avisa del final (pasa en algunos aparatos), se sigue igual al cabo de un tiempo generoso
+      let fired = false, wd = null; const go = ()=>{ if (fired) return; fired = true; clearTimeout(wd); setTimeout(()=>say(i + 1), 350); };
+      ut.onend = ut.onerror = go; speechSynthesis.speak(ut);
+      wd = setTimeout(()=>{ if (fired || tok !== SPK) return; go(); try { speechSynthesis.cancel(); } catch(e) {} }, 4000 + 700 * String(turns[i][1]).split(/\s+/).length); };
     say(0);
   } catch(e) { done(); }
 }
@@ -1350,7 +1355,11 @@ function examTrans(u){
   if (!list.length) return "";
   return `<h3>${bi(["Lo que se oía","What you heard"])}</h3>` + list.map(a=>`<div class="exam-trans"><p class="x-meta">${a.lab}</p>${a.turns.map(t=>`<p><b>${t[0]}:</b> ${t[1]}</p>`).join("")}<button class="chip" data-exam-replay="${a.k}">🔊 Escuchar otra vez</button></div>`).join("");
 }
+// Hay un código guardado que aún no ha entrado (recarga lenta o sin conexión): la prueba de ese código no está a mano todavía,
+// y no se puede enseñar ni empezar la del hueco «sin código» (sería de otra persona del mismo aparato).
+function examWaiting(){ return !CODE && !!normCode(storedCode()); }
 function renderExam(u){
+  if (examWaiting()) return `<div class="exam" data-exam="${u.id}">${examHead(u, true)}</div><section class="part"><div class="card" id="exam-wait"><p>${bi(["🔄 Conectando con tu código… Espera un momento. Si no hay internet, tu prueba sigue guardada: vuelve a intentarlo más tarde.","🔄 Connecting with your code… Wait a moment. If there is no internet, your test stays saved: try again later."])}</p></div></section></div>`;
   const st = examLoad(u);
   if (st && !st.fin && examLeft(u, st) <= 0) examFinish(u, st); // el tiempo se acabó fuera de la página: se entrega con lo que había
   return `<div class="exam" data-exam="${u.id}">${!st ? examEntry(u) : st.fin ? examResult(u, st) : examTest(u, st)}</div>`;
@@ -1360,7 +1369,7 @@ let EXAM_T = null, EXAM_PLAY = null;   // reloj de la prueba abierta · clave de
 function examLeft(u, st){ return st.start + u.exam.min*60000 - Date.now(); }
 function examClock(u){
   clearInterval(EXAM_T); EXAM_T = null;
-  const st0 = examLoad(u); if (!st0 || st0.fin) return;
+  const st0 = examWaiting() ? null : examLoad(u); if (!st0 || st0.fin) return;
   const tick = ()=>{ const el = document.getElementById("exam-clock"); if (!el || !document.querySelector(`[data-exam="${u.id}"]`)){ clearInterval(EXAM_T); return; }
     const left = examLeft(u, examLoad(u) || st0);
     if (left <= 0){ clearInterval(EXAM_T); examDeliver(u); return; }
@@ -1371,7 +1380,7 @@ function examClock(u){
 function examStart(u){ EXAM_TAB[u.id] = 0; examSave(u, {start:Date.now(), ans:{}, plays:{}, fin:false}); examRepaint(u); }
 function examDeliver(u){
   const st = examLoad(u); if (!st || st.fin) return;
-  clearInterval(EXAM_T); examFinish(u, st); examRepaint(u); renderNav(u.id);
+  clearInterval(EXAM_T); if (EXAM_PLAY) hush(); examFinish(u, st); examRepaint(u); renderNav(u.id);
 }
 function examFinish(u, st){
   const {ok, total} = examScore(u, st.ans), nota = total ? ok/total*10 : 0, prev = S.scores[u.id];
@@ -1946,6 +1955,7 @@ $("#nav-toggle").addEventListener("click", ()=>{ const a = $("#aside"); a.classL
 document.addEventListener("click", e=>{
   const ex = e.target.closest("[data-exam]"), exU = ex && U.find(x=>x.id===ex.dataset.exam);
   if (exU){
+    if (examWaiting()) return;
     const xo = e.target.closest(".xopt");
     if (xo){ const st = examLoad(exU); if (!st || st.fin) return; const it = examItems(exU).find(x=>x.key===xo.dataset.k);
       st.ans[xo.dataset.k] = it.item.o ? +xo.dataset.v : xo.dataset.v; examSave(exU, st);
@@ -2024,7 +2034,7 @@ if (S.sub === "fr") loadFR().then(()=>{ applyPrefs(); trApply(); });
 (async ()=>{ const c = normCode(storedCode()); if (!c) return;
   const a = $("#t-acc"); if (a) a.textContent = "👤 Conectando…";
   try { await cloudLogin(c, false); route(); }
-  catch(err){ if (err.nf) cloudLogout(); else { accUI(); const s = $("#sync"); if (s){ s.className = "sync err"; s.textContent = "⚠ Sin conexión"; } } }
+  catch(err){ if (err.nf){ cloudLogout(); route(); } else { accUI(); const s = $("#sync"); if (s){ s.className = "sync err"; s.textContent = "⚠ Sin conexión"; } } }
 })();
 </script>
 </body>
