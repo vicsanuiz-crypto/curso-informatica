@@ -9,7 +9,8 @@ const NIVELES = {
   ] },
   esp: { campo: "nivelEsp", def: "INI", lista: [
     { k: "INI", t: ["Inicial", "Beginner"], blocks: ["L", "H"] },
-    { k: "A1", t: ["A1", "A1"], blocks: ["A1"] }
+    { k: "A1", t: ["A1", "A1"], blocks: ["A1"] },
+    { k: "A2", t: ["A2", "A2"], blocks: ["A2", "D2"] }
   ] }
 };
 // El valor si es un nivel de ese curso; si no (o el curso no tiene niveles), null

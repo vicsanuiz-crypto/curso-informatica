@@ -796,5 +796,37 @@ const ES_UNITS = [
   ],
   practice:[["En pareja: queda con un compañero para el fin de semana: qué, dónde y a qué hora.","In pairs: arrange to meet a classmate at the weekend: what, where and what time."],["Escribe tres cosas que te gustan y una que no te gusta.","Write three things you like and one you don't like."]],
   trace:[["❤️","me gusta"],["📅","voy a"],["🕐","¿quedamos?"]]
+},
+/* === A2 · SITUACIONES DE LA VIDA DIARIA === */
+{ id:"a2s1", c:"esp", b:"A2", ic:"🗓️", t:["¿Qué hiciste el fin de semana?","What did you do at the weekend?"],
+  goal:["Contar qué hiciste el fin de semana.","Say what you did at the weekend."],
+  learn:[
+   {h:["El fin de semana","The weekend"], pics:[["🧹","limpié la casa","I cleaned the house"],["🛒","compré en el mercado","I shopped at the market"],["🍽️","comí con mi familia","I had lunch with my family"],["🚶","salí a pasear","I went out for a walk"],["📞","llamé a mi madre","I called my mother"],["💼","trabajé el sábado","I worked on Saturday"]]},
+   {h:["Diálogo: el lunes en el trabajo","Dialogue: Monday at work"], dlg:[
+     ["Luis","Buenos días, Nadia. ¿Qué tal el fin de semana?","Good morning, Nadia. How was the weekend?"],
+     ["Nadia","Muy bien, gracias. El sábado trabajé por la mañana en el hotel.","Very good, thanks. On Saturday I worked in the morning at the hotel."],
+     ["Luis","¿Y por la tarde?","And in the afternoon?"],
+     ["Nadia","Por la tarde descansé un poco y luego salí con mis hijos al parque.","In the afternoon I rested a bit and then I went out to the park with my children."],
+     ["Luis","¡Qué bien! ¿Y el domingo?","How nice! And on Sunday?"],
+     ["Nadia","El domingo comí en casa de mi hermana. ¿Y tú? ¿Qué hiciste?","On Sunday I had lunch at my sister's house. And you? What did you do?"],
+     ["Luis","Yo no salí. Limpié la casa y llamé a mis padres por videollamada.","I didn't go out. I cleaned the house and called my parents on a video call."],
+     ["Nadia","¿Y el partido de fútbol? ¿Lo miraste en la tele?","And the football match? Did you watch it on TV?"],
+     ["Luis","Sí, lo miré con mi vecino. ¡Ganamos dos a uno!","Yes, I watched it with my neighbour. We won two-one!"],
+     ["Nadia","¡Qué suerte! Yo no lo miré: me acosté pronto.","Lucky you! I didn't watch it: I went to bed early."]]},
+   {h:["Así se dice","How to say it"], p:["Para hablar del pasado: <b>-ar</b> → trabaj<b>é</b>, trabaj<b>aste</b>, trabaj<b>ó</b>. <b>-er</b> y <b>-ir</b> → com<b>í</b>, com<b>iste</b>, com<b>ió</b>; sal<b>í</b>, sal<b>iste</b>, sal<b>ió</b>. Va con <b>ayer</b>, <b>el sábado</b>, <b>la semana pasada</b>.","To talk about the past: <b>-ar</b> → I worked, you worked, he/she worked. <b>-er</b> and <b>-ir</b> → I ate, you ate, he/she ate; I went out, you went out, he/she went out. It goes with <b>yesterday</b>, <b>on Saturday</b>, <b>last week</b>."], lines:[["Ayer trabajé ocho horas.","Yesterday I worked eight hours."],["El sábado comí con mis amigos.","On Saturday I had lunch with my friends."],["La semana pasada salí poco.","Last week I didn't go out much."],["¿Qué hiciste el domingo?","What did you do on Sunday?"]]}
+  ],
+  quiz:[
+   {q:["Escucha y elige","Listen and choose"], say:"Ayer comí en casa de mi hermana", o:[["Ayer comí en casa de mi hermana.","Yesterday I had lunch at my sister's house."],["Ayer cociné en casa de mi hermana.","Yesterday I cooked at my sister's house."],["Ayer limpié la casa de mi hermana.","Yesterday I cleaned my sister's house."]]},
+   {q:["Escucha y elige","Listen and choose"], say:"El sábado trabajé por la mañana", o:[["El sábado trabajé por la mañana.","On Saturday I worked in the morning."],["El sábado descansé por la mañana.","On Saturday I rested in the morning."],["El sábado trabajé por la tarde.","On Saturday I worked in the afternoon."]]},
+   {q:["¿Qué hizo Nadia el domingo?","What did Nadia do on Sunday?"], o:[["Comió en casa de su hermana.","She had lunch at her sister's house."],["Trabajó en el hotel.","She worked at the hotel."],["Miró el partido.","She watched the match."]]},
+   {q:["¿Con quién miró Luis el partido?","Who did Luis watch the match with?"], o:[["Con su vecino.","With his neighbour."],["Con sus padres.","With his parents."],["Con Nadia.","With Nadia."]]},
+   {q:["Lee el mensaje. ¿Qué hizo Samira el sábado por la noche?","Read the message. What did Samira do on Saturday night?"], txt:"Hola, Pilar, ¿qué tal? Yo bien, pero muy cansada. El sábado por la mañana trabajé en la tienda y por la tarde limpié la casa. Por la noche salí a cenar con mi marido a un restaurante del puerto. Comimos pescado y volvimos tarde. ¡El domingo no me levanté hasta las once!\nUn beso, Samira", o:[["Cenó fuera con su marido.","She had dinner out with her husband."],["Trabajó en la tienda.","She worked in the shop."],["Limpió la casa.","She cleaned the house."]]},
+   {q:["Lee el aviso. ¿Qué hicieron los vecinos el domingo?","Read the notice. What did the neighbours do on Sunday?"], txt:"ASOCIACIÓN DE VECINOS EJEMPLO\n¡Gracias a todos! El domingo pasado más de cien vecinos limpiamos la playa del barrio. Recogimos cuarenta bolsas de basura y después desayunamos juntos en la plaza.\nPróxima actividad: plantar árboles en el parque. Sábado, a las 10:00.", o:[["Limpiaron la playa.","They cleaned the beach."],["Plantaron árboles.","They planted trees."],["Cenaron en la plaza.","They had dinner in the square."]]},
+   {q:["Ayer yo ___ ocho horas.","Yesterday I ___ eight hours."], o:[["trabajé","worked"],["trabajo","work"],["trabajó","he/she worked"]]},
+   {q:["El domingo mi hermana ___ pescado.","On Sunday my sister ___ fish."], o:[["cocinó","cooked"],["cociné","I cooked"],["cocinas","you cook"]]},
+   {q:["¿Qué ___ tú el sábado? —Limpié la casa.","What ___ you do on Saturday? —I cleaned the house."], o:[["hiciste","did"],["hice","I did"],["haces","do"]]}
+  ],
+  practice:[["Escribe un mensaje a un amigo: qué hiciste el sábado (60-70 palabras).","Write a message to a friend: what you did on Saturday (60-70 words)."],["En pareja: pregunta a tu compañero qué hizo el fin de semana y cuéntalo a la clase (2 minutos).","In pairs: ask your partner what they did at the weekend and tell the class (2 minutes)."]],
+  trace:[["🗓️","el fin de semana"],["💼","trabajé"],["🍽️","comí"]]
 }
 ];
