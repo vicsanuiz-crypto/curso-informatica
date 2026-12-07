@@ -1159,5 +1159,130 @@ const ES_UNITS = [
   ],
   practice:[["Escribe tus planes para el año que viene: trabajo, estudios y familia (60-80 palabras).","Write your plans for next year: work, studies and family (60-80 words)."],["En pareja: habla de tus planes durante 2 minutos; tu compañero te hace preguntas.","In pairs: talk about your plans for 2 minutes; your partner asks you questions."]],
   trace:[["🎯","voy a"],["💭","creo que"],["🚗","el carné"]]
+},
+
+/* === DELE A2 · SIMULACROS ===
+   Formato del DELE A2 (2020): Leer 60 min, 4 tareas, 25 preguntas · Escuchar 40 min, 4 tareas, 25 preguntas.
+   Textos propios, ambientados en Gran Canaria. Todo el examen en español (sin subtítulos).
+   La ficha de Escribir va en la unidad «l» y la de Hablar en la «e». */
+{
+  id:"d2s1l", c:"esp", b:"D2", ic:"📖",
+  t:["Simulacro 1 · Leer","Mock exam 1 · Reading"],
+  goal:["Hacer la prueba de Leer como en el examen DELE A2.","Do the Reading test as in the DELE A2 exam."],
+  exam:{prueba:"leer", min:60, tareas:[
+    {h:"Tarea 1", ins:"Lee el correo de Inés a su amiga Rocío. Elige la opción correcta (A, B o C).",
+     txt:["Hola, Rocío:\n¿Qué tal por Madrid? Yo estoy muy contenta, porque desde el lunes tengo trabajo nuevo. Trabajo en la cocina de un restaurante de Arucas, cerca de la iglesia. Empiezo a las diez de la mañana y termino a las cuatro de la tarde, así que por la tarde puedo recoger a los niños del colegio.\nEl restaurante es pequeño, pero los compañeros son muy simpáticos. El jefe se llama Tomás y es de Lanzarote. Los martes el restaurante está cerrado y ese día voy a clase de español en el centro de adultos.\nTe cuento otra cosa: en marzo mi hermana viene de Senegal con su marido. Van a vivir un mes en mi casa, así que este fin de semana voy a comprar una cama nueva para la habitación pequeña.\n¿Cuándo vienes a Gran Canaria? Aquí ya hace calor y podemos ir a la playa.\nUn beso,\nInés"],
+     items:[
+      {q:"Inés trabaja…", o:["en un restaurante de Arucas.","en un colegio.","en Madrid."]},
+      {q:"Por la tarde, Inés…", o:["recoge a sus hijos.","trabaja en la cocina.","va a la playa."]},
+      {q:"Los martes, Inés…", o:["va a clase de español.","trabaja con Tomás.","va a la iglesia."]},
+      {q:"La hermana de Inés…", o:["va a vivir un mes con ella.","vive en Lanzarote.","trabaja en el restaurante."]},
+      {q:"Este fin de semana, Inés va a…", o:["comprar una cama.","ir a Madrid.","ir a la playa con Rocío."]}]},
+    {h:"Tarea 2", ins:"Lee los ocho anuncios. Elige la opción correcta (A, B o C) para cada anuncio.",
+     txt:[
+      "ANUNCIO 1\nCLASES DE NATACIÓN PARA PERSONAS ADULTAS\nPiscina municipal de Ejemplo. Grupos de mañana (lunes y miércoles, de 9:00 a 10:00) y de noche (martes y jueves, de 20:00 a 21:00). Trae gorro y toalla. Inscripción en la recepción de la piscina.",
+      "ANUNCIO 2\nSE ALQUILA HABITACIÓN\nHabitación individual en un piso compartido, con ventana a la calle. Cocina y baño compartidos con dos chicas. Cerca de la parada de guagua. No se permiten animales. Llama por la tarde al 600 000 000.",
+      "ANUNCIO 3\nFARMACIA EJEMPLO\nEste mes, la farmacia abre de lunes a sábado, de 9:00 a 21:00. Los domingos y festivos, mira en la puerta cuál es la farmacia de guardia más cercana.",
+      "ANUNCIO 4\nSE BUSCA CAMARERO O CAMARERA\nCafetería en la playa de Las Canteras busca camarero o camarera para julio y agosto. Horario de tarde. Es necesario hablar inglés. Deja tu currículum en la cafetería.",
+      "ANUNCIO 5\nMERCADILLO SOLIDARIO\nEl sábado, en la plaza del barrio, mercadillo de ropa y juguetes de segunda mano. Todo el dinero es para el comedor social. Si quieres vender, apúntate antes del jueves en la asociación de vecinos.",
+      "ANUNCIO 6\nCENTRO DE SALUD DE EJEMPLO\nCharla gratis: «Comer bien con poco dinero». El jueves, a las 18:00, en la sala 2. No hace falta pedir cita. Puedes venir con tus hijos.",
+      "ANUNCIO 7\nTALLER DE BICICLETAS EJEMPLO\nArreglamos tu bici en el día: si la traes antes de las 11:00, puedes recogerla a partir de las 18:00. Los sábados solo abrimos por la mañana.",
+      "ANUNCIO 8\nGUAGUAS: CAMBIO DE PARADA\nPor obras en la calle Ejemplo, desde el lunes y durante dos semanas, la parada de la línea 12 está en la plaza de la iglesia, cien metros más arriba."],
+     items:[
+      {q:"Anuncio 1. En las clases de natación…", o:["hay grupos de mañana y de noche.","solo hay clases los fines de semana.","la toalla está incluida."]},
+      {q:"Anuncio 2. En el piso…", o:["viven ya dos chicas.","se puede tener un perro.","hay dos baños."]},
+      {q:"Anuncio 3. Los domingos, la farmacia…", o:["está cerrada.","abre de 9:00 a 21:00.","abre solo por la mañana."]},
+      {q:"Anuncio 4. El trabajo es…", o:["para el verano.","de mañana.","para todo el año."]},
+      {q:"Anuncio 5. Para vender en el mercadillo…", o:["hay que apuntarse antes del jueves.","hay que ir a la plaza el jueves.","hay que llevar comida."]},
+      {q:"Anuncio 6. Para ir a la charla…", o:["no hace falta pedir cita.","hay que pagar.","no se puede ir con niños."]},
+      {q:"Anuncio 7. Si llevas la bici a las 10:00 un martes…", o:["está arreglada esa tarde.","está arreglada al día siguiente.","está arreglada a las 11:00."]},
+      {q:"Anuncio 8. Durante las obras, la parada de la línea 12…", o:["está en otro sitio.","no funciona.","está cerrada los lunes."]}]},
+    {h:"Tarea 3", ins:"Lee lo que cuentan tres personas sobre su barrio. Relaciona cada frase con un texto: A, B o C.",
+     letras:[
+      ["A","Bilal: Vivo en Vegueta, en el centro histórico de Las Palmas de Gran Canaria. Las calles son muy bonitas y hay muchos museos, pero los pisos son caros y viejos. Mi piso no tiene ascensor y vivo en un tercero. Para ir a trabajar camino diez minutos: no necesito coche ni guagua."],
+      ["B","Mercedes: Yo vivo en un pueblo de las medianías, en Valsequillo. Es muy tranquilo y en invierno hace frío. No hay tiendas grandes, así que una vez a la semana bajo en coche a Telde a hacer la compra. Lo mejor son los vecinos: todos nos conocemos."],
+      ["C","Óscar: Mi barrio está en el sur, cerca de la playa. En verano hay muchos turistas y mucho ruido por la noche. Trabajo en un hotel y voy en guagua todos los días. Me gusta mucho porque tiene un parque grande donde juego al fútbol con mis hijos los domingos."]],
+     items:[
+      {q:"Va al trabajo a pie.", ok:"A"},
+      {q:"Hace la compra fuera de su pueblo.", ok:"B"},
+      {q:"Juega con sus hijos en un parque.", ok:"C"},
+      {q:"Su casa no tiene ascensor.", ok:"A"},
+      {q:"Usa el transporte público para ir a trabajar.", ok:"C"},
+      {q:"Conoce a todas las personas de su barrio.", ok:"B"}]},
+    {h:"Tarea 4", ins:"Lee la noticia. Elige la opción correcta (A, B o C).",
+     txt:["UNA HUERTA EN LA AZOTEA\nLos vecinos de un edificio del barrio de San Gregorio, en Telde, tienen desde hace un año una huerta en la azotea. La idea fue de Carmen Santana, una vecina jubilada de 68 años. «Antes la azotea solo servía para tender la ropa. Ahora tenemos tomates, lechugas, papas y hierbas para cocinar», explica.\nAl principio solo participaban cuatro familias; hoy son quince. Cada familia cuida la huerta un día a la semana y los sábados por la mañana trabajan todos juntos. Las verduras se reparten entre todos y lo que sobra se lleva al comedor social del barrio.\nLos niños del edificio también ayudan. «Ahora mis hijos comen más verdura, porque la plantan ellos», dice Adama, un vecino que llegó de Mali hace cinco años. El próximo proyecto es recoger el agua de la lluvia para regar."],
+     items:[
+      {q:"La huerta está…", o:["en la azotea de un edificio.","en un parque de Telde.","en el comedor social."]},
+      {q:"Carmen Santana…", o:["ya no trabaja.","vive en un pueblo.","tiene quince hijos."]},
+      {q:"Antes, la azotea se usaba para…", o:["secar la ropa.","jugar con los niños.","plantar tomates."]},
+      {q:"Los sábados por la mañana…", o:["trabajan juntos todos los vecinos.","cuida la huerta una sola familia.","venden las verduras."]},
+      {q:"Las verduras que sobran…", o:["se llevan al comedor social.","se venden en el mercado.","se tiran."]},
+      {q:"Según Adama, sus hijos…", o:["comen más verdura que antes.","no quieren ayudar en la huerta.","nacieron en Mali."]}]}]},
+  ficha:{t:"Expresión e interacción escritas", min:45, tareas:[
+    {h:"Tarea 1", pal:"60-70 palabras", lineas:10,
+     ins:"Tu amiga Rocío te escribe este correo:\n«¡Hola! El mes que viene voy a Gran Canaria una semana. ¿Qué puedo hacer en la isla? ¿Dónde puedo comer bien? ¿Quedamos un día? Un beso, Rocío».\nContesta a Rocío. En tu correo:\n– salúdala;\n– recomiéndale dos sitios para visitar;\n– recomiéndale un restaurante o una comida típica;\n– proponle un día y una hora para quedar;\n– despídete."},
+    {h:"Tarea 2", pal:"70-80 palabras", lineas:12,
+     ins:"Elige una opción.\nOPCIÓN 1. Escribe en tu diario cómo fue tu primer día en Gran Canaria: cuándo llegaste, con quién, qué hiciste, qué te gustó y qué fue difícil.\nOPCIÓN 2. Mira las imágenes y escribe cómo fue el día de trabajo de Adama en el mercado: a qué hora empezó, qué hizo, qué pasó y cómo terminó el día.",
+     lamina:"🌅 🚚 🍅 👵 💶 🌙", desc:"Opción 2: Adama llega temprano al mercado, descarga la furgoneta, vende fruta, una señora mayor le compra mucho, cuenta el dinero y vuelve a casa de noche."}]},
+  practice:[["Escribe la tarea 1 de la ficha: un correo de 60-70 palabras.","Write task 1 on the worksheet: an email of 60-70 words."],["Escribe la tarea 2 de la ficha: elige la opción 1 o la 2 (70-80 palabras).","Write task 2 on the worksheet: choose option 1 or 2 (70-80 words)."]]
+},
+{
+  id:"d2s1e", c:"esp", b:"D2", ic:"🎧",
+  t:["Simulacro 1 · Escuchar","Mock exam 1 · Listening"],
+  goal:["Hacer la prueba de Escuchar como en el examen DELE A2.","Do the Listening test as in the DELE A2 exam."],
+  exam:{prueba:"escuchar", min:40, tareas:[
+    {h:"Tarea 1", ins:"Vas a escuchar seis conversaciones. Puedes escuchar cada una dos veces. Elige la opción correcta (A, B o C).",
+     items:[
+      {q:"Conversación 1. ¿Qué compra la mujer?", o:["🍌 Plátanos.","🍅 Tomates.","🥚 Huevos."],
+       dlg:[["Dependiente","Buenos días. ¿Qué te pongo?"],["Clienta","Quería un kilo de tomates… No, mejor un kilo de plátanos. Tomates tengo en casa."],["Dependiente","Muy bien. ¿Algo más? Hoy los huevos están muy bien de precio."],["Clienta","No, huevos tengo también. Solo los plátanos, gracias."]]},
+      {q:"Conversación 2. ¿Dónde está la farmacia?", o:["Al lado del banco.","Enfrente del mercado.","Al final de la calle."],
+       dlg:[["Hombre","Perdona, ¿hay una farmacia por aquí?"],["Mujer","Sí. Sigue recto hasta el banco. La farmacia está al lado del banco, enfrente de la panadería."],["Hombre","¿Al final de la calle?"],["Mujer","No, no, antes. Justo al lado del banco."]]},
+      {q:"Conversación 3. ¿A qué hora sale la próxima guagua?", o:["🕙 A las 10:15.","🕘 A las 9:15.","🕘 A las 9:45."],
+       dlg:[["Mujer","Perdone, ¿a qué hora sale la próxima guagua para Agüimes?"],["Conductor","La de las nueve y cuarto ya salió. La próxima sale a las diez y cuarto."],["Mujer","¿Y no hay una a las diez menos cuarto?"],["Conductor","No, esa es solo los sábados."]]},
+      {q:"Conversación 4. ¿Qué le duele al hombre?", o:["🦷 Una muela.","🤕 La cabeza.","🦶 El pie."],
+       dlg:[["Mujer","¿Qué te pasa? Tienes mala cara."],["Hombre","Me duele mucho una muela desde ayer. No puedo comer nada."],["Mujer","¿Y no te duele la cabeza?"],["Hombre","No, la cabeza no. Mañana voy al dentista."]]},
+      {q:"Conversación 5. ¿Qué van a hacer el domingo?", o:["🏖️ Ir a la playa.","🎬 Ir al cine.","🍽️ Comer en un restaurante."],
+       dlg:[["Hombre","¿Vamos al cine el domingo?"],["Mujer","El domingo no, que va a hacer mucho calor. Mejor vamos a la playa por la mañana."],["Hombre","Vale. Y el sábado, si quieres, comemos en casa de tu madre."],["Mujer","¡Perfecto!"]]},
+      {q:"Conversación 6. ¿En qué trabaja ahora la mujer?", o:["🧹 Limpia oficinas.","🍳 Cocina en un hotel.","👶 Cuida niños."],
+       dlg:[["Hombre","¿Sigues cuidando a los niños de tu vecina?"],["Mujer","No, ahora limpio oficinas por la tarde."],["Hombre","¿Y el hotel?"],["Mujer","Antes trabajaba en la cocina de un hotel, pero era muy duro. Ahora estoy mejor."]]}]},
+    {h:"Tarea 2", ins:"Vas a escuchar seis anuncios de radio. Puedes escuchar cada uno dos veces. Elige la opción correcta (A, B o C).",
+     items:[
+      {q:"Anuncio 1. La biblioteca…", o:["cierra los sábados en verano.","abre por la tarde en verano.","está cerrada en agosto."],
+       dlg:[["Locutora","La biblioteca municipal cambia de horario en verano. En julio y agosto abre de lunes a viernes, de ocho de la mañana a dos de la tarde. Los sábados está cerrada."]]},
+      {q:"Anuncio 2. En el supermercado, esta semana…", o:["hay una oferta en las naranjas.","la fruta es gratis para todos.","solo venden fruta."],
+       dlg:[["Locutor","¡Semana de la fruta en Supermercados Ejemplo! Si compras dos kilos de naranjas, el tercero es gratis. Y con la tarjeta del supermercado, tienes un diez por ciento de descuento en toda la fruta."]]},
+      {q:"Anuncio 3. La fiesta del barrio…", o:["cambia de sitio este año.","es el domingo.","no tiene actividades para niños."],
+       dlg:[["Locutora","Este año la fiesta del barrio no es en la plaza, porque están arreglando el suelo. La verbena y los juegos para los niños son en el campo de fútbol. ¡Os esperamos el viernes desde las ocho!"]]},
+      {q:"Anuncio 4. Los cursos de informática…", o:["empiezan en octubre.","son solo por la mañana.","solo se pueden pedir en octubre."],
+       dlg:[["Locutor","Academia Ejemplo: cursos de informática para personas adultas. Grupos pequeños, de mañana o de tarde. Las clases empiezan en octubre, pero ya puedes apuntarte por teléfono. Llama al seis cero cero, cero cero cero, cero cero cero."]]},
+      {q:"Anuncio 5. Mañana, en el norte de la isla…", o:["va a llover por la tarde.","va a hacer treinta grados.","no va a hacer viento."],
+       dlg:[["Locutora","El tiempo para mañana: en el sur, sol y calor, con treinta grados. En el norte de la isla, nubes por la mañana y lluvia débil por la tarde. Por la noche, viento en toda la isla."]]},
+      {q:"Anuncio 6. La tienda de muebles…", o:["se cambia a otro pueblo.","abre una tienda más pequeña.","solo vende muebles de cocina."],
+       dlg:[["Locutor","Muebles Ejemplo cierra su tienda de Telde y abre una nueva, más grande, en Ingenio. Hasta final de mes, todos los muebles de la tienda de Telde están a mitad de precio."]]}]},
+    {h:"Tarea 3", ins:"Vas a escuchar una conversación entre dos amigos, Yeray y Carmen. Puedes escucharla dos veces. ¿Cada frase habla de Yeray (A), de Carmen (B) o de ninguno de los dos (C)?",
+     letras:[["A","Yeray"],["B","Carmen"],["C","Ninguno de los dos"]],
+     dlg:[["Yeray","¡Carmen! ¡Cuánto tiempo! ¿Qué tal estás?"],["Carmen","¡Hola, Yeray! Muy bien. Ahora vivo en Arucas, con mi pareja. Nos mudamos en enero."],["Yeray","¡Qué bien! Yo sigo en el mismo piso, pero ahora trabajo desde casa tres días a la semana."],["Carmen","¡Qué suerte! Yo tengo que coger dos guaguas para ir al trabajo. Por eso estoy sacando el carné de conducir."],["Yeray","Yo lo saqué el año pasado, pero no tengo coche. ¿Y tus clases de inglés?"],["Carmen","Las dejé, no tenía tiempo. ¿Y tú? ¿Sigues haciendo deporte?"],["Yeray","Sí, voy a nadar los lunes y los jueves. Y los domingos salgo a caminar por la montaña con mi hermano."],["Carmen","Pues un domingo voy con vosotros. Me encanta la montaña."],["Yeray","¡Claro! Te llamo esta semana."]],
+     items:[
+      {q:"Se ha cambiado de casa.", ok:"B"},
+      {q:"Trabaja algunos días en casa.", ok:"A"},
+      {q:"Está aprendiendo a conducir.", ok:"B"},
+      {q:"Tiene coche.", ok:"C"},
+      {q:"Ya no estudia inglés.", ok:"B"},
+      {q:"Sale a la montaña con su hermano.", ok:"A"}]},
+    {h:"Tarea 4", ins:"Vas a escuchar siete mensajes. Puedes escuchar cada uno dos veces. Relaciona cada mensaje con una frase (A-J). Hay diez frases: sobran tres.",
+     letras:[["A","Cambian la hora de una cita."],["B","Alguien ha perdido las llaves."],["C","Invitan a una cena de cumpleaños."],["D","Hay que recoger un paquete."],["E","Piden llevar comida a una clase."],["F","Una niña está enferma en el colegio."],["G","Una tienda está cerrada por vacaciones."],["H","Avisan de que no va a haber agua."],["I","Ofrecen una entrevista de trabajo."],["J","Hay un problema con un coche."]],
+     items:[
+      {q:"Mensaje 1", ok:"A", dlg:[["Voz","Hola, Bilal. Te llamo del centro de salud. Tu cita con la enfermera era el martes a las diez, pero tenemos que cambiarla al miércoles a la misma hora. Si no puedes venir, llámanos."]]},
+      {q:"Mensaje 2", ok:"F", dlg:[["Voz","Buenos días, le llamo del colegio Ejemplo. Su hija tiene fiebre y le duele la cabeza. ¿Puede venir a buscarla, por favor?"]]},
+      {q:"Mensaje 3", ok:"C", dlg:[["Voz","¡Hola, Inés! El sábado es el cumpleaños de Yeray y hacemos una cena sorpresa en mi casa a las nueve. ¡No le digas nada! ¿Vienes?"]]},
+      {q:"Mensaje 4", ok:"D", dlg:[["Voz","Hola, soy el cartero. Tengo un paquete para usted, pero no hay nadie en casa. Puede recogerlo en la oficina de correos a partir de mañana."]]},
+      {q:"Mensaje 5", ok:"E", dlg:[["Voz","Hola a todos. El jueves es la última clase de español antes de las vacaciones. Cada uno trae algo de comer de su país y hacemos una pequeña fiesta en clase."]]},
+      {q:"Mensaje 6", ok:"H", dlg:[["Voz","Aviso de la comunidad de vecinos: mañana, de nueve a doce, no va a haber agua en el edificio, porque están arreglando las tuberías. Perdonen las molestias."]]},
+      {q:"Mensaje 7", ok:"I", dlg:[["Voz","Hola, Karim. Te llamo de la empresa de limpieza. Hemos visto tu currículum y tenemos un puesto de lunes a viernes, por las mañanas. ¿Puedes venir a una entrevista el lunes?"]]}]}]},
+  ficha:{t:"Expresión e interacción orales", min:12, prep:12, tareas:[
+    {h:"Tarea 1 · Monólogo (2-3 minutos)", ins:"Habla de tu barrio o de tu pueblo.\n– ¿Dónde está? ¿Cómo es?\n– ¿Qué hay: tiendas, parques, transporte?\n– ¿Qué te gusta y qué no te gusta?\n– ¿Qué haces allí un día normal?", lamina:"🏘️ 🛒 🚌 🌳"},
+    {h:"Tarea 2 · Describir una foto (2-3 minutos)", ins:"Describe la foto: ¿dónde están estas personas? ¿Cómo son? ¿Qué hacen? ¿Qué hay alrededor?", lamina:"🧺 🍎 🍌 🧑‍🤝‍🧑 🧾", desc:"Una pareja hace la compra en un mercado: él elige fruta y ella paga en la caja."},
+    {h:"Tarea 3 · Conversación (3-4 minutos)", ins:"Estás en el mercado de la foto. Tu docente es el dependiente o la dependienta. Pregunta los precios, pide lo que necesitas para una comida con amigos y paga.", lamina:"🧑‍🌾 💬 🧺"}]},
+  practice:[["Prepara las tareas de Hablar de la ficha en 12 minutos.","Prepare the Speaking tasks on the worksheet in 12 minutes."],["Haz las tareas de Hablar con tu docente o con un compañero (12 minutos).","Do the Speaking tasks with your teacher or a classmate (12 minutes)."]]
 }
 ];
