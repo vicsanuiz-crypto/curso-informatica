@@ -854,7 +854,7 @@ const ES_UNITS = [
    {q:["Lee el correo. ¿Cuándo llegó Rosa a Gran Canaria?","Read the email. When did Rosa arrive in Gran Canaria?"], txt:"Asunto: ¡Hola desde Gran Canaria!\nQuerida Lucía:\nPor fin te escribo. Llegué a Gran Canaria en marzo, después de dos años en Sevilla. Al principio estuve en casa de mi primo, pero en junio tuve suerte: encontré un piso pequeño y un trabajo en una panadería. Ayer fui a la playa por primera vez.\nUn abrazo,\nRosa", o:[["En marzo.","In March."],["En junio.","In June."],["Ayer.","Yesterday."]]},
    {q:["Lee el anuncio. ¿Qué busca la asociación?","Read the ad. What is the association looking for?"], txt:"ASOCIACIÓN CULTURAL EJEMPLO\n¿Viniste a Canarias desde otro país? Buscamos personas que quieran contar su historia en nuestra exposición «Vine, viví, me quedé». Solo tienes que traer una foto de tu llegada y escribir unas líneas.\nMás información: los martes por la tarde en el local de la asociación.", o:[["Historias de personas de otros países.","Stories of people from other countries."],["Fotos de playas de Canarias.","Photos of beaches in the Canaries."],["Profesores de idiomas.","Language teachers."]]},
    {q:["El año pasado yo ___ a Madrid.","Last year I ___ to Madrid."], o:[["fui","went"],["fue","he/she went"],["voy","go"]]},
-   {q:["¿Cuándo ___ tú a España? —En 2020.","When ___ you come to Spain? —In 2020."], o:[["viniste","did"],["vine","I came"],["vienes","do"]]},
+   {q:["¿Cuándo ___ tú a España? —En 2020.","When ___ to Spain? —In 2020."], o:[["viniste","did you come"],["vine","I came"],["vienes","do you come"]]},
    {q:["En 2021 mi hermana ___ un hijo.","In 2021 my sister ___ a son."], o:[["tuvo","had"],["tuve","I had"],["tiene","has"]]}
   ],
   practice:[["Escribe tu historia: de dónde eres, cuándo viniste y qué hiciste al llegar (60-80 palabras).","Write your story: where you are from, when you came and what you did when you arrived (60-80 words)."],["En pareja: dibuja una línea del tiempo de tu vida con cinco fechas y cuéntala.","In pairs: draw a timeline of your life with five dates and tell it."]],
@@ -914,7 +914,7 @@ const ES_UNITS = [
    {q:["¿Qué curso hizo Yusuf?","What course did Yusuf do?"], o:[["Manipulador de alimentos.","Food handler."],["Informática.","Computing."],["Inglés.","English."]]},
    {q:["Lee la oferta. ¿Qué piden?","Read the job offer. What do they ask for?"], txt:"SE BUSCA DEPENDIENTE/A\nSupermercado Ejemplo busca dependiente/a para la sección de frutería. Jornada completa, de lunes a sábado, en turno de mañana. Se pide un año de experiencia en tiendas y saber trabajar en equipo. Deja tu currículum en la caja de la tienda.", o:[["Un año de experiencia en tiendas.","One year of experience in shops."],["Tener coche.","Having a car."],["Hablar inglés.","Speaking English."]]},
    {q:["Lee el aviso. ¿Qué documentos pide?","Read the notice. What documents does it ask for?"], txt:"OFICINA DE EMPLEO EJEMPLO\nCita previa para la inscripción como demandante de empleo.\nDía: martes. Hora: 9:30.\nTraiga su NIE o pasaporte, su número de la Seguridad Social y su currículum. Si no puede venir, cambie la cita antes del lunes.", o:[["El NIE, el número de la Seguridad Social y el currículum.","The NIE, the Social Security number and the CV."],["Solo el pasaporte.","Only the passport."],["Una foto y el contrato.","A photo and the contract."]]},
-   {q:["El año pasado ___ un curso de cocina.","Last year I ___ a cooking course."], o:[["hice","did"],["hago","do"],["hizo","he/she did"]]},
+   {q:["El año pasado ___ un curso de cocina.","Last year ___ a cooking course."], o:[["hice","I did"],["hago","I do"],["hizo","he/she did"]]},
    {q:["—¿___ antes en una tienda? —Sí, dos años.","—___ before in a shop? —Yes, two years."], o:[["Trabajaste","Did you work"],["Trabajas","Do you work"],["Trabajarás","Will you work"]]}
   ],
   practice:[["Escribe tu experiencia para el currículum: dónde trabajaste, cuántos años y qué hacías (50-60 palabras).","Write your experience for your CV: where you worked, how many years and what you did (50-60 words)."],["En pareja: haz una entrevista de trabajo con tu compañero; uno pregunta y el otro responde (3 minutos).","In pairs: do a job interview with your partner; one asks and the other answers (3 minutes)."]],
@@ -979,5 +979,185 @@ const ES_UNITS = [
   ],
   practice:[["En pareja: uno llama al 112 y el otro es la operadora. Di qué pasó y la dirección (2 minutos).","In pairs: one calls 112 and the other is the operator. Say what happened and the address (2 minutes)."],["Escribe una dirección completa inventada: calle, número, piso, código postal y pueblo.","Write a full made-up address: street, number, floor, postcode and town."]],
   trace:[["🚑","la ambulancia"],["🤕","me duele"],["📞","el 112"]]
+},
+{ id:"a2s7", c:"esp", b:"A2", ic:"🛍️", t:["Reclamar en una tienda","Complaining in a shop"],
+  goal:["Devolver algo en una tienda y reclamar con educación.","Return something in a shop and complain politely."],
+  learn:[
+   {h:["En la tienda","In the shop"], pics:[["🧾","el tique","the receipt"],["🔄","devolver","to return"],["💶","el dinero","the money"],["👟","las zapatillas","the trainers"],["📏","la talla","the size"],["🏷️","la etiqueta","the label"]]},
+   {h:["Diálogo: quería devolver…","Dialogue: I'd like to return…"], dlg:[
+     ["Dependienta","Hola, buenas tardes. ¿Le puedo ayudar?","Hello, good afternoon. Can I help you?"],
+     ["Joseph","Sí, por favor. Quería devolver estas zapatillas. Las compré el sábado.","Yes, please. I'd like to return these trainers. I bought them on Saturday."],
+     ["Dependienta","¿Qué les pasa?","What's wrong with them?"],
+     ["Joseph","Me quedan pequeñas. Y además, mire: la suela está rota.","They're too small for me. And also, look: the sole is broken."],
+     ["Dependienta","Es verdad, lo siento mucho. ¿Tiene el tique?","That's true, I'm very sorry. Do you have the receipt?"],
+     ["Joseph","Sí, aquí está. ¿Me puede devolver el dinero?","Yes, here it is. Can you give me my money back?"],
+     ["Dependienta","Claro. ¿Prefiere el dinero o cambiarlas por otra talla?","Of course. Do you prefer the money or to change them for another size?"],
+     ["Joseph","Prefiero el dinero, por favor. Pagué con tarjeta.","I prefer the money, please. I paid by card."],
+     ["Dependienta","Muy bien. En tres o cuatro días tiene el dinero en la cuenta.","Very good. In three or four days you'll have the money in your account."],
+     ["Joseph","Perfecto. Muchas gracias por su ayuda.","Perfect. Thank you very much for your help."]]},
+   {h:["Así se dice","How to say it"], p:["Para reclamar con educación: <b>Quería devolver</b>… / <b>Quería cambiar</b>… Para explicar el problema: <b>me queda pequeño</b> o <b>grande</b>, <b>está roto</b>, <b>no funciona</b>. Para pedir: <b>¿Me puede devolver el dinero?</b> Si no hay solución, puedes pedir la <b>hoja de reclamaciones</b>.","To complain politely: <b>I'd like to return</b>… / <b>I'd like to change</b>… To explain the problem: <b>it's too small</b> or <b>too big for me</b>, <b>it's broken</b>, <b>it doesn't work</b>. To ask: <b>Can you give me my money back?</b> If there is no solution, you can ask for the <b>complaint form</b>."], lines:[["Quería devolver este pantalón.","I'd like to return these trousers."],["Me queda grande.","It's too big for me."],["¿Me lo puede cambiar por otra talla?","Can you change it for another size?"],["Quería la hoja de reclamaciones, por favor.","I'd like the complaint form, please."]]}
+  ],
+  quiz:[
+   {q:["Escucha y elige","Listen and choose"], say:"Quería devolver estas zapatillas", o:[["Quería devolver estas zapatillas.","I'd like to return these trainers."],["Quería cambiar estas zapatillas.","I'd like to change these trainers."],["Quería comprar estas zapatillas.","I'd like to buy these trainers."]]},
+   {q:["Escucha y elige","Listen and choose"], say:"Me queda pequeño", o:[["Me queda pequeño.","It's too small for me."],["Me queda grande.","It's too big for me."],["Me queda bien.","It fits me well."]]},
+   {q:["¿Qué problema tienen las zapatillas?","What's wrong with the trainers?"], o:[["Son pequeñas y la suela está rota.","They're small and the sole is broken."],["Son muy grandes.","They're very big."],["Son muy caras.","They're very expensive."]]},
+   {q:["¿Qué prefiere Joseph?","What does Joseph prefer?"], o:[["El dinero.","The money."],["Otra talla.","Another size."],["Otras zapatillas.","Other trainers."]]},
+   {q:["Lee el cartel. ¿Cuántos días tienes para devolver algo?","Read the sign. How many days do you have to return something?"], txt:"CAMBIOS Y DEVOLUCIONES\nTienes 30 días para cambiar o devolver tus compras. Trae el producto con la etiqueta y el tique. Devolvemos el dinero de la misma forma en que pagaste: en efectivo o en la tarjeta. La ropa interior y los bañadores no se pueden devolver.", o:[["Treinta días.","Thirty days."],["Tres días.","Three days."],["Una semana.","A week."]]},
+   {q:["Lee el correo. ¿Qué quiere Marta?","Read the email. What does Marta want?"], txt:"Asunto: Pedido 0000\nBuenas tardes:\nEl lunes recibí mi pedido, pero la cafetera no funciona: no se enciende. La compré en su tienda de internet hace una semana. Quería cambiarla por otra nueva o recibir el dinero. Envío una foto del tique.\nUn saludo,\nMarta Ejemplo", o:[["Cambiar la cafetera o recibir el dinero.","To change the coffee maker or get the money."],["Comprar otra cafetera.","To buy another coffee maker."],["Saber el precio de la cafetera.","To know the price of the coffee maker."]]},
+   {q:["Esta camisa me ___ grande.","This shirt ___ too big for me."], o:[["queda","is"],["quedan","are"],["quedo","I stay"]]},
+   {q:["¿Me ___ devolver el dinero?","___ give me my money back?"], o:[["puede","Can you"],["puedo","Can I"],["poder","to be able to"]]}
+  ],
+  practice:[["En pareja: uno es el dependiente y el otro quiere devolver algo. Explica el problema (2 minutos).","In pairs: one is the shop assistant and the other wants to return something. Explain the problem (2 minutes)."],["Escribe un correo a una tienda de internet: qué compraste y qué problema tiene (50-60 palabras).","Write an email to an online shop: what you bought and what's wrong with it (50-60 words)."]],
+  trace:[["🧾","el tique"],["🔄","devolver"],["📏","la talla"]]
+},
+{ id:"a2s8", c:"esp", b:"A2", ic:"📑", t:["Trámites: empadronamiento y cita previa","Paperwork: census registration and appointments"],
+  goal:["Pedir cita y saber qué papeles hay que llevar.","Make an appointment and know what papers you have to take."],
+  learn:[
+   {h:["Papeles y trámites","Papers and paperwork"], pics:[["🏛️","el ayuntamiento","the town hall"],["📅","la cita previa","the appointment"],["🪪","el pasaporte","the passport"],["📝","el formulario","the form"],["📃","el contrato de alquiler","the rental contract"],["🖨️","la fotocopia","the photocopy"]]},
+   {h:["Diálogo: en el ayuntamiento","Dialogue: at the town hall"], dlg:[
+     ["Fatou","Buenos días. Quería empadronarme. Tengo cita a las diez.","Good morning. I'd like to register on the census. I have an appointment at ten."],
+     ["Funcionaria","Muy bien. ¿Me da su pasaporte, por favor?","Very good. Can you give me your passport, please?"],
+     ["Fatou","Aquí tiene. También traigo el contrato del piso.","Here you are. I've also brought the flat contract."],
+     ["Funcionaria","Perfecto. ¿Tiene el formulario relleno?","Perfect. Do you have the form filled in?"],
+     ["Fatou","No, no sabía que había que traerlo.","No, I didn't know you had to bring it."],
+     ["Funcionaria","No pasa nada. Tiene que rellenarlo aquí. Mire: aquí va su nombre y aquí la dirección.","It doesn't matter. You have to fill it in here. Look: your name goes here and the address here."],
+     ["Fatou","¿Hay que firmar también?","Do you have to sign too?"],
+     ["Funcionaria","Sí, abajo. Y hay que poner la fecha.","Yes, at the bottom. And you have to put the date."],
+     ["Fatou","Ya está. ¿Cuándo tengo el certificado?","Done. When do I get the certificate?"],
+     ["Funcionaria","Ahora mismo se lo imprimo.","I'll print it for you right now."]]},
+   {h:["Así se dice","How to say it"], p:["Para hablar de obligaciones: <b>tengo que</b> + verbo (tengo que pedir cita) es para una persona. <b>Hay que</b> + verbo (hay que traer el pasaporte) es para todos, en general. Para no olvidar nada, pregunta: <b>¿Qué tengo que traer?</b>","To talk about obligations: <b>I have to</b> + verb (I have to make an appointment) is for one person. <b>You have to</b> + verb (you have to bring your passport) is for everyone, in general. So as not to forget anything, ask: <b>What do I have to bring?</b>"], lines:[["Tengo que pedir cita previa.","I have to make an appointment."],["Hay que rellenar este formulario.","You have to fill in this form."],["¿Qué papeles tengo que traer?","What papers do I have to bring?"],["¿Dónde hay que firmar?","Where do you have to sign?"]]}
+  ],
+  quiz:[
+   {q:["Escucha y elige","Listen and choose"], say:"Tengo que pedir cita", o:[["Tengo que pedir cita.","I have to make an appointment."],["Tengo cita mañana.","I have an appointment tomorrow."],["No tengo que pedir cita.","I don't have to make an appointment."]]},
+   {q:["Escucha y elige","Listen and choose"], say:"Hay que traer una fotocopia", o:[["Hay que traer una fotocopia.","You have to bring a photocopy."],["Hay que traer dos fotos.","You have to bring two photos."],["Hay que firmar la fotocopia.","You have to sign the photocopy."]]},
+   {q:["¿Qué no trajo Fatou?","What didn't Fatou bring?"], o:[["El formulario relleno.","The filled-in form."],["El pasaporte.","The passport."],["El contrato del piso.","The flat contract."]]},
+   {q:["¿Cuándo le dan el certificado?","When do they give her the certificate?"], o:[["Ahora mismo.","Right now."],["Mañana.","Tomorrow."],["En una semana.","In a week."]]},
+   {q:["Lee el aviso. ¿Cómo se pide la cita?","Read the notice. How do you make the appointment?"], txt:"AYUNTAMIENTO DE EJEMPLO · Padrón\nPara empadronarte hay que pedir cita previa. Puedes pedirla en la web del ayuntamiento o por teléfono, de lunes a viernes de 8:00 a 14:00. El día de la cita tienes que traer tu documento de identidad y el contrato de alquiler o una autorización del dueño del piso.", o:[["Por la web o por teléfono.","On the website or by phone."],["Solo en persona.","Only in person."],["Por carta.","By letter."]]},
+   {q:["Lee el formulario. ¿Qué falta?","Read the form. What is missing?"], txt:"SOLICITUD DE CITA PREVIA\nNombre: Fatou\nApellidos: Ejemplo Ejemplo\nDocumento: pasaporte n.º 000000\nTeléfono: 600 000 000\nCorreo electrónico:\nTrámite: empadronamiento\nFirma: Fatou E.", o:[["El correo electrónico.","The email address."],["El teléfono.","The phone number."],["La firma.","The signature."]]},
+   {q:["Para el padrón ___ traer el pasaporte.","For the census you ___ bring your passport."], o:[["hay que","have to"],["tengo","I have"],["hay","there is"]]},
+   {q:["Mañana yo ___ que ir al ayuntamiento.","Tomorrow I ___ go to the town hall."], o:[["tengo","have to"],["tiene","has to"],["hay","there is"]]}
+  ],
+  practice:[["Rellena un formulario de cita previa con datos inventados.","Fill in an appointment form with made-up details."],["En pareja: explica a tu compañero qué tiene que hacer para pedir cita en el ayuntamiento (2 minutos).","In pairs: explain to your partner what they have to do to make an appointment at the town hall (2 minutes)."]],
+  trace:[["📅","la cita previa"],["📝","el formulario"],["✍️","hay que firmar"]]
+},
+{ id:"a2s9", c:"esp", b:"A2", ic:"🏷️", t:["Comparar precios y ofertas","Comparing prices and offers"],
+  goal:["Comparar precios y elegir la mejor oferta.","Compare prices and choose the best offer."],
+  learn:[
+   {h:["De compras","Shopping"], pics:[["🏷️","la oferta","the offer"],["💸","barato","cheap"],["💰","caro","expensive"],["📰","el folleto","the leaflet"],["⚖️","comparar","to compare"],["🛒","el carro","the trolley"]]},
+   {h:["Diálogo: en el supermercado","Dialogue: at the supermarket"], dlg:[
+     ["Elena","Lamine, ¿qué aceite compramos? Este cuesta 8 euros y ese, 6.","Lamine, which oil shall we buy? This one costs 8 euros and that one, 6."],
+     ["Lamine","El de 6 es más barato, pero la botella es más pequeña.","The 6 one is cheaper, but the bottle is smaller."],
+     ["Elena","Es verdad. La de 8 tiene dos litros, y la otra, solo uno.","That's true. The 8 one has two litres, and the other one only one."],
+     ["Lamine","Entonces la grande es la más barata. Compramos la de 8.","Then the big one is the cheapest. We'll buy the 8 one."],
+     ["Elena","Mira el folleto: hoy los plátanos están en oferta.","Look at the leaflet: today the bananas are on offer."],
+     ["Lamine","¿Sí? ¿A cuánto están?","Really? How much are they?"],
+     ["Elena","A 1,50 el kilo. En el mercado están más caros.","At 1.50 a kilo. At the market they're more expensive."],
+     ["Lamine","Pero los del mercado son mejores. Son de aquí, de Gran Canaria.","But the ones at the market are better. They're from here, from Gran Canaria."],
+     ["Elena","Vale, pero aquí son menos caros. Hoy compramos aquí.","OK, but here they're less expensive. Today we'll buy here."],
+     ["Lamine","De acuerdo. ¡Tú eres la más lista de la familia!","All right. You're the smartest in the family!"]]},
+   {h:["Así se dice","How to say it"], p:["Para comparar: <b>más</b> + adjetivo + <b>que</b> (el aceite es más caro que el agua); <b>menos</b> + adjetivo + <b>que</b>; <b>tan</b> + adjetivo + <b>como</b>. Para el número uno: <b>el más</b> barato, <b>la más</b> grande. Ojo: se dice <b>mejor</b> y <b>peor</b>, no «más bueno».","To compare: <b>more</b> + adjective + <b>than</b> (oil is more expensive than water); <b>less</b> + adjective + <b>than</b>; <b>as</b> + adjective + <b>as</b>. For number one: <b>the cheapest</b>, <b>the biggest</b>. Careful: you say <b>better</b> and <b>worse</b>, not «more good»."], lines:[["Este móvil es más caro que ese.","This mobile is more expensive than that one."],["La fruta del mercado es mejor.","The fruit at the market is better."],["Esta oferta es la más barata.","This offer is the cheapest."],["¿A cuánto están los tomates?","How much are the tomatoes?"]]}
+  ],
+  quiz:[
+   {q:["Escucha y elige","Listen and choose"], say:"Es más barato que el otro", o:[["Es más barato que el otro.","It's cheaper than the other one."],["Es más caro que el otro.","It's more expensive than the other one."],["Es tan barato como el otro.","It's as cheap as the other one."]]},
+   {q:["Escucha y elige","Listen and choose"], say:"Están a dos euros el kilo", o:[["Están a dos euros el kilo.","They're two euros a kilo."],["Están a doce euros el kilo.","They're twelve euros a kilo."],["Están a dos euros la caja.","They're two euros a box."]]},
+   {q:["¿Por qué compran el aceite de 8 euros?","Why do they buy the 8-euro oil?"], o:[["Porque la botella es más grande.","Because the bottle is bigger."],["Porque es mejor.","Because it's better."],["Porque está en oferta.","Because it's on offer."]]},
+   {q:["¿Dónde están más caros los plátanos?","Where are the bananas more expensive?"], o:[["En el mercado.","At the market."],["En el supermercado.","At the supermarket."],["En el folleto.","In the leaflet."]]},
+   {q:["Lee el folleto. ¿Qué producto tiene oferta solo el sábado?","Read the leaflet. Which product is on offer only on Saturday?"], txt:"SUPERMERCADO EJEMPLO · OFERTAS DE LA SEMANA\nLeche entera, pack de 6: 5,40 €\nArroz, 1 kg: 1,10 €\nPollo entero: 2,99 € el kilo (solo el sábado)\nGofio de millo, 1 kg: 1,80 €\nDetergente: la segunda unidad, a mitad de precio\nOfertas de lunes a sábado.", o:[["El pollo.","The chicken."],["La leche.","The milk."],["El arroz.","The rice."]]},
+   {q:["Lee el mensaje. ¿Qué tarifa prefiere Hamid?","Read the message. Which tariff does Hamid prefer?"], txt:"Hola, Sara. Ya miré las tarifas de móvil. La de Telefonía Ejemplo es la más barata, 9 € al mes, pero tiene menos datos: solo 10 GB. La de Móviles Ejemplo cuesta 15 €, pero tiene más datos y llamadas a Marruecos. Yo prefiero la segunda, porque llamo mucho a mi familia.\nHamid", o:[["La de 15 €, porque tiene llamadas a Marruecos.","The 15 € one, because it has calls to Morocco."],["La de 9 €, porque es más barata.","The 9 € one, because it's cheaper."],["Ninguna de las dos.","Neither of them."]]},
+   {q:["El pescado es ___ caro que el pollo.","Fish is ___ expensive than chicken."], o:[["más","more"],["mejor","better"],["muy","very"]]},
+   {q:["Esta fruta es ___ que la del supermercado.","This fruit is ___ than the one from the supermarket."], o:[["mejor","better"],["bueno","good"],["el mejor","the best"]]}
+  ],
+  practice:[["Mira el folleto de un supermercado y compara tres productos con «más… que» y «menos… que».","Look at a supermarket leaflet and compare three products with «more… than» and «less… than»."],["En pareja: decide con tu compañero qué tienda es la más barata y explica por qué (3 minutos).","In pairs: decide with your partner which shop is the cheapest and explain why (3 minutes)."]],
+  trace:[["🏷️","la oferta"],["💸","más barato"],["💰","más caro"]]
+},
+{ id:"a2s10", c:"esp", b:"A2", ic:"🌦️", t:["El tiempo y la ropa","The weather and clothes"],
+  goal:["Hablar del tiempo y describir la ropa.","Talk about the weather and describe clothes."],
+  learn:[
+   {h:["El tiempo y la ropa","The weather and clothes"], pics:[["☀️","hace sol","it's sunny"],["🌧️","llueve","it's raining"],["💨","hace viento","it's windy"],["🌫️","hay calima","there's dust haze"],["🧥","la chaqueta","the jacket"],["👖","los vaqueros","the jeans"]]},
+   {h:["Diálogo: una isla, dos tiempos","Dialogue: one island, two weathers"], dlg:[
+     ["David","¿Qué tal en Teror el domingo?","How was it in Teror on Sunday?"],
+     ["Nora","Uf, hacía mucho frío y había niebla. ¡Y yo llevaba una camiseta!","Ugh, it was very cold and there was fog. And I was wearing a T-shirt!"],
+     ["David","¿No llevabas chaqueta?","Weren't you wearing a jacket?"],
+     ["Nora","No. En Las Palmas hacía sol cuando salí de casa.","No. In Las Palmas it was sunny when I left home."],
+     ["David","Es normal. En el norte llueve más y en la cumbre hace más frío.","It's normal. In the north it rains more and in the mountains it's colder."],
+     ["Nora","Ahora ya lo sé. ¿Y tú? ¿Fuiste a la playa?","Now I know. And you? Did you go to the beach?"],
+     ["David","Sí, a Maspalomas. Hacía calor, pero había calima y no se veía bien el mar.","Yes, to Maspalomas. It was hot, but there was dust haze and you couldn't see the sea well."],
+     ["Nora","¡Qué diferente! Una isla y dos tiempos.","How different! One island and two weathers."],
+     ["David","Por eso aquí siempre hay que llevar una chaqueta en el coche.","That's why here you always have to keep a jacket in the car."],
+     ["Nora","La próxima vez llevo chaqueta y paraguas.","Next time I'll take a jacket and an umbrella."]]},
+   {h:["Así se dice","How to say it"], p:["Para el tiempo: <b>hace</b> sol, calor, frío, viento; <b>llueve</b>; <b>hay</b> niebla, nubes, calima. Para describir el pasado se usa el <b>imperfecto</b>: <b>hacía</b> calor, <b>había</b> niebla, <b>llevaba</b> una chaqueta azul.","For the weather: <b>it's</b> sunny, hot, cold, windy; <b>it's raining</b>; <b>there's</b> fog, clouds, dust haze. To describe the past you use the <b>imperfect</b>: <b>it was</b> hot, <b>there was</b> fog, <b>I was wearing</b> a blue jacket."], lines:[["Hoy hace mucho viento.","Today it's very windy."],["Ayer hacía calor y había calima.","Yesterday it was hot and there was dust haze."],["Llevaba unos vaqueros y una camisa blanca.","I was wearing jeans and a white shirt."],["Coge el paraguas, que llueve.","Take the umbrella, it's raining."]]}
+  ],
+  quiz:[
+   {q:["Escucha y elige","Listen and choose"], say:"Hace mucho viento", o:[["Hace mucho viento.","It's very windy."],["Hace mucho calor.","It's very hot."],["Hace mucho frío.","It's very cold."]]},
+   {q:["Escucha y elige","Listen and choose"], say:"Llevaba una chaqueta azul", o:[["Llevaba una chaqueta azul.","I was wearing a blue jacket."],["Llevaba una camisa azul.","I was wearing a blue shirt."],["Lleva una chaqueta azul.","He/she is wearing a blue jacket."]]},
+   {q:["¿Qué tiempo hacía en Teror?","What was the weather like in Teror?"], o:[["Hacía frío y había niebla.","It was cold and there was fog."],["Hacía sol y calor.","It was sunny and hot."],["Había calima.","There was dust haze."]]},
+   {q:["¿Qué llevaba Nora?","What was Nora wearing?"], o:[["Una camiseta.","A T-shirt."],["Una chaqueta.","A jacket."],["Un paraguas.","An umbrella."]]},
+   {q:["Lee el aviso. ¿Qué tiempo va a hacer el martes?","Read the warning. What will the weather be like on Tuesday?"], txt:"AVISO AMARILLO POR VIENTO Y CALIMA\nEl martes va a hacer mucho viento en el norte y en la cumbre de Gran Canaria. En el sur va a haber calima y mucho calor, hasta 34 grados. Bebe agua, no hagas deporte al mediodía y cierra bien las ventanas.", o:[["Viento en el norte y calor con calima en el sur.","Wind in the north and heat with dust haze in the south."],["Lluvia en toda la isla.","Rain all over the island."],["Frío y niebla en el sur.","Cold and fog in the south."]]},
+   {q:["Lee el anuncio. ¿Qué perdió Joel?","Read the notice. What did Joel lose?"], txt:"SE BUSCA CHAQUETA PERDIDA\nEl viernes por la tarde perdí mi chaqueta en la guagua de la línea 1. Era una chaqueta negra, de hombre, con una cremallera roja. En el bolsillo llevaba unas llaves. Si la encuentras, déjala en la conserjería del centro de adultos. ¡Gracias!\nJoel", o:[["Una chaqueta negra con unas llaves.","A black jacket with some keys."],["Unas llaves rojas.","Some red keys."],["Una cremallera.","A zip."]]},
+   {q:["Ayer ___ mucho calor.","Yesterday ___ very hot."], o:[["hacía","it was"],["hace","it is"],["hago","I do"]]},
+   {q:["Cuando salí de casa, ___ niebla.","When I left home, ___ fog."], o:[["había","there was"],["hay","there is"],["habrá","there will be"]]}
+  ],
+  practice:[["Describe qué ropa llevabas ayer y qué tiempo hacía (40-50 palabras).","Describe what clothes you were wearing yesterday and what the weather was like (40-50 words)."],["En pareja: describe a una persona de la clase por su ropa; tu compañero adivina quién es.","In pairs: describe a person in the class by their clothes; your partner guesses who it is."]],
+  trace:[["☀️","hace sol"],["🌧️","llueve"],["🧥","la chaqueta"]]
+},
+{ id:"a2s11", c:"esp", b:"A2", ic:"🎭", t:["Fiestas y costumbres de Canarias","Festivals and customs of the Canaries"],
+  goal:["Contar qué hacías antes y qué haces ahora en las fiestas.","Say what you used to do and what you do now at festivals."],
+  learn:[
+   {h:["Fiestas de Canarias","Festivals of the Canaries"], pics:[["🎭","el Carnaval","the Carnival"],["🌿","la Bajada de la Rama","the Bajada de la Rama (branch festival)"],["🥘","el sancocho","sancocho (salted fish stew)"],["🌾","el gofio","gofio (toasted flour)"],["💃","bailar","to dance"],["🎸","el timple","the timple (small Canarian guitar)"]]},
+   {h:["Diálogo: antes y ahora","Dialogue: before and now"], dlg:[
+     ["Moussa","Pino, ¿tú ibas al Carnaval de pequeña?","Pino, did you use to go to the Carnival when you were little?"],
+     ["Pino","Sí, todos los años. Mi madre me hacía el disfraz en casa.","Yes, every year. My mother used to make my costume at home."],
+     ["Moussa","¿Y ahora? ¿Todavía vas?","And now? Do you still go?"],
+     ["Pino","Ahora voy menos. Antes salía toda la noche; ahora voy por la tarde con mis nietos.","Now I go less. Before I used to go out all night; now I go in the afternoon with my grandchildren."],
+     ["Moussa","En mi país también teníamos fiestas con música y bailes.","In my country we also had festivals with music and dancing."],
+     ["Pino","¿Sí? ¿Y qué comíais?","Really? And what did you use to eat?"],
+     ["Moussa","Comíamos arroz con pescado y bebíamos té muy dulce.","We used to eat rice with fish and drink very sweet tea."],
+     ["Pino","Aquí en las fiestas comemos sancocho. ¿Lo probaste?","Here at festivals we eat sancocho. Did you try it?"],
+     ["Moussa","Sí, ¡con mojo y gofio! Me encanta.","Yes, with mojo and gofio! I love it."],
+     ["Pino","Pues en verano te llevo a la Bajada de la Rama, en Agaete.","Well, in summer I'll take you to the Bajada de la Rama, in Agaete."]]},
+   {h:["Así se dice","How to say it"], p:["Para hablar de costumbres del pasado se usa el <b>imperfecto</b>: -ar → <b>bailaba</b>, bailabas, bailaba; -er e -ir → <b>comía</b>, <b>salía</b>. Se compara con el presente: <b>antes</b> salía mucho, <b>ahora</b> salgo poco.","To talk about past habits you use the <b>imperfect</b>: -ar → <b>I used to dance</b>, you used to dance, he/she used to dance; -er and -ir → <b>I used to eat</b>, <b>I used to go out</b>. You compare it with the present: <b>before</b> I used to go out a lot, <b>now</b> I go out a little."], lines:[["De pequeño, iba a la playa todos los domingos.","As a child, I used to go to the beach every Sunday."],["En mi país celebrábamos el fin del Ramadán con la familia.","In my country we used to celebrate the end of Ramadan with the family."],["Antes no comía gofio; ahora me encanta.","Before I didn't eat gofio; now I love it."],["En Carnaval la gente se disfraza.","At Carnival people dress up."]]}
+  ],
+  quiz:[
+   {q:["Escucha y elige","Listen and choose"], say:"Antes salía mucho", o:[["Antes salía mucho.","Before I used to go out a lot."],["Ahora salgo mucho.","Now I go out a lot."],["Antes salía poco.","Before I used to go out a little."]]},
+   {q:["Escucha y elige","Listen and choose"], say:"Comíamos pescado con arroz", o:[["Comíamos pescado con arroz.","We used to eat fish with rice."],["Comemos pescado con arroz.","We eat fish with rice."],["Comíamos pollo con arroz.","We used to eat chicken with rice."]]},
+   {q:["¿Quién hacía el disfraz de Pino?","Who used to make Pino's costume?"], o:[["Su madre.","Her mother."],["Ella misma.","She herself."],["Su abuela.","Her grandmother."]]},
+   {q:["¿Adónde va a llevar Pino a Moussa?","Where is Pino going to take Moussa?"], o:[["A la Bajada de la Rama.","To the Bajada de la Rama."],["Al Carnaval.","To the Carnival."],["A su país.","To his country."]]},
+   {q:["Lee el folleto. ¿Qué se hace en la Bajada de la Rama?","Read the leaflet. What do people do at the Bajada de la Rama?"], txt:"LA BAJADA DE LA RAMA (AGAETE)\nEs una fiesta muy antigua. Cada verano, mucha gente sube a la montaña, coge ramas de pino y baja al pueblo bailando detrás de la banda de música. Al final, todos golpean el agua del mar con las ramas para pedir lluvia. Antes la hacían los pastores; ahora va gente de toda la isla.", o:[["Bajan ramas bailando y golpean el agua del mar.","They bring branches down dancing and beat the sea water."],["Se disfrazan y salen de noche.","They dress up and go out at night."],["Comen sancocho en la playa.","They eat sancocho on the beach."]]},
+   {q:["Lee el mensaje. ¿Qué hacía Aisha antes los domingos?","Read the message. What did Aisha use to do on Sundays?"], txt:"Querida profe: le escribo desde Lanzarote. Ahora vivo aquí con mi familia. En Gran Canaria, los domingos íbamos siempre a la playa de Las Canteras y comíamos en casa de mis suegros. Aquí, los domingos hacemos excursiones por la isla. ¡Echo de menos la clase!\nUn abrazo, Aisha", o:[["Iba a la playa y comía con sus suegros.","She used to go to the beach and have lunch with her in-laws."],["Hacía excursiones por Lanzarote.","She used to go on trips around Lanzarote."],["Iba a clase de español.","She used to go to Spanish class."]]},
+   {q:["De niño, yo ___ al fútbol todos los días.","As a child, I ___ football every day."], o:[["jugaba","used to play"],["juego","play"],["jugué","played"]]},
+   {q:["Antes mis padres ___ en el campo; ahora viven en la ciudad.","Before, my parents ___ in the countryside; now they live in the city."], o:[["vivían","used to live"],["viven","live"],["vivieron","lived"]]}
+  ],
+  practice:[["Escribe cómo era una fiesta de tu país: qué hacíais, qué comíais y qué ropa llevabais (60-70 palabras).","Write what a festival in your country was like: what you used to do, eat and wear (60-70 words)."],["En pareja: cuenta qué hacías antes los domingos y qué haces ahora (2 minutos).","In pairs: say what you used to do on Sundays and what you do now (2 minutes)."]],
+  trace:[["🎭","el Carnaval"],["🌿","la Rama"],["🌾","el gofio"]]
+},
+{ id:"a2s12", c:"esp", b:"A2", ic:"🎯", t:["Planes y futuro","Plans and the future"],
+  goal:["Hablar de tus planes y dar tu opinión.","Talk about your plans and give your opinion."],
+  learn:[
+   {h:["Mis planes","My plans"], pics:[["🎓","sacar el título","to get the qualification"],["🚗","el carné de conducir","the driving licence"],["📝","aprobar el examen","to pass the exam"],["🏠","alquilar un piso","to rent a flat"],["💼","encontrar trabajo","to find a job"],["✈️","viajar","to travel"]]},
+   {h:["Diálogo: ¿qué planes tienes?","Dialogue: what plans do you have?"], dlg:[
+     ["Laura","Abdou, el curso termina en junio. ¿Qué planes tienes?","Abdou, the course ends in June. What plans do you have?"],
+     ["Abdou","Primero voy a presentarme al DELE A2.","First I'm going to take the DELE A2."],
+     ["Laura","¡Muy bien! ¿Y después?","Very good! And after that?"],
+     ["Abdou","Quiero sacar el carné de conducir. Pienso empezar en septiembre.","I want to get my driving licence. I'm thinking of starting in September."],
+     ["Laura","¿Para el trabajo?","For work?"],
+     ["Abdou","Sí. Creo que con carné voy a encontrar un trabajo mejor, de repartidor.","Yes. I think that with a licence I'm going to find a better job, as a delivery driver."],
+     ["Laura","Seguro que sí. ¿Y vas a seguir estudiando?","I'm sure you will. And are you going to keep studying?"],
+     ["Abdou","Me gustaría hacer un curso de mecánica, pero no sé si voy a tener tiempo.","I'd like to do a mechanics course, but I don't know if I'm going to have time."],
+     ["Laura","Creo que puedes hacerlo por la tarde. Pregunta en la oficina de empleo.","I think you can do it in the afternoon. Ask at the job centre."],
+     ["Abdou","Vale, la semana que viene voy a preguntar. ¡Gracias, profe!","OK, next week I'm going to ask. Thanks, teacher!"]]},
+   {h:["Así se dice","How to say it"], p:["Para hablar del futuro: <b>voy a</b> + verbo (voy a estudiar); <b>quiero</b> + verbo (quiero trabajar); <b>pienso</b> + verbo (pienso viajar en verano); <b>me gustaría</b> + verbo. Para opinar: <b>creo que</b>… y <b>para mí</b>…","To talk about the future: <b>I'm going to</b> + verb (I'm going to study); <b>I want to</b> + verb (I want to work); <b>I'm thinking of</b> + verb (I'm thinking of travelling in summer); <b>I'd like to</b> + verb. To give your opinion: <b>I think that</b>… and <b>for me</b>…"], lines:[["El año que viene voy a estudiar el B1.","Next year I'm going to study B1."],["Quiero sacar el carné de conducir.","I want to get my driving licence."],["Pienso buscar un piso más grande.","I'm thinking of looking for a bigger flat."],["Creo que voy a aprobar.","I think I'm going to pass."]]}
+  ],
+  quiz:[
+   {q:["Escucha y elige","Listen and choose"], say:"Voy a sacar el carné", o:[["Voy a sacar el carné.","I'm going to get my licence."],["Voy a sacar la basura.","I'm going to take out the rubbish."],["Fui a sacar el carné.","I went to get my licence."]]},
+   {q:["Escucha y elige","Listen and choose"], say:"Pienso viajar en verano", o:[["Pienso viajar en verano.","I'm thinking of travelling in summer."],["Pienso trabajar en verano.","I'm thinking of working in summer."],["Pienso viajar en invierno.","I'm thinking of travelling in winter."]]},
+   {q:["¿Qué va a hacer Abdou primero?","What is Abdou going to do first?"], o:[["Presentarse al DELE A2.","Take the DELE A2."],["Sacar el carné.","Get his licence."],["Hacer un curso de mecánica.","Do a mechanics course."]]},
+   {q:["¿Para qué quiere Abdou el carné?","What does Abdou want the licence for?"], o:[["Para encontrar un trabajo mejor.","To find a better job."],["Para viajar.","To travel."],["Para ir a clase.","To go to class."]]},
+   {q:["Lee el anuncio. ¿Cuándo son las clases de la tarde?","Read the ad. When are the afternoon classes?"], txt:"CENTRO DE ADULTOS EJEMPLO · MATRÍCULA ABIERTA\n¿Quieres seguir estudiando el curso que viene? Vamos a tener clases de español B1, informática y preparación del carné de conducir. Hay grupos de mañana, de 9:00 a 12:00, y de tarde, de 17:00 a 20:00. Pide información en la secretaría.", o:[["De 17:00 a 20:00.","From 17:00 to 20:00."],["De 9:00 a 12:00.","From 9:00 to 12:00."],["Los sábados.","On Saturdays."]]},
+   {q:["Lee el mensaje. ¿Qué va a hacer Salma en agosto?","Read the message. What is Salma going to do in August?"], txt:"¡Hola, Pilar! Te cuento mis planes: en julio voy a trabajar en un hotel del sur, porque necesito dinero. En agosto pienso ir a ver a mi familia a Marruecos. Y en septiembre quiero empezar el curso de B1. ¡Creo que va a ser un año muy bueno!\nBesos, Salma", o:[["Ir a ver a su familia.","Go and see her family."],["Trabajar en un hotel.","Work in a hotel."],["Empezar el B1.","Start B1."]]},
+   {q:["El sábado ___ a ir al cine.","On Saturday I'm ___ to go to the cinema."], o:[["voy","going"],["vas","you're going"],["fui","I went"]]},
+   {q:["___ que el examen va a ser fácil.","I ___ that the exam is going to be easy."], o:[["Creo","think"],["Quiero","want"],["Voy","go"]]}
+  ],
+  practice:[["Escribe tus planes para el año que viene: trabajo, estudios y familia (60-80 palabras).","Write your plans for next year: work, studies and family (60-80 words)."],["En pareja: habla de tus planes durante 2 minutos; tu compañero te hace preguntas.","In pairs: talk about your plans for 2 minutes; your partner asks you questions."]],
+  trace:[["🎯","voy a"],["💭","creo que"],["🚗","el carné"]]
 }
 ];
