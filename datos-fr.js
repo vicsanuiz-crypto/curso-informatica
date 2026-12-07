@@ -4843,5 +4843,21 @@ const FR = {
 "did you come": "es-tu venu",
 "do you come": "viens-tu",
 "Last year ___ a cooking course.": "L'année dernière, ___ une formation de cuisine.",
-"From scratch to A2: letters, first words and real everyday situations. With pictures, dialogues and audio.": "Depuis zéro jusqu'au A2 : les lettres, les premiers mots et des situations réelles de tous les jours. Avec des images, des dialogues et du son."
+"From scratch to A2: letters, first words and real everyday situations. With pictures, dialogues and audio.": "Depuis zéro jusqu'au A2 : les lettres, les premiers mots et des situations réelles de tous les jours. Avec des images, des dialogues et du son.",
+/* Español interactivo · Simulacros DELE A2 */
+"Do the Reading test as in the DELE A2 exam.": "Faire l'épreuve de lecture comme à l'examen DELE A2.",
+"Do the Listening test as in the DELE A2 exam.": "Faire l'épreuve d'écoute comme à l'examen DELE A2.",
+"It is like the exam: the clock runs and, at 0, it is handed in automatically.": "C'est comme à l'examen : le chrono tourne et, à 0, l'épreuve est rendue automatiquement.",
+"During the test there is no translation and you are not told if you are right.": "Pendant l'épreuve, il n'y a pas de traduction et on ne te dit pas si tu as juste.",
+"You can go back and forth between tasks and change your answers.": "Tu peux avancer et revenir entre les tâches et changer tes réponses.",
+"Each recording plays twice at most.": "Chaque audio passe deux fois au maximum.",
+"If the page closes, when you come back you continue where you were.": "Si la page se ferme, à ton retour tu reprends où tu en étais.",
+"In class": "En classe",
+"Writing and Speaking have no mark in the app: do it with the worksheet and tick it when you finish.": "L'écrit et l'oral n'ont pas de note dans l'appli : fais-les avec la fiche et coche quand tu as fini.",
+"A «Pass» needs 30 points in Reading + Writing and 30 in Listening + Speaking. Your teacher marks Writing and Speaking.": "Pour être « Apte », il faut 30 points en Lecture + Écrit et 30 en Écoute + Oral. Ton professeur note l'écrit et l'oral.",
+"Review these questions": "Revois ces questions",
+"Write task 1 on the worksheet: an email of 60-70 words.": "Écris la tâche 1 de la fiche : un courriel de 60 à 70 mots.",
+"Write task 2 on the worksheet: choose option 1 or 2 (70-80 words).": "Écris la tâche 2 de la fiche : choisis l'option 1 ou 2 (70 à 80 mots).",
+"Prepare the Speaking tasks on the worksheet in 12 minutes.": "Prépare les tâches d'oral de la fiche en 12 minutes.",
+"Do the Speaking tasks with your teacher or a classmate (12 minutes).": "Fais les tâches d'oral avec ton professeur ou avec un camarade (12 minutes)."
 };

@@ -402,6 +402,31 @@ details.nav-block > summary::-webkit-details-marker{display:none}
 .case-box{background:var(--surface-2);border:1px dashed var(--line);border-radius:10px;padding:10px 12px;margin-bottom:8px;font-weight:700}
 .case-box .en{font-weight:400}
 .q-txt{background:var(--surface-2);border:1px dashed var(--line);border-radius:10px;padding:10px 12px;margin:6px 0 10px;white-space:pre-line;line-height:1.5}
+.exam-entry{display:grid;gap:12px;max-width:68ch}
+.x-meta{font-weight:700}
+.x-rules{margin:0;padding-left:20px;display:grid;gap:6px}
+.exam-entry .btn{justify-self:start}
+.exam-bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:8px}
+.exam-clock{font-variant-numeric:tabular-nums;font-size:1.5rem;font-weight:800;border:2px solid var(--line);border-radius:10px;padding:4px 12px}
+.exam-clock.warn{border-color:var(--bad);color:var(--bad)}
+.exam-warn{color:var(--bad);font-weight:700}
+.exam-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.exam-task{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+.exam-task[hidden]{display:none}
+.x-ins{font-weight:600}
+.x-txt{background:var(--surface-2);border:1px solid var(--line);border-radius:10px;padding:12px 14px;white-space:pre-line;line-height:1.55;max-width:70ch}
+.x-letras{display:grid;gap:8px}
+.x-letras p{background:var(--surface-2);border:1px solid var(--line);border-radius:10px;padding:10px 12px;white-space:pre-line;line-height:1.5}
+.x-item{border-top:1px solid var(--line);padding-top:10px;display:grid;gap:8px}
+.x-opts{display:grid;gap:6px}
+.x-opts-l{display:flex;flex-wrap:wrap}
+.xopt{text-align:left;border:2px solid var(--line);background:var(--surface);border-radius:10px;padding:10px 12px;font-size:1rem;line-height:1.35}
+.xopt.xl{text-align:center;font-weight:800;min-width:56px}
+.xopt[aria-pressed=true]{border-color:var(--accent);background:var(--accent);color:var(--accent-ink)}
+.x-nota{font-size:1.4rem}
+.exam-wrong{border-left:4px solid var(--bad);padding:6px 10px;margin:6px 0;background:var(--surface-2);border-radius:6px}
+#exam-result{display:grid;gap:10px}
+#exam-result .btn{justify-self:start}
 .prompt-box{margin-top:12px;background:var(--surface);border:2px dashed var(--accent);border-radius:var(--r);padding:14px 16px;display:grid;gap:8px}
 .ptxt{white-space:pre-wrap;overflow-wrap:anywhere;font-size:.95rem}
 .prompt-box .chip{justify-self:start}
@@ -983,7 +1008,7 @@ function renderEntrar(){
    Se puede seguir probando hasta acertar (para aprender), pero ya no suma. */
 let ATT = null; // intento en curso: {u, first:{key:bool}}
 const RETRY = {}; // unidades en las que se ha pulsado "Repetir"
-function qTotal(u){ return u.quiz.length + (u.sort ? u.sort.items.length : 0); }
+function qTotal(u){ if (u.exam) return examItems(u).length; return u.quiz.length + (u.sort ? u.sort.items.length : 0); }
 function fmtNota(n){ return (Math.round(n*10)/10).toLocaleString("es-ES"); }
 function verdict(n){
   if (n >= 9) return ["¡Sobresaliente!","Outstanding!"];
@@ -1184,6 +1209,7 @@ function sortHTML(u){
   return `<div class="sort"><p class="instr">${bi(s.ask)}</p>${shuffle(s.items, u.id+"s").map(([it,ii])=>`<div class="sort-item" data-u="${u.id}" data-i="${ii}"><p><b>${it[0]}</b>${it[1]!==it[0]?`<span class="en" lang="en">${it[1]}</span>`:""}</p><div class="sort-btns">${s.cats.map((c,ci)=>`<button class="sbtn" data-ci="${ci}">${bi(c)}</button>`).join("")}</div><p class="fb" hidden></p></div>`).join("")}</div>`;
 }
 function renderUnit(u){
+  if (u.exam) return renderExam(u);
   const L = unitsOf(u.c), idx = L.indexOf(u), C = COURSES[u.c], lab = unitLabel(u);
   const hasDev = u.learn.some(l=>l.android);
   const where = u.where || (u.c==="esp" ? ["En clase y en la calle","In class and in the street"] : u.dev==="pc" ? ["Ahora en el ordenador","Now on the computer"] : u.dev==="movil" ? ["Ahora en su móvil","Now on your phone"] : ["Ahora en el ordenador o el móvil","Now on the computer or phone"]);
@@ -1218,6 +1244,100 @@ function renderUnit(u){
   </div>`;
   return h;
 }
+
+/* ---------- Simulacros del DELE A2 (unidades con «exam») ----------
+   Como en el examen: sin subtítulos ni corrección hasta entregar. El estado de la prueba se guarda
+   en este aparato por código de clase (o «local» sin código), para seguir si se cierra la página. */
+function examItems(u){ const r = []; u.exam.tareas.forEach((task,ti)=>task.items.forEach((item,ii)=>r.push({key:`t${ti}i${ii}`, ti, ii, task, item}))); return r; }
+function examScore(u, ans){ const it = examItems(u); return {ok:it.filter(x=>x.item.o ? ans[x.key]===0 : ans[x.key]===x.item.ok).length, total:it.length}; }
+function ptsDELE(nota){ return Math.round(nota*25)/10; }
+function examKey(u){ return "cib-exam-" + (CODE || "local") + "-" + u.id; }
+function examLoad(u){ try { return JSON.parse(localStorage.getItem(examKey(u))) || null; } catch(e) { return null; } }
+function examSave(u, st){ try { localStorage.setItem(examKey(u), JSON.stringify(st)); } catch(e) {} }
+const EXAM_TAB = {};   // tarea que se está viendo en cada simulacro
+function mmss(ms){ const s = Math.max(0, Math.ceil(ms/1000)); return String(Math.floor(s/60)).padStart(2,"0") + ":" + String(s%60).padStart(2,"0"); }
+function examPractice(u){
+  return `<section class="part"><h2>En clase <span class="en-inline">In class</span></h2>
+    <p class="small-note" style="margin-bottom:10px">${bi(["Escribir y Hablar no tienen nota en la app: hazlo con la ficha y márcalo cuando lo termines.","Writing and Speaking have no mark in the app: do it with the worksheet and tick it when you finish."])}</p>
+    ${(u.practice||[]).map((pr,pi)=>{ const k = u.id+"-"+pi, on = !!S.checks[k]; return `<label class="check ${on?"on":""}" for="c-${k}"><input type="checkbox" id="c-${k}" data-check="${k}" ${on?"checked":""}><span>${bi(pr)}</span></label>`; }).join("")}
+  </section>`;
+}
+function examHead(u, sub){
+  const C = COURSES[u.c];
+  return `<div class="unit-head"><p class="eyebrow">${C.t[0]} · ${B[u.b][0]}</p>
+    <h1>${u.ic ? `<span class="u-ic" aria-hidden="true">${u.ic}</span> ` : ""}${u.t[0]}</h1>${sub ? `<p class="en h1en" lang="en">${u.t[1]}</p>` : ""}`;
+}
+function examEntry(u){
+  const E = u.exam, esc = E.prueba==="escuchar";
+  const rules = [["Es como el examen: el reloj corre y, al llegar a 0, se entrega solo.","It is like the exam: the clock runs and, at 0, it is handed in automatically."],
+    ["Durante la prueba no hay traducción ni se dice si aciertas.","During the test there is no translation and you are not told if you are right."],
+    ["Puedes ir adelante y atrás entre las tareas y cambiar tus respuestas.","You can go back and forth between tasks and change your answers."]]
+    .concat(esc ? [["Cada audio suena dos veces como máximo.","Each recording plays twice at most."]] : [])
+    .concat([["Si se cierra la página, al volver sigues donde ibas.","If the page closes, when you come back you continue where you were."]]);
+  return examHead(u, true) + `${u.goal ? `<p class="goal"><b>Vas a:</b> ${bi(u.goal)}</p>` : ""}
+    <p class="tip no-print" id="novoice" hidden>🔇 ${bi(["Este aparato no tiene voz en español. Pide ayuda a tu docente.","This device has no Spanish voice. Ask your teacher for help."])}</p>
+    <div class="toolbar no-print"><button class="chip" data-print="${u.id}">🖨 Imprimir ficha <span class="en-inline">Print worksheet</span></button></div></div>
+  <section class="part"><div class="card exam-entry">
+    <p class="x-meta">⏱ ${E.min} min · ${E.tareas.length} tareas · ${examItems(u).length} preguntas</p>
+    <ul class="x-rules">${rules.map(r=>`<li>${bi(r)}</li>`).join("")}</ul>
+    <button class="btn" data-exam-start="${u.id}">Empezar <span class="en-inline" style="color:inherit">Start</span></button>
+  </div></section>` + examPractice(u);
+}
+function examTaskHTML(u, st, task, ti, cur, n0){
+  const txt = (task.txt || []).map(t=>`<div class="x-txt">${t}</div>`).join("");
+  const letras = task.letras ? `<div class="x-letras">${task.letras.map(([l,t])=>`<p><b>${l}.</b> ${t}</p>`).join("")}</div>` : "";
+  const items = task.items.map((item,ii)=>{ const key = `t${ti}i${ii}`, a = st.ans[key];
+    const opts = item.o ? shuffle(item.o, u.id+key).map(([o,oi],k)=>`<button class="xopt" data-k="${key}" data-v="${oi}" aria-pressed="${a===oi}"><b>${"ABC"[k]})</b> ${o}</button>`)
+                        : task.letras.map(([l])=>`<button class="xopt xl" data-k="${key}" data-v="${l}" aria-pressed="${a===l}">${l}</button>`);
+    return `<div class="x-item"><p class="x-q"><b>${n0+ii+1}.</b> ${item.q}</p><div class="x-opts${item.o ? "" : " x-opts-l"}">${opts.join("")}</div></div>`; }).join("");
+  return `<div class="card exam-task" data-ti="${ti}"${ti===cur ? "" : " hidden"}><h2>${task.h}</h2><p class="x-ins">${task.ins}</p>${txt}${letras}${items}</div>`;
+}
+function examTest(u, st){
+  const E = u.exam, last = E.tareas.length - 1, cur = Math.min(EXAM_TAB[u.id] || 0, last);
+  let n0 = 0;
+  const tasks = E.tareas.map((t,ti)=>{ const h = examTaskHTML(u, st, t, ti, cur, n0); n0 += t.items.length; return h; }).join("");
+  return examHead(u, false) + `
+    <p class="tip no-print" id="novoice" hidden>🔇 Este aparato no tiene voz en español. Pide ayuda a tu docente.</p>
+    <div class="exam-bar"><span class="exam-clock" id="exam-clock">${mmss(st.start + E.min*60000 - Date.now())}</span><p class="exam-warn" id="exam-warn" hidden>Quedan 5 minutos</p></div>
+    <div class="exam-tabs" role="group" aria-label="Tareas">${E.tareas.map((t,i)=>`<button class="chip ${i===cur?"on":""}" data-exam-tab="${i}" aria-pressed="${i===cur}">${t.h}</button>`).join("")}</div></div>
+  <section class="part">${tasks}</section>
+  <div class="finish no-print">
+    <button class="btn ghost" data-exam-go="-1"${cur===0 ? " disabled" : ""}>← Tarea anterior</button>
+    <button class="donebtn" data-exam-deliver="${u.id}">Entregar</button>
+    <button class="btn" data-exam-go="1"${cur===last ? " disabled" : ""}>Tarea siguiente →</button>
+  </div>`;
+}
+function examResult(u, st){
+  const L = unitsOf(u.c), idx = L.indexOf(u), C = COURSES[u.c], {ok, total} = examScore(u, st.ans), nota = total ? ok/total*10 : 0;
+  const wrong = examItems(u).map((x,i)=>({x, n:i+1})).filter(({x})=>x.item.o ? st.ans[x.key]!==0 : st.ans[x.key]!==x.item.ok);
+  return examHead(u, true) + `<div class="toolbar no-print"><button class="chip" data-print="${u.id}">🖨 Imprimir ficha <span class="en-inline">Print worksheet</span></button></div></div>
+  <section class="part"><div class="card" id="exam-result">
+    <p class="x-meta">${bi([`Aciertos: ${ok} de ${total}.`,`Right answers: ${ok} of ${total}.`])}</p>
+    <p class="x-nota"><b>${fmtNota(nota)}</b> / 10 · <b>${fmtNota(ptsDELE(nota))} / 25</b> puntos DELE</p>
+    <p class="small-note">${bi(["El «Apto» pide 30 puntos en Leer + Escribir y 30 en Escuchar + Hablar. Escribir y Hablar los puntúa tu docente.","A «Pass» needs 30 points in Reading + Writing and 30 in Listening + Speaking. Your teacher marks Writing and Speaking."])}</p>
+    ${wrong.length ? `<h3>${bi(["Repasa estas preguntas","Review these questions"])}</h3>${wrong.map(({x,n})=>`<div class="exam-wrong"><p><b>${n}.</b> ${x.item.q}</p><p>Respuesta correcta: <b>${x.item.o ? x.item.o[0] : x.item.ok + ". " + ((x.task.letras || []).find(l=>l[0]===x.item.ok) || ["",""])[1]}</b></p></div>`).join("")}` : ""}
+    <button class="btn ghost" data-exam-start="${u.id}">Repetir <span class="en-inline" style="color:inherit">Try again</span></button>
+  </div></section>` + examPractice(u) + `
+  <div class="finish no-print">
+    ${idx>0 ? `<a class="btn ghost" href="#${L[idx-1].id}">← Anterior</a>` : `<a class="btn ghost" href="#curso/${u.c}">← ${C.t[0]}</a>`}
+    ${idx<L.length-1 ? `<a class="btn" href="#${L[idx+1].id}">Siguiente →</a>` : `<a class="btn" href="#inicio">Todos los cursos</a>`}
+  </div>`;
+}
+function renderExam(u){
+  const st = examLoad(u);
+  return `<div class="exam" data-exam="${u.id}">${!st ? examEntry(u) : st.fin ? examResult(u, st) : examTest(u, st)}</div>`;
+}
+function examRepaint(u){ $("#main").innerHTML = renderExam(u); window.scrollTo(0,0); }
+function examStart(u){ EXAM_TAB[u.id] = 0; examSave(u, {start:Date.now(), ans:{}, plays:{}, fin:false}); examRepaint(u); }
+function examDeliver(u){
+  const st = examLoad(u); if (!st || st.fin) return;
+  const {ok, total} = examScore(u, st.ans), nota = total ? ok/total*10 : 0, prev = S.scores[u.id];
+  S.scores[u.id] = {ok, total, nota, best:Math.max(nota, prev ? prev.best : 0), date:new Date().toISOString().slice(0,10)};
+  S.done[u.id] = true; save();
+  st.fin = true; examSave(u, st); examRepaint(u); renderNav(u.id);
+}
+function fichaExam(u){ return ""; }
+function solExam(u){ return ""; }
 
 /* ---------- Mini evaluador de fórmulas para el simulador de Calc ----------
    Admite números con coma decimal y %, textos entre comillas, celdas (con o sin $), rangos A1:B3,
@@ -1554,6 +1674,7 @@ function solESP(u){
   return h + `</div>`;
 }
 function fichaHTML(u){
+  if (u.exam) return fichaExam(u);
   if (u.c==="esp") return fichaESP(u);
   const C = COURSES[u.c], lab = unitLabel(u);
   let n = 1;
@@ -1572,6 +1693,7 @@ function fichaHTML(u){
   return h;
 }
 function solHTML(u){
+  if (u.exam) return solExam(u);
   if (u.c==="esp") return solESP(u);
   const lab = unitLabel(u); let n = 1;
   let h = `<div class="sol-u"><h3>${COURSES[u.c].t[0]} · ${B[u.b][0].split(":")[0]} · ${lab[0]}. ${u.t[0]}</h3>`;
@@ -1594,7 +1716,7 @@ function printUnits(list){
 /* ---------- Guía y cuaderno ---------- */
 const SIMNAME = {mouse:"Simulador de ratón",keyboard:"Práctica de teclado",touch:"Gestos táctiles",window:"Simulador de ventanas",password:"Medidor de contraseñas",writer:"Simulador de Writer",calc:"Simulador de hoja de cálculo"};
 function guideTable(c){
-  return `<div class="tbl-wrap"><table class="tbl"><tr><th>Bloque</th><th>Nº</th><th>Unidad</th><th>Ejercicios</th></tr>${unitsOf(c).map(u=>`<tr><td>${B[u.b][0].split(":")[0]}</td><td>${unitNum(u)}</td><td>${u.t[0]}</td><td>${u.sim ? SIMNAME[u.sim]+" · " : ""}${u.sort?"Clasificar · ":""}${u.quiz.filter(q=>q.kind!=="case").length} preguntas${u.quiz.some(q=>q.kind==="case") ? " · " + u.quiz.filter(q=>q.kind==="case").length + " supuestos" : ""} · ${u.practice.length} ${u.practice.length===1?"tarea":"tareas"}</td></tr>`).join("")}</table></div>`;
+  return `<div class="tbl-wrap"><table class="tbl"><tr><th>Bloque</th><th>Nº</th><th>Unidad</th><th>Ejercicios</th></tr>${unitsOf(c).map(u=>`<tr><td>${B[u.b][0].split(":")[0]}</td><td>${unitNum(u)}</td><td>${u.t[0]}</td><td>${u.exam ? `${examItems(u).length} preguntas · ${u.exam.min} min` : `${u.sim ? SIMNAME[u.sim]+" · " : ""}${u.sort?"Clasificar · ":""}${u.quiz.filter(q=>q.kind!=="case").length} preguntas${u.quiz.some(q=>q.kind==="case") ? " · " + u.quiz.filter(q=>q.kind==="case").length + " supuestos" : ""} · ${u.practice.length} ${u.practice.length===1?"tarea":"tareas"}`}</td></tr>`).join("")}</table></div>`;
 }
 function renderGuia(){
   return `<div class="prose">
@@ -1716,6 +1838,8 @@ function route(){
    Cada subtítulo inglés (.en, .en-inline, .svg-en, .tr-en) se cambia por su traducción; el original queda en data-en0. */
 const TR_SEL = ".en, .en-inline, .svg-en, .tr-en";
 const TR_PAT = [
+  [/^Mock exam (\d+) · (Reading|Listening)$/, m=>`Examen blanc ${m[1]} · ${m[2]==="Reading" ? "Lecture" : "Écoute"}`],
+  [/^Right answers: (\d+) of (\d+)\.$/, m=>`Bonnes réponses : ${m[1]} sur ${m[2]}.`],
   [/^✔ Well done! ?([\s\S]*)$/, m=>"✔ Très bien ! " + trEN(m[1])],
   [/^Quizzes done: (\d+) of (\d+)\.(?: Average \(best marks\): ([\d.,]+)\.)?$/, m=>`Questionnaires faits : ${m[1]} sur ${m[2]}.` + (m[3] ? ` Moyenne (meilleures notes) : ${m[3]}.` : "")],
   [/^You got (\d+) of (\d+) right first time\.(?: Your best mark: ([\d.,]+)\.)?$/, m=>`${m[1]} bonnes réponses sur ${m[2]} au premier essai.` + (m[3] ? ` Meilleure note : ${m[3]}.` : "")],
@@ -1768,6 +1892,18 @@ $("#t-sub").addEventListener("change", async e=>{ S.sub = e.target.value; save()
 $("#t-big").addEventListener("click", ()=>{ S.big = !S.big; save(); applyPrefs(); });
 $("#nav-toggle").addEventListener("click", ()=>{ const a = $("#aside"); a.classList.toggle("open"); $("#nav-toggle").setAttribute("aria-expanded", a.classList.contains("open")); });
 document.addEventListener("click", e=>{
+  const ex = e.target.closest("[data-exam]"), exU = ex && U.find(x=>x.id===ex.dataset.exam);
+  if (exU){
+    const xo = e.target.closest(".xopt");
+    if (xo){ const st = examLoad(exU); if (!st || st.fin) return; const it = examItems(exU).find(x=>x.key===xo.dataset.k);
+      st.ans[xo.dataset.k] = it.item.o ? +xo.dataset.v : xo.dataset.v; examSave(exU, st);
+      ex.querySelectorAll(`.xopt[data-k="${xo.dataset.k}"]`).forEach(b=>b.setAttribute("aria-pressed", b===xo)); return; }
+    const xt = e.target.closest("[data-exam-tab],[data-exam-go]");
+    if (xt){ const last = exU.exam.tareas.length - 1, cur = EXAM_TAB[exU.id] || 0;
+      EXAM_TAB[exU.id] = xt.dataset.examTab !== undefined ? +xt.dataset.examTab : Math.max(0, Math.min(last, cur + +xt.dataset.examGo)); examRepaint(exU); return; }
+    if (e.target.closest("[data-exam-start]")){ examStart(exU); return; }
+    if (e.target.closest("[data-exam-deliver]")){ if (confirm("¿Entregar la prueba? Ya no podrás cambiar las respuestas.")) examDeliver(exU); return; }
+  }
   const sy = e.target.closest("[data-say]");
   if (sy && !sy.classList.contains("opt")){ speak(sy.dataset.say, sayRate(sy.dataset.say), +sy.dataset.sp || 0); return; }
   const opt = e.target.closest(".opt");
