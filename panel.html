@@ -135,8 +135,10 @@ const IAU = typeof IA_UNITS !== "undefined" ? IA_UNITS : [], LOU = typeof LO_UNI
 const COLS = {
   inf: INF.map((t,i)=>({id:"u"+(i+1), lab:"U"+(i+1), t})),
   lo: LOU.map(u=>({id:u.id, lab:(u.b==="W"?"W":"C")+u.id.slice(1), t:(u.b==="W"?"Writer: ":"Calc: ")+u.t[0]})),
-  // Español: L1…, H1…, A1·1… (número dentro de su bloque)
-  esp: ESU.map(u=>({id:u.id, b:u.b, lab:(u.b.length===1 ? u.b : u.b+"·") + (ESU.filter(x=>x.b===u.b).indexOf(u)+1), t:({L:"Leer y escribir: ", H:"Hablar y entender: "}[u.b] || u.b+": ")+u.t[0]})),
+  // Español: L1…, H1…, A1·1…, A2·1… (número dentro de su bloque); simulacros del DELE: S1 L, S1 E… (d2s1l, d2s1e…)
+  esp: ESU.map(u=>{ const d = /^d2s(\d+)([le])$/.exec(u.id);
+    return d ? {id:u.id, b:u.b, dele:true, lab:"S"+d[1]+" "+d[2].toUpperCase(), t:"DELE A2: "+u.t[0]}
+      : {id:u.id, b:u.b, lab:(u.b.length===1 ? u.b : u.b+"·") + (ESU.filter(x=>x.b===u.b).indexOf(u)+1), t:({L:"Leer y escribir: ", H:"Hablar y entender: "}[u.b] || u.b+": ")+u.t[0]}; }),
   ia: lvl => IAU.filter(u=>u.b==="N"+lvl).map((u,i)=>({id:u.id, lab:"S"+(i+1), t:`Nivel ${lvl} · ${u.t[0]}`}))
 };
 const CNAME = {inf:"Informática básica", ia:"La IA y Yo", lo:"LibreOffice", esp:"Español interactivo"};
@@ -153,6 +155,8 @@ function iaLevel(s){
 const colsFor = (s, c) => c==="ia" ? COLS.ia(iaLevel(s)) : c==="esp" ? colsEsp(espLvl(s)) : COLS[c];
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const fmt = n => n == null ? "" : (Math.round(n*10)/10).toLocaleString("es-ES");
+// Casilla de una lección: la mejor nota; en los simulacros del DELE, los puntos sobre 25 (nota × 2,5)
+const cellVal = (k, n) => fmt(k.dele ? n*2.5 : n);
 const gcls = n => n >= 7 ? "hi" : n >= 5 ? "md" : "lo";
 
 let groups = [], cur = null, students = [], unsubG = null, unsubS = null;
@@ -224,7 +228,7 @@ function renderMain(){
   const lv = c==="ia" || c==="esp"; // cursos con nivel por alumno
   const headOf = cols => cols.map(k=>`<th class="u" title="${esc(k.t)}">${k.lab}</th>`).join("");
   const row = i=>{ const s = students[i], x = st[i], sc = s.scores || {}, cols = colsFor(s, c);
-    const cells = cols.map(k=>{ const v = sc[k.id]; return `<td class="u">${v ? `<span class="g ${gcls(v.best)}" title="${esc(k.t)}: mejor ${fmt(v.best)} · última ${fmt(v.nota)}">${fmt(v.best)}</span>` : `<span class="muted" title="${esc(k.t)}">·</span>`}</td>`; }).join("");
+    const cells = cols.map(k=>{ const v = sc[k.id]; return `<td class="u">${v ? `<span class="g ${gcls(v.best)}" title="${esc(k.t)}: mejor ${cellVal(k, v.best)}${k.dele ? " / 25 puntos DELE" : ""} · última ${cellVal(k, v.nota)}">${cellVal(k, v.best)}</span>` : `<span class="muted" title="${esc(k.t)}">·</span>`}</td>`; }).join("");
     const lvl = c==="esp" ? `<td><select class="lvl" data-lvl="${s.code}" data-campo="nivelEsp" title="Nivel de Español">${[["","Sin asignar (Inicial)"], ...NIVELES.esp.lista.map(l=>[l.k, l.t[0]])].map(([v,t])=>`<option value="${v}" ${(nivelValido("esp", s.nivelEsp) || "")===v?"selected":""}>${t}</option>`).join("")}</select></td>`
       : c==="ia" ? `<td><select class="lvl" data-lvl="${s.code}" data-campo="nivelIA" title="Nivel de La IA y Yo">${[0,1,2,3].map(l=>`<option value="${l}" ${(s.nivelIA||0)===l?"selected":""}>${l ? "Nivel "+l : "Sin asignar (N"+iaLevel(s)+")"}</option>`).join("")}</select></td>` : "";
     return `<tr><td class="code">${s.code}</td><td><input class="apodo" data-apodo="${s.code}" value="${esc(s.apodo)}" placeholder="iniciales" maxlength="20"></td>${lvl}<td>${x.n}/${x.total}</td><td>${x.media!=null ? `<span class="g ${gcls(x.media)}">${fmt(x.media)}</span>` : "—"}</td>${cells}${lv ? `<td class="small muted">${x.otros || "—"}</td>` : ""}<td class="small muted">${x.last}</td><td><button class="del" data-del="${s.code}" title="Borrar este código">✕</button></td></tr>`; };
@@ -246,7 +250,7 @@ function renderMain(){
     <div class="tabs" role="tablist">${tabs}</div>
     <div class="stats"><div class="stat"><b>${students.length}</b>alumnos</div><div class="stat"><b>${st.filter(x=>x.n>0).length}</b>han hecho algún cuestionario de ${CNAME[c]}</div><div class="stat"><b>${avg!=null?fmt(avg):"—"}</b>nota media en ${CNAME[c]}</div></div>
     ${students.length ? `${tables}
-    <p class="small muted" style="margin-top:8px">${c==="ia" ? "Elija el nivel de cada alumno: el curso le abrirá ese nivel. Las columnas S1–S12 son las sesiones de su nivel; «Otros niveles» cuenta las sesiones con nota en los demás. " : c==="lo" ? "W1–W12 son las unidades de Writer y C1–C12 las de Calc. " : c==="esp" ? "Elija el nivel de cada alumno: el curso le abrirá ese nivel y aquí pasará a la tabla de ese nivel. Inicial: L1–L16 (leer y escribir) y H1–H8 (hablar y entender). A1: A1·1–A1·12. «Cuestionarios» y «Media» cuentan su nivel; «Otros niveles», las lecciones con nota en los demás. " : ""}Cada casilla muestra la mejor nota. Pase el ratón por encima para ver el título y la última nota. Se actualiza sola mientras el alumnado trabaja.</p>` : `<p class="muted">Este grupo aún no tiene códigos. Escriba cuántos alumnos tiene y pulse «Crear códigos».</p>`}
+    <p class="small muted" style="margin-top:8px">${c==="ia" ? "Elija el nivel de cada alumno: el curso le abrirá ese nivel. Las columnas S1–S12 son las sesiones de su nivel; «Otros niveles» cuenta las sesiones con nota en los demás. " : c==="lo" ? "W1–W12 son las unidades de Writer y C1–C12 las de Calc. " : c==="esp" ? "Elija el nivel de cada alumno: el curso le abrirá ese nivel y aquí pasará a la tabla de ese nivel. Inicial: L1–L16 (leer y escribir) y H1–H8 (hablar y entender). A1: A1·1–A1·12. A2: A2·1–A2·12 y los simulacros del DELE (S1 L = Leer, S1 E = Escuchar), que muestran los puntos sobre 25. «Cuestionarios» y «Media» cuentan su nivel; «Otros niveles», las lecciones con nota en los demás. " : ""}Cada casilla muestra la mejor nota. Pase el ratón por encima para ver el título y la última nota. Se actualiza sola mientras el alumnado trabaja.</p>` : `<p class="muted">Este grupo aún no tiene códigos. Escriba cuántos alumnos tiene y pulse «Crear códigos».</p>`}
     <p class="msg" id="main-msg" hidden></p>`;
 }
 $("#main").addEventListener("submit", async e=>{
@@ -311,9 +315,9 @@ function downloadCSV(){
   const c = curC, ia = c==="ia", es = c==="esp";
   // En La IA y Yo se exportan los tres niveles completos (36 columnas) y el nivel de cada alumno
   const cols = ia ? [1,2,3].flatMap(l=>COLS.ia(l).map(k=>({...k, lab:`N${l} ${k.lab}`}))) : COLS[c];
-  const lines = [["Código","Apodo", ...(ia || es ? ["Nivel"] : []), "Cuestionarios hechos","Media (mejores notas)", ...cols.map(k=>`${k.lab} ${k.t}`), "Última vez"].map(q).join(";")];
+  const lines = [["Código","Apodo", ...(ia || es ? ["Nivel"] : []), "Cuestionarios hechos","Media (mejores notas)", ...cols.map(k=>`${k.lab} ${k.t}${k.dele ? " (puntos /25)" : ""}`), "Última vez"].map(q).join(";")];
   students.forEach(s=>{ const x = stats(s, c), sc = s.scores || {};
-    lines.push([s.code, s.apodo, ...(ia ? [iaLevel(s)] : es ? [(nombreNivel("esp", nivelValido("esp", s.nivelEsp)) || ["Sin asignar"])[0]] : []), `${x.n}/${x.total}`, fmt(x.media), ...cols.map(k=>sc[k.id] ? fmt(sc[k.id].best) : ""), x.last].map(q).join(";")); });
+    lines.push([s.code, s.apodo, ...(ia ? [iaLevel(s)] : es ? [(nombreNivel("esp", nivelValido("esp", s.nivelEsp)) || ["Sin asignar"])[0]] : []), `${x.n}/${x.total}`, fmt(x.media), ...cols.map(k=>sc[k.id] ? cellVal(k, sc[k.id].best) : ""), x.last].map(q).join(";")); });
   const blob = new Blob(["﻿" + lines.join("\r\n")], {type:"text/csv;charset=utf-8"});
   const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = `Notas_${CNAME[c].replace(/\s+/g,"_")}_${g.nombre.replace(/[^\wÀ-ÿ-]+/g,"_")}.csv`; a.click();
   setTimeout(()=>URL.revokeObjectURL(a.href), 1000);
