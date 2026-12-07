@@ -828,5 +828,156 @@ const ES_UNITS = [
   ],
   practice:[["Escribe un mensaje a un amigo: qué hiciste el sábado (60-70 palabras).","Write a message to a friend: what you did on Saturday (60-70 words)."],["En pareja: pregunta a tu compañero qué hizo el fin de semana y cuéntalo a la clase (2 minutos).","In pairs: ask your partner what they did at the weekend and tell the class (2 minutes)."]],
   trace:[["🗓️","el fin de semana"],["💼","trabajé"],["🍽️","comí"]]
+},
+{ id:"a2s2", c:"esp", b:"A2", ic:"🧳", t:["Mi historia: de dónde vengo","My story: where I come from"],
+  goal:["Contar de dónde vienes y qué hiciste al llegar.","Say where you come from and what you did when you arrived."],
+  learn:[
+   {h:["Mi vida en fechas","My life in dates"], pics:[["✈️","vine a España en 2019","I came to Spain in 2019"],["🎓","estudié en mi país","I studied in my country"],["🚌","fui a Madrid","I went to Madrid"],["👶","tuve una hija","I had a daughter"],["🏝️","estuve dos años en Tenerife","I was in Tenerife for two years"],["💍","me casé en 2015","I got married in 2015"]]},
+   {h:["Diálogo: ¿cuándo viniste?","Dialogue: when did you come?"], dlg:[
+     ["Carmen","Ibrahim, ¿de dónde eres?","Ibrahim, where are you from?"],
+     ["Ibrahim","Soy de Senegal, de un pueblo cerca de Dakar.","I'm from Senegal, from a village near Dakar."],
+     ["Carmen","¿Y cuándo viniste a España?","And when did you come to Spain?"],
+     ["Ibrahim","Vine en 2018. Primero estuve un año en Almería.","I came in 2018. First I was in Almería for a year."],
+     ["Carmen","¿Y qué hiciste allí?","And what did you do there?"],
+     ["Ibrahim","Trabajé en los invernaderos. Fue un trabajo muy duro.","I worked in the greenhouses. It was very hard work."],
+     ["Carmen","¿Y cuándo llegaste a Gran Canaria?","And when did you arrive in Gran Canaria?"],
+     ["Ibrahim","En 2019. Un amigo me dijo: «Aquí hay trabajo en la construcción». Y vine.","In 2019. A friend told me: «There's work in construction here». And I came."],
+     ["Carmen","¿Tuviste problemas con el idioma?","Did you have problems with the language?"],
+     ["Ibrahim","Sí, muchos. Por eso vine a esta escuela.","Yes, a lot. That's why I came to this school."]]},
+   {h:["Así se dice","How to say it"], p:["Verbos irregulares en pasado: <b>ir</b> y <b>ser</b> → fui, fuiste, fue. <b>tener</b> → tuve, tuviste, tuvo. <b>venir</b> → vine, viniste, vino. <b>estar</b> → estuve, estuviste, estuvo. Los años se dicen así: <b>2018</b> = dos mil dieciocho.","Irregular verbs in the past: <b>ir</b> (to go) and <b>ser</b> (to be) → I went, you went, he/she went. <b>tener</b> (to have) → I had, you had, he/she had. <b>venir</b> (to come) → I came, you came, he/she came. <b>estar</b> (to be) → I was, you were, he/she was. Years are said like this: <b>2018</b> = two thousand eighteen."], lines:[["Nací en 1990 en Marruecos.","I was born in 1990 in Morocco."],["Vine a España en 2019.","I came to Spain in 2019."],["Estuve dos años en Madrid.","I was in Madrid for two years."],["En 2021 tuve a mi hija.","In 2021 I had my daughter."]]}
+  ],
+  quiz:[
+   {q:["Escucha y elige","Listen and choose"], say:"Vine a España en 2019", o:[["Vine a España en 2019.","I came to Spain in 2019."],["Vine a España en 2009.","I came to Spain in 2009."],["Vine a España en 2016.","I came to Spain in 2016."]]},
+   {q:["Escucha y elige","Listen and choose"], say:"Estuve un año en Almería", o:[["Estuve un año en Almería.","I was in Almería for a year."],["Estuve un mes en Almería.","I was in Almería for a month."],["Estoy en Almería.","I'm in Almería."]]},
+   {q:["¿Dónde trabajó Ibrahim en Almería?","Where did Ibrahim work in Almería?"], o:[["En los invernaderos.","In the greenhouses."],["En la construcción.","In construction."],["En un hotel.","In a hotel."]]},
+   {q:["¿Por qué vino Ibrahim a Gran Canaria?","Why did Ibrahim come to Gran Canaria?"], o:[["Un amigo le habló de trabajo.","A friend told him about work."],["Estudió aquí.","He studied here."],["Su familia vive aquí.","His family lives here."]]},
+   {q:["Lee el correo. ¿Cuándo llegó Rosa a Gran Canaria?","Read the email. When did Rosa arrive in Gran Canaria?"], txt:"Asunto: ¡Hola desde Gran Canaria!\nQuerida Lucía:\nPor fin te escribo. Llegué a Gran Canaria en marzo, después de dos años en Sevilla. Al principio estuve en casa de mi primo, pero en junio tuve suerte: encontré un piso pequeño y un trabajo en una panadería. Ayer fui a la playa por primera vez.\nUn abrazo,\nRosa", o:[["En marzo.","In March."],["En junio.","In June."],["Ayer.","Yesterday."]]},
+   {q:["Lee el anuncio. ¿Qué busca la asociación?","Read the ad. What is the association looking for?"], txt:"ASOCIACIÓN CULTURAL EJEMPLO\n¿Viniste a Canarias desde otro país? Buscamos personas que quieran contar su historia en nuestra exposición «Vine, viví, me quedé». Solo tienes que traer una foto de tu llegada y escribir unas líneas.\nMás información: los martes por la tarde en el local de la asociación.", o:[["Historias de personas de otros países.","Stories of people from other countries."],["Fotos de playas de Canarias.","Photos of beaches in the Canaries."],["Profesores de idiomas.","Language teachers."]]},
+   {q:["El año pasado yo ___ a Madrid.","Last year I ___ to Madrid."], o:[["fui","went"],["fue","he/she went"],["voy","go"]]},
+   {q:["¿Cuándo ___ tú a España? —En 2020.","When ___ you come to Spain? —In 2020."], o:[["viniste","did"],["vine","I came"],["vienes","do"]]},
+   {q:["En 2021 mi hermana ___ un hijo.","In 2021 my sister ___ a son."], o:[["tuvo","had"],["tuve","I had"],["tiene","has"]]}
+  ],
+  practice:[["Escribe tu historia: de dónde eres, cuándo viniste y qué hiciste al llegar (60-80 palabras).","Write your story: where you are from, when you came and what you did when you arrived (60-80 words)."],["En pareja: dibuja una línea del tiempo de tu vida con cinco fechas y cuéntala.","In pairs: draw a timeline of your life with five dates and tell it."]],
+  trace:[["✈️","vine"],["🚌","fui"],["🏝️","estuve"]]
+},
+{ id:"a2s3", c:"esp", b:"A2", ic:"🏦", t:["En el banco","At the bank"],
+  goal:["Abrir una cuenta y entender un recibo.","Open an account and understand a bill."],
+  learn:[
+   {h:["Palabras del banco","Bank words"], pics:[["🏦","el banco","the bank"],["💳","la tarjeta","the card"],["🧾","el recibo","the bill"],["💶","la comisión","the fee"],["🔢","el número de cuenta","the account number"],["🏧","el cajero","the cash machine"]]},
+   {h:["Diálogo: abrir una cuenta","Dialogue: opening an account"], dlg:[
+     ["Empleado","Buenos días. ¿En qué puedo ayudarle?","Good morning. How can I help you?"],
+     ["Grace","Hola. Quería abrir una cuenta para cobrar la nómina.","Hello. I'd like to open an account to receive my salary."],
+     ["Empleado","Muy bien. ¿Me deja su NIE o su pasaporte?","Very good. Can I have your NIE or your passport?"],
+     ["Grace","Aquí tiene. ¿La cuenta tiene comisiones?","Here you are. Does the account have fees?"],
+     ["Empleado","Si cobra la nómina aquí, no paga nada. Si no, son cinco euros al mes.","If you receive your salary here, you don't pay anything. If not, it's five euros a month."],
+     ["Grace","Vale. ¿Y cuánto cuesta la tarjeta?","OK. And how much does the card cost?"],
+     ["Empleado","La tarjeta de débito es gratis. Le llega a casa en una semana.","The debit card is free. It arrives at your home in a week."],
+     ["Grace","Perfecto. Otra pregunta: ¿puedo pagar aquí el recibo de la luz?","Perfect. Another question: can I pay the electricity bill here?"],
+     ["Empleado","Sí, lo puede domiciliar. Así se paga solo cada mes.","Yes, you can set up a direct debit. That way it's paid automatically every month."],
+     ["Grace","Muy bien, gracias. Firmo aquí, ¿no?","Very good, thanks. I sign here, right?"]]},
+   {h:["Así se dice","How to say it"], p:["Los números grandes: <b>100</b> cien, <b>150</b> ciento cincuenta, <b>500</b> quinientos, <b>1000</b> mil, <b>1250</b> mil doscientos cincuenta. En España, los decimales llevan coma: <b>12,50 €</b> = doce euros con cincuenta.","Big numbers: <b>100</b> a hundred, <b>150</b> a hundred and fifty, <b>500</b> five hundred, <b>1000</b> a thousand, <b>1250</b> one thousand two hundred and fifty. In Spain, decimals use a comma: <b>12,50 €</b> = twelve euros fifty."], lines:[["Quería abrir una cuenta.","I'd like to open an account."],["¿Cuánto es la comisión?","How much is the fee?"],["¿Puedo domiciliar el recibo?","Can I set up a direct debit for the bill?"],["He perdido la tarjeta.","I've lost my card."]]}
+  ],
+  quiz:[
+   {q:["Escucha y elige","Listen and choose"], say:"quinientos cincuenta euros", o:[["550 €","five hundred and fifty euros"],["515 €","five hundred and fifteen euros"],["505 €","five hundred and five euros"]]},
+   {q:["Escucha y elige","Listen and choose"], say:"Quería abrir una cuenta", o:[["Quería abrir una cuenta.","I'd like to open an account."],["Quería cerrar una cuenta.","I'd like to close an account."],["Quería pagar un recibo.","I'd like to pay a bill."]]},
+   {q:["¿Cuándo no paga comisión Grace?","When doesn't Grace pay a fee?"], o:[["Si cobra la nómina en el banco.","If she receives her salary at the bank."],["Si usa el cajero.","If she uses the cash machine."],["Si paga la luz.","If she pays for electricity."]]},
+   {q:["¿Cuánto cuesta la tarjeta?","How much does the card cost?"], o:[["Nada, es gratis.","Nothing, it's free."],["Cinco euros al mes.","Five euros a month."],["Cincuenta euros.","Fifty euros."]]},
+   {q:["Lee el recibo. ¿Cuánto se paga?","Read the bill. How much is paid?"], txt:"BANCO EJEMPLO · Recibo domiciliado\nTitular: Ana Ejemplo Ejemplo\nConcepto: luz – Eléctrica Ejemplo\nPeriodo: 1 de enero a 28 de febrero\nImporte: 86,40 €\nFecha de cargo: 5 de marzo\nCuenta: ES00 0000 0000 0000 0000 0000", o:[["Ochenta y seis euros con cuarenta.","Eighty-six euros forty."],["Veintiocho euros.","Twenty-eight euros."],["Cinco euros.","Five euros."]]},
+   {q:["Lee el SMS. ¿Qué pasó?","Read the text message. What happened?"], txt:"BANCO EJEMPLO: Hoy, a las 18:32, alguien pagó 1250,00 € con su tarjeta acabada en 0000 en una tienda de internet. Si no fue usted, llame ahora al 600 000 000. Recuerde: el banco nunca le pide sus claves por SMS.", o:[["Alguien pagó 1250 € con la tarjeta.","Someone paid 1,250 € with the card."],["El banco cerró la cuenta.","The bank closed the account."],["El banco pide las claves.","The bank asks for the passwords."]]},
+   {q:["¿Cómo se dice 750?","How do you say 750?"], o:[["setecientos cincuenta","seven hundred and fifty"],["setenta y cinco","seventy-five"],["siete mil cincuenta","seven thousand and fifty"]]},
+   {q:["Buenos días. ___ abrir una cuenta.","Good morning. ___ to open an account."], o:[["Quería","I'd like"],["Quieres","you want"],["Quieren","they want"]]}
+  ],
+  practice:[["En pareja: uno es el empleado del banco y el otro quiere abrir una cuenta. Pregunta por la comisión y la tarjeta (3 minutos).","In pairs: one is the bank clerk and the other wants to open an account. Ask about the fee and the card (3 minutes)."],["Mira un recibo de tu casa (luz o agua) y busca el importe y la fecha.","Look at a bill from home (electricity or water) and find the amount and the date."]],
+  trace:[["🏦","el banco"],["🧾","el recibo"],["💳","la tarjeta"]]
+},
+{ id:"a2s4", c:"esp", b:"A2", ic:"💼", t:["El SEPE y buscar trabajo","The job centre and looking for work"],
+  goal:["Hablar de tu experiencia en una entrevista de trabajo.","Talk about your experience in a job interview."],
+  learn:[
+   {h:["Buscar trabajo","Looking for work"], pics:[["📄","el currículum","the CV"],["🤝","la entrevista","the interview"],["🏢","la oficina de empleo","the job centre"],["📋","la oferta de trabajo","the job offer"],["🕗","la jornada completa","full-time"],["🧑‍🍳","la experiencia","experience"]]},
+   {h:["Diálogo: la entrevista","Dialogue: the interview"], dlg:[
+     ["Encargada","Buenos días, Yusuf. Siéntate, por favor. ¿Trabajaste antes en una cocina?","Good morning, Yusuf. Sit down, please. Did you work in a kitchen before?"],
+     ["Yusuf","Sí. Trabajé tres años de ayudante de cocina en un hotel de Maspalomas.","Yes. I worked for three years as a kitchen assistant in a hotel in Maspalomas."],
+     ["Encargada","¿Y por qué dejaste ese trabajo?","And why did you leave that job?"],
+     ["Yusuf","El contrato terminó en octubre. Era un contrato de temporada.","The contract ended in October. It was a seasonal contract."],
+     ["Encargada","Entiendo. ¿Hiciste algún curso?","I see. Did you do any course?"],
+     ["Yusuf","Sí, el año pasado hice el curso de manipulador de alimentos.","Yes, last year I did the food handler course."],
+     ["Encargada","Muy bien. El puesto es de jornada completa, de lunes a viernes. ¿Puedes trabajar de mañana?","Very good. The job is full-time, Monday to Friday. Can you work mornings?"],
+     ["Yusuf","Sí, sin problema. Tengo coche.","Yes, no problem. I have a car."],
+     ["Encargada","Perfecto. Te llamo la semana que viene.","Perfect. I'll call you next week."],
+     ["Yusuf","Muchas gracias. Hasta pronto.","Thank you very much. See you soon."]]},
+   {h:["Así se dice","How to say it"], p:["En la entrevista hablas de tu experiencia en pasado: <b>trabajé</b> tres años en…, <b>estuve</b> en…, <b>hice</b> un curso de… Y de lo que sabes hacer ahora: <b>sé</b> cocinar, <b>puedo</b> trabajar por la tarde.","In the interview you talk about your experience in the past: <b>I worked</b> for three years in…, <b>I was</b> in…, <b>I did</b> a course in… And about what you can do now: <b>I know how</b> to cook, <b>I can</b> work in the afternoon."], lines:[["Trabajé dos años de camarera.","I worked as a waitress for two years."],["Hice un curso de informática.","I did a computer course."],["Puedo empezar mañana.","I can start tomorrow."],["Quería pedir cita en la oficina de empleo.","I'd like to make an appointment at the job centre."]]}
+  ],
+  quiz:[
+   {q:["Escucha y elige","Listen and choose"], say:"Trabajé tres años en un hotel", o:[["Trabajé tres años en un hotel.","I worked in a hotel for three years."],["Trabajé dos años en un hotel.","I worked in a hotel for two years."],["Trabajé tres años en una tienda.","I worked in a shop for three years."]]},
+   {q:["Escucha y elige","Listen and choose"], say:"Puedo empezar el lunes", o:[["Puedo empezar el lunes.","I can start on Monday."],["Puedo empezar el martes.","I can start on Tuesday."],["No puedo empezar el lunes.","I can't start on Monday."]]},
+   {q:["¿Por qué dejó Yusuf el trabajo del hotel?","Why did Yusuf leave the hotel job?"], o:[["Porque terminó el contrato.","Because the contract ended."],["Porque no le gustaba.","Because he didn't like it."],["Porque se fue a otra isla.","Because he went to another island."]]},
+   {q:["¿Qué curso hizo Yusuf?","What course did Yusuf do?"], o:[["Manipulador de alimentos.","Food handler."],["Informática.","Computing."],["Inglés.","English."]]},
+   {q:["Lee la oferta. ¿Qué piden?","Read the job offer. What do they ask for?"], txt:"SE BUSCA DEPENDIENTE/A\nSupermercado Ejemplo busca dependiente/a para la sección de frutería. Jornada completa, de lunes a sábado, en turno de mañana. Se pide un año de experiencia en tiendas y saber trabajar en equipo. Deja tu currículum en la caja de la tienda.", o:[["Un año de experiencia en tiendas.","One year of experience in shops."],["Tener coche.","Having a car."],["Hablar inglés.","Speaking English."]]},
+   {q:["Lee el aviso. ¿Qué documentos pide?","Read the notice. What documents does it ask for?"], txt:"OFICINA DE EMPLEO EJEMPLO\nCita previa para la inscripción como demandante de empleo.\nDía: martes. Hora: 9:30.\nTraiga su NIE o pasaporte, su número de la Seguridad Social y su currículum. Si no puede venir, cambie la cita antes del lunes.", o:[["El NIE, el número de la Seguridad Social y el currículum.","The NIE, the Social Security number and the CV."],["Solo el pasaporte.","Only the passport."],["Una foto y el contrato.","A photo and the contract."]]},
+   {q:["El año pasado ___ un curso de cocina.","Last year I ___ a cooking course."], o:[["hice","did"],["hago","do"],["hizo","he/she did"]]},
+   {q:["—¿___ antes en una tienda? —Sí, dos años.","—___ before in a shop? —Yes, two years."], o:[["Trabajaste","Did you work"],["Trabajas","Do you work"],["Trabajarás","Will you work"]]}
+  ],
+  practice:[["Escribe tu experiencia para el currículum: dónde trabajaste, cuántos años y qué hacías (50-60 palabras).","Write your experience for your CV: where you worked, how many years and what you did (50-60 words)."],["En pareja: haz una entrevista de trabajo con tu compañero; uno pregunta y el otro responde (3 minutos).","In pairs: do a job interview with your partner; one asks and the other answers (3 minutes)."]],
+  trace:[["📄","el currículum"],["🤝","la entrevista"],["💼","la experiencia"]]
+},
+{ id:"a2s5", c:"esp", b:"A2", ic:"🏠", t:["El piso: contrato y averías","The flat: contract and breakdowns"],
+  goal:["Explicar una avería y pedir que la arreglen.","Explain a breakdown and ask for it to be fixed."],
+  learn:[
+   {h:["En casa","At home"], pics:[["🚿","la ducha","the shower"],["🚰","el grifo","the tap"],["❄️","la nevera","the fridge"],["🔌","el enchufe","the socket"],["🪟","la ventana","the window"],["🔑","la llave","the key"]]},
+   {h:["Diálogo: llamar al casero","Dialogue: calling the landlord"], dlg:[
+     ["Aminata","¿Señor Pérez? Soy Aminata, la del piso de la calle Ejemplo.","Mr Pérez? It's Aminata, from the flat on Ejemplo Street."],
+     ["Sr. Pérez","Hola, Aminata. ¿Qué tal? ¿Pasa algo?","Hello, Aminata. How are you? Is something wrong?"],
+     ["Aminata","Sí, la ducha no funciona. No sale agua caliente desde ayer.","Yes, the shower isn't working. There's been no hot water since yesterday."],
+     ["Sr. Pérez","Vaya. ¿Y el calentador está encendido?","Oh dear. And is the water heater on?"],
+     ["Aminata","Sí, está encendido, pero hace un ruido raro. Y el grifo de la cocina está roto también.","Yes, it's on, but it makes a strange noise. And the kitchen tap is broken too."],
+     ["Sr. Pérez","Bueno, mañana mando a un fontanero.","Well, I'll send a plumber tomorrow."],
+     ["Aminata","¿Puede venir por la tarde? Por la mañana estoy trabajando.","Can he come in the afternoon? In the morning I'm working."],
+     ["Sr. Pérez","Sí, a las cinco. ¿Estás en casa a esa hora?","Yes, at five. Are you at home at that time?"],
+     ["Aminata","Sí, estoy. Muchas gracias.","Yes, I am. Thank you very much."],
+     ["Sr. Pérez","De nada. Y recuerda: el alquiler se paga antes del día cinco.","You're welcome. And remember: the rent is paid before the fifth."]]},
+   {h:["Así se dice","How to say it"], p:["Para explicar una avería: <b>no funciona</b> + cosa (la nevera no funciona); <b>está roto</b> o <b>está rota</b> (la ventana está rota); <b>está sucio</b>, <b>está atascado</b>. Para pedir ayuda: <b>¿Puede venir a arreglar</b> el grifo?","To explain a breakdown: <b>doesn't work</b> + thing (the fridge doesn't work); <b>is broken</b> (the window is broken); <b>is dirty</b>, <b>is blocked</b>. To ask for help: <b>Can you come and fix</b> the tap?"], lines:[["La nevera no funciona.","The fridge doesn't work."],["La ventana del baño está rota.","The bathroom window is broken."],["El fregadero está atascado.","The sink is blocked."],["¿Puede venir a arreglar el enchufe?","Can you come and fix the socket?"]]}
+  ],
+  quiz:[
+   {q:["Escucha y elige","Listen and choose"], say:"La nevera no funciona", o:[["La nevera no funciona.","The fridge doesn't work."],["La ducha no funciona.","The shower doesn't work."],["La nevera funciona bien.","The fridge works well."]]},
+   {q:["Escucha y elige","Listen and choose"], say:"El grifo está roto", o:[["El grifo está roto.","The tap is broken."],["El grifo está sucio.","The tap is dirty."],["El enchufe está roto.","The socket is broken."]]},
+   {q:["¿Qué problema tiene la ducha?","What's wrong with the shower?"], o:[["No sale agua caliente.","There's no hot water."],["Está sucia.","It's dirty."],["No tiene luz.","It has no light."]]},
+   {q:["¿Cuándo viene el fontanero?","When is the plumber coming?"], o:[["Mañana a las cinco.","Tomorrow at five."],["Hoy por la mañana.","This morning."],["El día cinco.","On the fifth."]]},
+   {q:["Lee el aviso. ¿Por qué no hay agua el jueves?","Read the notice. Why is there no water on Thursday?"], txt:"COMUNIDAD DE VECINOS · C/ Ejemplo, 12\nAVISO: El jueves, de 9:00 a 14:00, no habrá agua en el edificio. Los fontaneros van a cambiar las tuberías del garaje. Por favor, guarden agua el miércoles por la noche. Perdonen las molestias.\nLa administración", o:[["Porque cambian las tuberías.","Because they're changing the pipes."],["Porque no pagaron el agua.","Because they didn't pay for the water."],["Porque limpian el garaje.","Because they're cleaning the garage."]]},
+   {q:["Lee el anuncio. ¿Qué entra en el precio?","Read the ad. What is included in the price?"], txt:"SE ALQUILA PISO\nDos habitaciones, salón, cocina y un baño. Amueblado, con nevera y lavadora nuevas. 650 € al mes con el agua incluida; la luz no está incluida. Se piden dos meses de fianza.\nLlamar al 600 000 000 por las tardes.", o:[["El agua.","The water."],["La luz.","The electricity."],["El agua y la luz.","The water and the electricity."]]},
+   {q:["La ventana ___ rota.","The window ___ broken."], o:[["está","is"],["es","is (always)"],["hay","there is"]]},
+   {q:["¿Puede venir a ___ la nevera?","Can you come and ___ the fridge?"], o:[["arreglar","fix"],["arreglo","I fix"],["arreglado","fixed"]]}
+  ],
+  practice:[["Escribe un mensaje al casero: qué no funciona y cuándo puede venir el técnico (40-50 palabras).","Write a message to the landlord: what isn't working and when the technician can come (40-50 words)."],["En pareja: llama por teléfono al casero y explica una avería.","In pairs: phone the landlord and explain a breakdown."]],
+  trace:[["🚿","no funciona"],["🪟","está roto"],["🔧","arreglar"]]
+},
+{ id:"a2s6", c:"esp", b:"A2", ic:"🚑", t:["Urgencias y el 112","Emergencies and 112"],
+  goal:["Llamar al 112: decir qué pasó y dónde estás.","Call 112: say what happened and where you are."],
+  learn:[
+   {h:["El cuerpo y la urgencia","The body and the emergency"], pics:[["🤕","la cabeza","the head"],["🦵","la pierna","the leg"],["🦶","el pie","the foot"],["✋","la mano","the hand"],["💪","el brazo","the arm"],["🚑","la ambulancia","the ambulance"]]},
+   {h:["Diálogo: la llamada al 112","Dialogue: the call to 112"], dlg:[
+     ["Operadora","Emergencias 112, ¿dígame?","Emergency 112, how can I help?"],
+     ["Karim","Hola, mi vecino se cayó por la escalera y no se puede levantar.","Hello, my neighbour fell down the stairs and can't get up."],
+     ["Operadora","Tranquilo. ¿Dónde están? Dígame la dirección.","Stay calm. Where are you? Tell me the address."],
+     ["Karim","En la calle Ejemplo, número 12, en Las Palmas. Es el segundo piso.","On Ejemplo Street, number 12, in Las Palmas. It's the second floor."],
+     ["Operadora","¿Está despierto? ¿Puede hablar?","Is he awake? Can he talk?"],
+     ["Karim","Sí, habla, pero le duele mucho la pierna. Y tiene sangre en la cabeza.","Yes, he can talk, but his leg hurts a lot. And he has blood on his head."],
+     ["Operadora","Muy bien. Quédese con él. La ambulancia sale ahora.","Very good. Stay with him. The ambulance is leaving now."],
+     ["Karim","Vale. ¿Abro la puerta de la calle?","OK. Shall I open the street door?"],
+     ["Operadora","Sí, ábrala, y no cuelgue el teléfono, por favor.","Yes, open it, and don't hang up, please."],
+     ["Karim","De acuerdo. Ya está abierta.","All right. It's open now."]]},
+   {h:["Así se dice","How to say it"], p:["Para contar qué pasó: <b>se cayó</b>, <b>se cortó</b>, <b>se quemó</b>. Para decir dónde duele: <b>me duele</b> la cabeza, <b>le duele</b> la pierna, <b>me duelen</b> los pies. Para dar la dirección: <b>calle</b>, <b>número</b>, <b>piso</b> y <b>pueblo o ciudad</b>.","To say what happened: <b>he/she fell</b>, <b>he/she got cut</b>, <b>he/she got burnt</b>. To say where it hurts: <b>my head hurts</b>, <b>his/her leg hurts</b>, <b>my feet hurt</b>. To give the address: <b>street</b>, <b>number</b>, <b>floor</b> and <b>town or city</b>."], lines:[["Mi hijo se cortó en la mano.","My son cut his hand."],["Me duele mucho el brazo.","My arm hurts a lot."],["Estamos en la calle Ejemplo, número 12, tercer piso.","We're at Ejemplo Street, number 12, third floor."],["Por favor, manden una ambulancia.","Please send an ambulance."]]}
+  ],
+  quiz:[
+   {q:["Escucha y elige","Listen and choose"], say:"Le duele la pierna", o:[["Le duele la pierna.","His/her leg hurts."],["Le duele la cabeza.","His/her head hurts."],["Me duele la pierna.","My leg hurts."]]},
+   {q:["Escucha y elige","Listen and choose"], say:"Calle Ejemplo, número doce", o:[["Calle Ejemplo, número 12.","Ejemplo Street, number 12."],["Calle Ejemplo, número 2.","Ejemplo Street, number 2."],["Calle Ejemplo, número 20.","Ejemplo Street, number 20."]]},
+   {q:["¿Qué le pasó al vecino de Karim?","What happened to Karim's neighbour?"], o:[["Se cayó por la escalera.","He fell down the stairs."],["Se cortó en la cocina.","He cut himself in the kitchen."],["Se quemó con agua.","He burnt himself with water."]]},
+   {q:["¿Qué hace Karim al final?","What does Karim do at the end?"], o:[["Abre la puerta y no cuelga.","He opens the door and doesn't hang up."],["Lleva al vecino al hospital.","He takes the neighbour to hospital."],["Cuelga el teléfono.","He hangs up the phone."]]},
+   {q:["Lee el folleto. ¿Cuándo llamas al 112?","Read the leaflet. When do you call 112?"], txt:"EL 112: ¿CUÁNDO LLAMAR?\nLlama al 112 si hay un accidente, un fuego o una persona que no respira o no despierta. La llamada es gratis. Primero di dónde estás: calle, número y pueblo. Habla despacio y no cuelgues.\nSi necesitas una consulta médica sin urgencia, pide cita en tu centro de salud.", o:[["Cuando hay un accidente o un fuego.","When there's an accident or a fire."],["Cuando quieres una cita médica.","When you want a doctor's appointment."],["Cuando pierdes el NIE.","When you lose your NIE."]]},
+   {q:["Lee el mensaje. ¿Dónde está Omar ahora?","Read the message. Where is Omar now?"], txt:"Mamá, no te asustes. Esta mañana me caí con la bici en el parque y me hice daño en el brazo. Fui a urgencias y me hicieron una radiografía. No está roto, solo es un golpe. Ahora estoy en casa de Ali. Llego a casa a las ocho.", o:[["En casa de un amigo.","At a friend's house."],["En el hospital.","At the hospital."],["En el parque.","In the park."]]},
+   {q:["Me ___ los pies.","My feet ___."], o:[["duelen","hurt"],["duele","hurts"],["dolor","pain"]]},
+   {q:["Ayer mi hija ___ en la cocina.","Yesterday my daughter ___ in the kitchen."], o:[["se quemó","got burnt"],["se quema","gets burnt"],["me quemé","I got burnt"]]}
+  ],
+  practice:[["En pareja: uno llama al 112 y el otro es la operadora. Di qué pasó y la dirección (2 minutos).","In pairs: one calls 112 and the other is the operator. Say what happened and the address (2 minutes)."],["Escribe una dirección completa inventada: calle, número, piso, código postal y pueblo.","Write a full made-up address: street, number, floor, postcode and town."]],
+  trace:[["🚑","la ambulancia"],["🤕","me duele"],["📞","el 112"]]
 }
 ];
