@@ -5842,5 +5842,7 @@ const FR = {
 /* Español interactivo · CCSE · resultado del simulacro */
 "✅ Pass": "✅ Apte",
 "Not yet: you need 15 right answers": "Pas encore : il faut 15 bonnes réponses",
-"The exam uses the questions from the official manual. Practise them here:": "L'examen utilise les questions du manuel officiel. Entraîne-toi ici :"
+"The exam uses the questions from the official manual. Practise them here:": "L'examen utilise les questions du manuel officiel. Entraîne-toi ici :",
+/* Español interactivo · CCSE · simulacros */
+"Do a CCSE mock exam: 25 questions in 45 minutes.": "Faire un examen blanc du CCSE : 25 questions en 45 minutes."
 };

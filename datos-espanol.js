@@ -1987,5 +1987,105 @@ const ES_UNITS = [
    {q:["¿Tienes que pagar para usar una biblioteca pública?","Do you have to pay to use a public library?"], o:[["No: es gratuita para todos.","No: it's free for everyone."],["Sí, siempre.","Yes, always."],["Solo si eres estudiante.","Only if you're a student."]], w:["Los colegios públicos también son gratuitos.","State schools are free too."]}
   ],
   practice:[["Haz en el manual las preguntas 5009, 5011-5012, 5014, 5019-5020, 5022-5024, 5026-5027, 5030, 5032-5034, 5036-5038, 5041-5048, 5051, 5056-5057, 5061-5063, 5065, 5074-5077, 5079-5081, 5083-5084.","Do the questions 5009, 5011-5012, 5014, 5019-5020, 5022-5024, 5026-5027, 5030, 5032-5034, 5036-5038, 5041-5048, 5051, 5056-5057, 5061-5063, 5065, 5074-5077, 5079-5081, 5083-5084 in the manual."],["En pareja: compara un día normal en Gran Canaria y en tu país: horarios, comidas y trabajo.","In pairs: compare a normal day in Gran Canaria and in your country: timetables, meals and work."]]
-}
+},
+/* === CCSE · SIMULACROS === */
+{ id:"cs1", c:"esp", b:"CS", ic:"📝", t:["Simulacro 1","Mock exam 1"],
+  goal:["Hacer un simulacro del examen CCSE: 25 preguntas en 45 minutos.","Do a CCSE mock exam: 25 questions in 45 minutes."],
+  exam:{prueba:"ccse", min:CCSE_FMT.min, tareas:[
+   {h:"Tarea 1 · Gobierno, legislación y participación ciudadana", ins:"Elige la opción correcta.", items:[
+    {q:"En una democracia como la española, el poder viene…", o:["del pueblo español.","del rey.","de los jueces."], w:"La Constitución dice que la soberanía nacional reside en el pueblo español."},
+    {q:"Tu vecino dice que España es una república. ¿Qué es en realidad?", o:["Una monarquía parlamentaria.","Una dictadura.","Una federación de países."], w:"España es una monarquía parlamentaria: el rey es el jefe del Estado."},
+    {q:"Quieres pagar un impuesto desde casa, en la sede electrónica. ¿Qué te hace falta?", o:["Una firma electrónica.","Un sello del ayuntamiento.","Un permiso del juez."], w:"Los trámites por internet se hacen con firma electrónica, a cualquier hora."},
+    {q:"¿Qué presidente del Gobierno fue el primero de la democracia?", o:["Adolfo Suárez.","Felipe VI.","Juan Carlos I."], w:"Adolfo Suárez fue el primer presidente del Gobierno en democracia."},
+    {q:"Los Mossos d'Esquadra son la policía de…", o:["Cataluña.","Navarra.","Canarias."], w:"Los Mossos d'Esquadra son la policía autonómica de Cataluña; la Ertzaintza, la del País Vasco."},
+    {q:"En un aeropuerto, ¿quién mira los pasaportes en la frontera?", o:["La Policía Nacional.","La Policía Local.","El ayuntamiento."], w:"La Policía Nacional hace el control de pasaportes en las fronteras."},
+    {q:"¿Qué administración se encarga del alumbrado de las calles?", o:["El ayuntamiento.","El Estado.","La Unión Europea."], w:"El agua y el alumbrado de las ciudades son competencia del ayuntamiento."},
+    {q:"Los ciudadanos pueden proponer una ley al Congreso si reúnen 500 000 firmas.", o:["Verdadero","Falso"], w:"Con el apoyo de 500 000 ciudadanos se puede proponer una ley al Congreso."},
+    {q:"¿Qué organismo cobra los impuestos?", o:["La Agencia Tributaria.","El Defensor del Pueblo.","El Tribunal Constitucional."], w:"La Agencia Tributaria es el organismo que recauda los impuestos."},
+    {q:"En cada comunidad autónoma, el Gobierno de España tiene un representante. ¿Cómo se llama?", o:["El delegado del Gobierno.","El alcalde.","El consejero."], w:"El delegado del Gobierno representa al Estado en cada comunidad autónoma."}]},
+   {h:"Tarea 2 · Derechos y deberes fundamentales", ins:"Elige la opción correcta.", items:[
+    {q:"Un periódico puede publicar lo que quiera aunque dañe el honor de una persona.", o:["Falso","Verdadero"], w:"La libertad de prensa está limitada por el respeto al honor de las personas."},
+    {q:"Hay un terremoto en tu isla y se pide ayuda a la población. ¿Qué dice la Constitución?", o:["Ayudar en una catástrofe es un deber.","Solo ayuda la policía.","Ayudar está prohibido."], w:"Los españoles deben ayudar en los casos de catástrofe o calamidad pública."},
+    {q:"¿Puede la policía escuchar tus llamadas sin permiso de un juez?", o:["No: el secreto de las comunicaciones está garantizado.","Sí, siempre.","Sí, si eres extranjero."], w:"El secreto de las comunicaciones está garantizado, salvo resolución judicial."}]},
+   {h:"Tarea 3 · Organización territorial de España. Geografía física y política", ins:"Elige la opción correcta.", items:[
+    {q:"Viajas a Mérida. ¿En qué comunidad autónoma estás?", o:["En Extremadura.","En Galicia.","En Aragón."], w:"Mérida es la capital de Extremadura."},
+    {q:"Si vas en barco de Valencia a Mallorca, cruzas el…", o:["mar Mediterráneo.","océano Atlántico.","mar Cantábrico."], w:"Las islas Baleares están en el mar Mediterráneo."}]},
+   {h:"Tarea 4 · Cultura e historia de España", ins:"Elige la opción correcta.", items:[
+    {q:"Quieres oír villancicos. ¿En qué época del año se cantan?", o:["En Navidad.","En verano.","En los Sanfermines."], w:"Los villancicos son las canciones típicas de Navidad."},
+    {q:"¿Qué hizo famosa a Irene Vallejo?", o:["Su libro El infinito en un junco.","Sus películas.","Sus partidos de tenis."], w:"Irene Vallejo escribió El infinito en un junco, un libro de mucho éxito."},
+    {q:"En Córdoba, en tiempos de Al-Ándalus, se estudiaba…", o:["medicina y astronomía.","informática.","aviación."], w:"Córdoba fue un centro científico de Al-Ándalus, con medicina y astronomía."}]},
+   {h:"Tarea 5 · Sociedad española", ins:"Elige la opción correcta.", items:[
+    {q:"Tu hijo tiene 8 años y vas a pedirle cita con el pediatra. ¿Adónde vas?", o:["Al centro de salud.","A la farmacia.","Al ayuntamiento."], w:"Al médico de familia y al pediatra se va en el centro de salud."},
+    {q:"¿Qué número marcas si ves un accidente grave en la carretera?", o:["El 112.","El 016.","El 060."], w:"El 112 es el teléfono único para cualquier emergencia."},
+    {q:"Has bebido una cerveza y vas a conducir. ¿Cuál es el límite de alcohol en sangre?", o:["0,5 gramos por litro.","2 gramos por litro.","No hay límite."], w:"La tasa máxima de alcohol en sangre para conducir es de 0,5 g/l."},
+    {q:"Te vas a casar en España. El matrimonio puede ser…", o:["entre personas del mismo o de distinto sexo.","solo entre un hombre y una mujer.","solo por la iglesia."], w:"En España está permitido el matrimonio entre personas del mismo y de diferente sexo."},
+    {q:"Tienes tres hijos. Tu familia es…", o:["numerosa.","pequeña.","extranjera."], w:"Con 3 hijos, una familia es numerosa."},
+    {q:"El IRPF es un impuesto directo.", o:["Verdadero","Falso"], w:"El IRPF es un impuesto directo; el IVA, uno indirecto."},
+    {q:"Quieres ver noticias a todas horas en la televisión pública. ¿Qué canal pones?", o:["Canal 24 horas.","Un canal de dibujos.","Un canal de cocina."], w:"El Canal 24 horas transmite noticias nacionales e internacionales continuamente."}]}]}},
+{ id:"cs2", c:"esp", b:"CS", ic:"📝", t:["Simulacro 2","Mock exam 2"],
+  goal:["Hacer un simulacro del examen CCSE: 25 preguntas en 45 minutos.","Do a CCSE mock exam: 25 questions in 45 minutes."],
+  exam:{prueba:"ccse", min:CCSE_FMT.min, tareas:[
+   {h:"Tarea 1 · Gobierno, legislación y participación ciudadana", ins:"Elige la opción correcta.", items:[
+    {q:"¿En qué palacio vive el rey?", o:["En el Palacio de la Zarzuela.","En el Palacio de la Moncloa.","En el Congreso."], w:"El rey vive en la Zarzuela; el presidente del Gobierno, en la Moncloa."},
+    {q:"¿Cuántas cámaras tienen las Cortes Generales?", o:["Dos: el Congreso y el Senado.","Una.","Tres."], w:"Las Cortes Generales son el Congreso de los Diputados y el Senado."},
+    {q:"La bandera de España es…", o:["roja y amarilla.","roja y blanca.","azul y amarilla."], w:"La bandera de España es roja y amarilla; la de la Unión Europea, azul con 12 estrellas."},
+    {q:"¿Quién se ocupa de enseñar las lenguas cooficiales en los colegios?", o:["La comunidad autónoma.","El Estado.","La Unión Europea."], w:"La enseñanza de las lenguas cooficiales es competencia de la comunidad autónoma."},
+    {q:"El Ejército del Aire forma parte de…", o:["las Fuerzas Armadas.","la Policía Local.","el Defensor del Pueblo."], w:"Las Fuerzas Armadas defienden la integridad territorial de España."},
+    {q:"Almería, Cuenca y Huesca son provincias. ¿Cuántas provincias tiene España?", o:["50.","17.","100."], w:"España tiene 50 provincias y 17 comunidades autónomas."},
+    {q:"Quieres quejarte porque una oficina pública no te atiende bien. Puedes escribir…", o:["al Defensor del Pueblo, aunque seas extranjero.","al rey.","al Tribunal de Cuentas."], w:"Cualquier persona, española o extranjera, puede presentar una queja al Defensor del Pueblo."},
+    {q:"Las relaciones con otros países son competencia…", o:["del Estado.","de los ayuntamientos.","de cada comunidad autónoma."], w:"Las relaciones internacionales son competencia del Estado."},
+    {q:"¿Qué hace el Consejo de Estado?", o:["Aconseja al Gobierno: es un órgano consultivo.","Hace las leyes.","Juzga los delitos."], w:"El Consejo de Estado es un órgano consultivo del Gobierno."},
+    {q:"Una ley ya está aprobada. Para aplicarla, hacen falta…", o:["normas que la desarrollen.","las firmas de todos los ciudadanos.","un referéndum."], w:"Una ley aprobada necesita normas que la desarrollen para poder aplicarse."}]},
+   {h:"Tarea 2 · Derechos y deberes fundamentales", ins:"Elige la opción correcta.", items:[
+    {q:"En España, la policía puede entrar en tu casa cuando quiera.", o:["Falso","Verdadero"], w:"Para entrar en una casa, la policía necesita una resolución judicial."},
+    {q:"Tu jefe te pregunta qué religión tienes. ¿Tienes que contestar?", o:["No: nadie puede obligarte a decir tu religión.","Sí, siempre.","Sí, si eres extranjero."], w:"Nadie puede ser obligado a decir cuáles son sus ideas políticas o religiosas."},
+    {q:"Los trabajadores de una fábrica quieren protestar dejando de trabajar un día. ¿Pueden?", o:["Sí: tienen derecho a la huelga.","No: está prohibido.","Solo con permiso del alcalde."], w:"Los trabajadores tienen derecho a hacer huelga."}]},
+   {h:"Tarea 3 · Organización territorial de España. Geografía física y política", ins:"Elige la opción correcta.", items:[
+    {q:"Burgos es una provincia de…", o:["Castilla y León.","Andalucía.","Cataluña."], w:"Burgos forma parte de la comunidad de Castilla y León."},
+    {q:"Si vives en Gran Canaria, disfrutas de un clima…", o:["subtropical.","de alta montaña.","polar."], w:"Canarias tiene un clima subtropical."}]},
+   {h:"Tarea 4 · Cultura e historia de España", ins:"Elige la opción correcta.", items:[
+    {q:"¿Qué tradición es típica de la noche del 31 de diciembre?", o:["Tomar doce uvas.","Encender hogueras.","Correr delante de los toros."], w:"En Nochevieja se toman 12 uvas para recibir el año nuevo."},
+    {q:"Margarita Salas fue una científica.", o:["Verdadero","Falso"], w:"Margarita Salas es reconocida por sus investigaciones."},
+    {q:"El Museo Reina Sofía guarda un cuadro muy famoso de Picasso:", o:["el Guernica.","La verbena.","El amor brujo."], w:"El Guernica de Picasso está en el Museo Reina Sofía, en Madrid."}]},
+   {h:"Tarea 5 · Sociedad española", ins:"Elige la opción correcta.", items:[
+    {q:"¿Dónde se envía un paquete a otra ciudad?", o:["En una oficina de correos.","En la farmacia.","En el centro de salud."], w:"Las cartas y los paquetes se envían en las oficinas de correos."},
+    {q:"Tu coche tiene que pasar una revisión obligatoria. ¿Cómo se llama?", o:["La ITV.","El IVA.","El DNI."], w:"La ITV es la Inspección Técnica de Vehículos, obligatoria para los coches."},
+    {q:"¿En qué mes empieza normalmente el curso escolar?", o:["En septiembre.","En enero.","En julio."], w:"El calendario escolar empieza en septiembre."},
+    {q:"¿Qué es la ONCE?", o:["Una organización para la integración de personas con discapacidad visual.","Un equipo de fútbol.","Un banco."], w:"La ONCE trabaja por la integración de las personas con discapacidad visual."},
+    {q:"El sector que más pesa en la economía española es…", o:["el de los servicios.","la pesca.","la minería."], w:"El sector servicios es el de mayor peso, y España destaca en el turismo."},
+    {q:"En un parque ves un cartel: «No pisar el césped». ¿Qué debes hacer?", o:["Ir por los caminos, no por la hierba.","Pisarlo solo los domingos.","Regarlo."], w:"«No pisar el césped» es una norma de los parques y zonas de recreo."},
+    {q:"Quieres aprender inglés en un centro público y tienes 30 años. Puedes ir a…", o:["una Escuela Oficial de Idiomas.","una escuela infantil.","un colegio de primaria."], w:"Las Escuelas Oficiales de Idiomas son para mayores de 16 años."}]}]}},
+{ id:"cs3", c:"esp", b:"CS", ic:"📝", t:["Simulacro 3","Mock exam 3"],
+  goal:["Hacer un simulacro del examen CCSE: 25 preguntas en 45 minutos.","Do a CCSE mock exam: 25 questions in 45 minutes."],
+  exam:{prueba:"ccse", min:CCSE_FMT.min, tareas:[
+   {h:"Tarea 1 · Gobierno, legislación y participación ciudadana", ins:"Elige la opción correcta.", items:[
+    {q:"Quieres leer una ley nacional nueva. ¿Dónde sale publicada?", o:["En el Boletín Oficial del Estado (BOE).","En un periódico deportivo.","En un folleto del supermercado."], w:"Las leyes nacionales se publican en el Boletín Oficial del Estado (BOE)."},
+    {q:"¿Qué institución promueve la enseñanza del español en el mundo?", o:["El Instituto Cervantes.","La Agencia Tributaria.","El Consejo de Estado."], w:"El Instituto Cervantes promueve la enseñanza del español y la cultura en español."},
+    {q:"¿Quién gestiona la sanidad pública en tu isla?", o:["La comunidad autónoma, en este caso Canarias.","El ayuntamiento.","La Unión Europea."], w:"La gestión de la sanidad es competencia de las comunidades autónomas."},
+    {q:"En Mallorca, en lugar de diputación, hay…", o:["un consejo insular.","un cabildo.","un ayuntamiento único."], w:"En las Islas Baleares hay consejos insulares; en Canarias, cabildos."},
+    {q:"Si no vas a votar, ¿te ponen una multa?", o:["No: votar es un derecho.","Sí, siempre.","Solo la primera vez."], w:"En España el voto es un derecho."},
+    {q:"¿Qué hacen los sindicatos?", o:["Defienden los intereses de los trabajadores.","Cobran los impuestos.","Juzgan los delitos."], w:"Los sindicatos defienden los intereses de los trabajadores."},
+    {q:"El rey Felipe VI empezó a reinar en…", o:["2014.","1978.","1989."], w:"Felipe VI es rey desde 2014."},
+    {q:"Ordenar el tráfico dentro de tu ciudad es trabajo de…", o:["la Policía Local.","la Guardia Civil.","el Ejército."], w:"La Policía Local regula el tráfico en pueblos y ciudades; la Guardia Civil vigila las carreteras."},
+    {q:"¿Cuántas personas viven en España, más o menos?", o:["50 millones de habitantes.","5 millones de habitantes.","500 millones de habitantes."], w:"La población de España es de unos 50 millones de personas."},
+    {q:"Por su tamaño, España es en la Unión Europea el país…", o:["número 2.","número 10.","más pequeño."], w:"Por extensión, España es el segundo país de la Unión Europea."}]},
+   {h:"Tarea 2 · Derechos y deberes fundamentales", ins:"Elige la opción correcta.", items:[
+    {q:"La educación primaria en España…", o:["es gratuita y obligatoria.","es solo para españoles.","se paga."], w:"La educación primaria, de 6 a 12 años, es gratuita y obligatoria."},
+    {q:"Un vecino nuevo te dice: «Aquí todos tienen que ser católicos». ¿Es verdad?", o:["No: en España no hay religión oficial.","Sí, lo dice la Constitución.","Solo en los pueblos."], w:"La Constitución no obliga a practicar ninguna religión y no hay religión oficial."},
+    {q:"¿Puedes irte a vivir a otra ciudad de España sin pedir permiso?", o:["Sí: puedes elegir dónde vivir.","No: necesitas permiso del alcalde.","Solo si tienes trabajo."], w:"Los ciudadanos pueden elegir dónde vivir y desplazarse libremente por España."}]},
+   {h:"Tarea 3 · Organización territorial de España. Geografía física y política", ins:"Elige la opción correcta.", items:[
+    {q:"Santiago de Compostela es la capital de Galicia.", o:["Verdadero","Falso"], w:"Santiago de Compostela es la capital de la comunidad autónoma de Galicia."},
+    {q:"El Guadalquivir termina en…", o:["el océano Atlántico.","el mar Mediterráneo.","el mar Cantábrico."], w:"El Guadalquivir desemboca en el océano Atlántico; el Ebro, en el Mediterráneo."}]},
+   {h:"Tarea 4 · Cultura e historia de España", ins:"Elige la opción correcta.", items:[
+    {q:"La Mezquita de Córdoba es…", o:["Patrimonio de la Humanidad.","un estadio de fútbol.","un museo de cine."], w:"La Mezquita de Córdoba es Patrimonio de la Humanidad, como la Alhambra."},
+    {q:"¿Qué premio se da a los escritores?", o:["El Premio Cervantes.","El Premio Goya.","La Copa del Rey."], w:"El Premio Cervantes se da a escritores; los Goya son para el cine."},
+    {q:"La plaça del Diamant es una novela de…", o:["Mercè Rodoreda.","Carmen Laforet.","Irene Vallejo."], w:"Mercè Rodoreda escribió La plaça del Diamant en catalán."}]},
+   {h:"Tarea 5 · Sociedad española", ins:"Elige la opción correcta.", items:[
+    {q:"Pides la tarjeta sanitaria europea. ¿Cuánto tiempo te sirve?", o:["Dos años.","Un mes.","Toda la vida."], w:"La tarjeta sanitaria europea vale para dos años."},
+    {q:"¿Qué documento muestra cuántos años has cotizado?", o:["El informe de vida laboral.","El libro de familia.","El carné de conducir."], w:"El informe de vida laboral recoge los años de cotización a la Seguridad Social."},
+    {q:"En el autobús, una señora con muletas va de pie. ¿Qué haces?", o:["Le cedo mi asiento.","Sigo sentado sin mirar.","Le pido el billete."], w:"En el transporte público se cede el asiento a las personas con movilidad reducida."},
+    {q:"Esperas a tus hijos en la entrada del colegio. ¿Qué no puedes hacer allí?", o:["Fumar.","Hablar con otros padres.","Llevar un paraguas."], w:"Está prohibido fumar en la puerta de los colegios."},
+    {q:"¿Quién paga parte de los gastos de un colegio concertado?", o:["La Administración.","Los bancos.","Solo el alumnado."], w:"Un colegio concertado es privado pero recibe dinero de la Administración."},
+    {q:"A los 25 años, una persona sin bachillerato puede entrar en la universidad…", o:["con una prueba especial para mayores de 25 años.","sin hacer nada.","solo si habla tres idiomas."], w:"Los adultos sin bachillerato pueden entrar en la universidad con una prueba especial desde los 25 años."},
+    {q:"¿A qué países vende España la mayor parte de sus productos?", o:["A los de la Unión Europea.","A los de Asia.","A los de Oceanía."], w:"España exporta sobre todo a países de la Unión Europea."}]}]}}
 ];
