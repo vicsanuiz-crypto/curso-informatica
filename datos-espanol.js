@@ -665,6 +665,9 @@ const ES_UNITS = [
   goal:["Pedir algo en la farmacia y entender cómo tomar una medicina.","Ask for something at the pharmacy and understand how to take a medicine."],
   learn:[
    {h:["En la farmacia","At the pharmacy"], pics:[["🧾","la receta","the prescription"],["💊","las pastillas","the pills"],["🧴","la crema","the cream"],["🌡️","el termómetro","the thermometer"],["🩹","la tirita","the plaster"],["🥄","una cucharada","a spoonful"]]},
+   {h:["Más palabras: medicinas","More words: medicines"], pics:[["💉","la vacuna","the vaccine"],["💧👁️","las gotas","the drops"],["👨‍⚕️💊","el farmacéutico","the pharmacist"],["🌼🤧","la alergia","the allergy"],["🌙💊","la farmacia de guardia","the duty pharmacy"]],
+     words:[["el jarabe","the syrup"],["antes de comer","before meals"],["después de comer","after meals"],["tres veces al día","three times a day"]],
+     lines:[["Toma el jarabe tres veces al día, después de comer.","Take the syrup three times a day, after meals."],["Tengo alergia. ¿Tienes algo para la alergia?","I have an allergy. Do you have something for allergies?"]]},
    {h:["Diálogo: con la receta","Dialogue: with the prescription"], dlg:[
      ["Farmacéutica","Hola, buenas tardes. ¿Qué necesitas?","Hello, good afternoon. What do you need?"],
      ["Pedro","Tengo esta receta del médico.","I have this prescription from the doctor."],
@@ -684,7 +687,9 @@ const ES_UNITS = [
    {q:["Lee la caja: «1 comprimido cada 12 horas. No tomar más de 2 al día». ¿Cuántas pastillas puedes tomar al día?","Read the box: «1 tablet every 12 hours. Do not take more than 2 a day». How many pills can you take a day?"], o:[["Dos.","Two."],["Doce.","Twelve."],["Una.","One."]]},
    {q:["Tres veces al día = cada ___ horas.","Three times a day = every ___ hours."], o:[["ocho"],["tres"],["doce"]]},
    {q:["Te duele la cabeza. En la farmacia dices…","You have a headache. At the pharmacy you say…"], o:[["¿Tienes algo para el dolor de cabeza?","Do you have something for a headache?"],["¿Dónde está la parada?","Where is the bus stop?"],["Quiero un kilo de tomates.","I'd like a kilo of tomatoes."]]},
-   {q:["La farmacia está cerrada. Buscas la farmacia…","The pharmacy is closed. You look for the pharmacy…"], o:[["de guardia.","on duty."],["del barrio.","of the neighbourhood."],["del hospital.","of the hospital."]]}
+   {q:["La farmacia está cerrada. Buscas la farmacia…","The pharmacy is closed. You look for the pharmacy…"], o:[["de guardia.","on duty."],["del barrio.","of the neighbourhood."],["del hospital.","of the hospital."]]},
+   {q:["Escucha y toca","Listen and tap"], say:"la vacuna", po:[["💉","la vacuna","the vaccine"],["💧👁️","las gotas","the drops"],["👨‍⚕️💊","el farmacéutico","the pharmacist"]]},
+   {q:["¿Qué palabra es?","Which word is it?"], pic:"🌼🤧", o:[["la alergia","the allergy"],["la vacuna","the vaccine"],["el jarabe","the syrup"]]}
   ],
   practice:[["En pareja: uno es farmacéutico y explica cómo tomar la medicina.","In pairs: one is the pharmacist and explains how to take the medicine."],["Busca una caja de medicina en casa y lee cuántas veces al día se toma.","Find a medicine box at home and read how many times a day you take it."]],
   trace:[["💊","las pastillas"],["🧾","la receta"],["🧴","la crema"]]
@@ -693,6 +698,9 @@ const ES_UNITS = [
   goal:["Leer un anuncio de alquiler y preguntar por un piso o una habitación.","Read a rental advert and ask about a flat or a room."],
   learn:[
    {h:["La casa","The home"], pics:[["🏢","el piso","the flat"],["🛏️","la habitación","the room"],["🛋️","el salón","the living room"],["🍳","la cocina","the kitchen"],["🚿","el baño","the bathroom"],["🔑","la llave","the key"]]},
+   {h:["Más palabras: el piso","More words: the flat"], pics:[["☀️🪑","la terraza","the terrace"],["⬆️⬇️","el ascensor","the lift"],["🪑🛏️","los muebles","the furniture"],["🏠💶","el alquiler","the rent"],["📢","el anuncio","the advert"],["👩‍💼🔑","la dueña","the landlady"]],
+     words:[["la escalera","the stairs"],["la lavadora","the washing machine"],["la fianza","the deposit"]],
+     lines:[["El piso tiene terraza, pero no tiene ascensor.","The flat has a terrace, but it doesn't have a lift."],["El alquiler es de quinientos euros al mes.","The rent is five hundred euros a month."]]},
    {h:["Diálogo: llamo por el anuncio","Dialogue: calling about the advert"], dlg:[
      ["Ana","Hola. Llamo por el anuncio de la habitación.","Hello. I'm calling about the room advert."],
      ["Dueño","Sí, dime.","Yes, go ahead."],
@@ -713,7 +721,9 @@ const ES_UNITS = [
    {q:["Lee el anuncio: «Se alquila piso. 2 habitaciones, 1 baño, cocina amueblada. 650 €/mes. Cerca del mercado». ¿Cuántas habitaciones tiene?","Read the advert: «Flat to rent. 2 bedrooms, 1 bathroom, furnished kitchen. €650/month. Near the market». How many bedrooms does it have?"], o:[["Dos.","Two."],["Una.","One."],["Seis.","Six."]]},
    {q:["El piso ___ dos habitaciones.","The flat ___ two bedrooms."], o:[["tiene","has"],["es","is"],["hay","there is"]]},
    {q:["La habitación ___ pequeña.","The room ___ small."], o:[["es","is"],["tiene","has"],["hay","there is"]]},
-   {q:["«Se alquila» quiere decir…","«Se alquila» means…"], o:[["para alquilar.","for rent."],["para vender.","for sale."],["está cerrado.","it is closed."]]}
+   {q:["«Se alquila» quiere decir…","«Se alquila» means…"], o:[["para alquilar.","for rent."],["para vender.","for sale."],["está cerrado.","it is closed."]]},
+   {q:["Escucha y toca","Listen and tap"], say:"el ascensor", po:[["⬆️⬇️","el ascensor","the lift"],["☀️🪑","la terraza","the terrace"],["🪑🛏️","los muebles","the furniture"]]},
+   {q:["Pagas el piso cada mes. Es…","You pay for the flat every month. It's…"], o:[["el alquiler","the rent"],["la fianza","the deposit"],["el anuncio","the advert"]]}
   ],
   practice:[["En pareja: uno llama por un anuncio y pregunta el precio y la fianza.","In pairs: one calls about an advert and asks the price and the deposit."],["Describe tu casa en tres frases: tiene…, es…, está…","Describe your home in three sentences: it has…, it is…, it is near…"]],
   trace:[["🔑","la llave"],["🏢","el piso"],["🛏️","la habitación"]]
@@ -722,6 +732,10 @@ const ES_UNITS = [
   goal:["Hablar de tu trabajo y leer una oferta de empleo sencilla.","Talk about your job and read a simple job offer."],
   learn:[
    {h:["Profesiones","Jobs"], pics:[["👷","albañil","builder"],["🧹","limpiador","cleaner"],["👩‍🍳","cocinera","cook"],["👨‍🌾","agricultor","farmer"],["💇","peluquero","hairdresser"],["🚚","repartidor","delivery driver"]], tip:["Muchas profesiones cambian: cocinero, cocinera. Otras no: el albañil, la albañil.","Many jobs change: cocinero, cocinera. Others don't: el albañil, la albañil."]},
+   {h:["Más profesiones","More jobs"], pics:[["👨‍🔧","mecánico","mechanic"],["🎣","pescador","fisherman"]], words:[["camarera","waitress"],["cuidadora","carer"]]},
+   {h:["Más palabras: en el trabajo","More words: at work"], pics:[["👨‍💼","el jefe","the boss"],["🏨","el hotel","the hotel"],["🏭","la fábrica","the factory"],["📃✍️","el contrato","the contract"],["💼💶","el sueldo","the salary"]],
+     words:[["estoy en paro","I'm unemployed"]],
+     lines:[["Trabajo en un hotel. Mi jefe es muy simpático.","I work in a hotel. My boss is very nice."],["Ahora estoy en paro. Busco trabajo.","I'm unemployed now. I'm looking for work."]]},
    {h:["Diálogo: una entrevista","Dialogue: an interview"], dlg:[
      ["Encargado","Hola, Grace. ¿En qué trabajas?","Hello, Grace. What do you do?"],
      ["Grace","Ahora busco trabajo. Soy cocinera.","I'm looking for work now. I'm a cook."],
@@ -741,7 +755,9 @@ const ES_UNITS = [
    {q:["Lee la oferta: «Se busca camarero/a. De lunes a viernes, de 8:00 a 15:00. Imprescindible: inglés. Envía tu currículum por correo». ¿Qué idioma piden?","Read the offer: «Waiter/waitress wanted. Monday to Friday, 8:00 to 15:00. Essential: English. Send your CV by email». Which language do they ask for?"], o:[["Inglés.","English."],["Francés.","French."],["Alemán.","German."]]},
    {q:["Yo ___ cocinero.","I ___ a cook."], o:[["soy","am"],["estoy","am (estar)"],["tengo","have"]]},
    {q:["___ conducir: tengo carné.","___ drive: I have a licence."], o:[["Sé","I can"],["Soy","I am"],["Tengo","I have"]]},
-   {q:["En una entrevista te preguntan: «¿Tienes experiencia?». Contestas…","In an interview they ask: «Do you have experience?». You answer…"], o:[["Sí, dos años en un hotel.","Yes, two years in a hotel."],["Sí, a las dos.","Yes, at two."],["Me duele la cabeza.","I have a headache."]]}
+   {q:["En una entrevista te preguntan: «¿Tienes experiencia?». Contestas…","In an interview they ask: «Do you have experience?». You answer…"], o:[["Sí, dos años en un hotel.","Yes, two years in a hotel."],["Sí, a las dos.","Yes, at two."],["Me duele la cabeza.","I have a headache."]]},
+   {q:["Escucha y toca","Listen and tap"], say:"pescador", po:[["🎣","pescador","fisherman"],["👨‍🔧","mecánico","mechanic"],["👨‍💼","el jefe","the boss"]]},
+   {q:["¿Qué palabra es?","Which word is it?"], pic:"💼💶", o:[["el sueldo","the salary"],["el contrato","the contract"],["la fábrica","the factory"]]}
   ],
   practice:[["En pareja: haz una entrevista de trabajo corta: profesión, experiencia y horario.","In pairs: do a short job interview: job, experience and hours."],["Escribe tres frases para tu currículum: soy…, sé…, puedo…","Write three sentences for your CV: I am…, I know how to…, I can…"]],
   trace:[["👷","trabajo de"],["💼","experiencia"],["📄","el currículum"]]
@@ -750,6 +766,12 @@ const ES_UNITS = [
   goal:["Hablar con el tutor de tus hijos y entender un aviso del colegio.","Talk to your children's tutor and understand a note from school."],
   learn:[
    {h:["El colegio","School"], pics:[["👩‍🏫","la tutora","the tutor"],["🎒","la mochila","the school bag"],["📚","los libros","the books"],["📝","los deberes","the homework"],["📋","la reunión","the meeting"]]},
+   {h:["Más palabras: el colegio","More words: school"], pics:[["✏️","el lápiz","the pencil"],["📓","el cuaderno","the notebook"],["👨‍🎓","el alumno","the pupil"],["🍽️🏫","el comedor","the canteen"],["🚌🌳","la excursión","the school trip"]],
+     words:[["la autorización","the permission form"]],
+     lines:[["Los niños comen en el comedor del colegio.","The children eat in the school canteen."]]},
+   {h:["Más palabras: la familia","More words: the family"], pics:[["👨‍👩‍👧","la familia","the family"],["💍👨","el marido","the husband"],["💍👩","la mujer","the wife"],["🧒","los niños","the children"]],
+     words:[["el amigo","the friend"]],
+     lines:[["Mi marido y yo tenemos dos niños.","My husband and I have two children."],["Mi amiga Aminata me ayuda con los deberes.","My friend Aminata helps me with the homework."]]},
    {h:["Diálogo: con la tutora","Dialogue: with the tutor"], dlg:[
      ["Tutora","Hola, eres el padre de Nora, ¿verdad?","Hello, you're Nora's father, aren't you?"],
      ["Moussa","Sí, soy su padre. ¿Qué tal va Nora?","Yes, I'm her father. How is Nora doing?"],
@@ -769,7 +791,9 @@ const ES_UNITS = [
    {q:["Lee el aviso: «Reunión de familias: jueves 20, a las 16:00, en el aula de 3.º». ¿A qué hora es la reunión?","Read the note: «Parents' meeting: Thursday 20th, 16:00, in the Year 3 classroom». What time is the meeting?"], o:[["A las cuatro de la tarde.","At four in the afternoon."],["A las tres.","At three."],["A las ocho de la mañana.","At eight in the morning."]]},
    {q:["Mañana ___ que firmar la autorización.","Tomorrow I ___ to sign the permission form."], o:[["tengo","have"],["soy","am"],["estoy","am (estar)"]]},
    {q:["Tu hijo está enfermo. Llamas al colegio y dices…","Your son is ill. You call the school and say…"], o:[["Mi hijo está enfermo y hoy no va.","My son is ill and won't come today."],["Quiero un kilo de tomates.","I'd like a kilo of tomatoes."],["¿Esta guagua va a Telde?","Does this bus go to Telde?"]]},
-   {q:["La tutora habla muy rápido. Dices…","The tutor speaks very fast. You say…"], o:[["¿Me lo puedes explicar más despacio?","Can you explain it more slowly?"],["Muy bien, gracias.","Very well, thanks."],["Hasta luego.","See you later."]]}
+   {q:["La tutora habla muy rápido. Dices…","The tutor speaks very fast. You say…"], o:[["¿Me lo puedes explicar más despacio?","Can you explain it more slowly?"],["Muy bien, gracias.","Very well, thanks."],["Hasta luego.","See you later."]]},
+   {q:["Escucha y toca","Listen and tap"], say:"el cuaderno", po:[["📓","el cuaderno","the notebook"],["✏️","el lápiz","the pencil"],["👨‍🎓","el alumno","the pupil"]]},
+   {q:["¿Qué palabra es?","Which word is it?"], pic:"💍👨", o:[["el marido","the husband"],["el amigo","the friend"],["los niños","the children"]]}
   ],
   practice:[["En pareja: uno es el tutor y el otro pregunta cómo va su hijo.","In pairs: one is the tutor and the other asks how their child is doing."],["Escribe una nota corta para el colegio: tu hijo no va hoy porque está enfermo.","Write a short note to the school: your child is not going today because they are ill."]],
   trace:[["🎒","el colegio"],["👩‍🏫","la tutora"],["📝","tengo que"]]
@@ -778,6 +802,9 @@ const ES_UNITS = [
   goal:["Hablar por teléfono: pedir que repitan, deletrear y dejar un recado.","Talk on the phone: ask people to repeat, spell and leave a message."],
   learn:[
    {h:["Al teléfono","On the phone"], pics:[["📱","el móvil","the mobile"],["☎️","llamar","to call"],["🔁","repetir","to repeat"],["🐢","más despacio","more slowly"],["📝","el recado","the message"],["🔢","el número","the number"]]},
+   {h:["Más palabras: el móvil","More words: the mobile"], pics:[["💬","el mensaje","the text message"],["📶","la wifi","the wifi"],["🔐","la contraseña","the password"],["🔌📱","el cargador","the charger"],["🔋","la batería","the battery"],["📷","la foto","the photo"],["📹📱","la videollamada","the video call"]],
+     lines:[["Mi móvil no tiene batería. ¿Tienes un cargador?","My phone has no battery. Do you have a charger?"],["¿Cuál es la contraseña de la wifi?","What is the wifi password?"]]},
+   {h:["Más palabras: las noticias","More words: the news"], pics:[["💻","el ordenador","the computer"],["📻","la radio","the radio"],["📰","el periódico","the newspaper"]]},
    {h:["Diálogo: dejo un recado","Dialogue: leaving a message"], dlg:[
      ["Recepcionista","Limpiezas Ejemplo, buenos días.","Ejemplo Cleaning, good morning."],
      ["Fátima","Hola, quiero hablar con el señor Pérez, por favor.","Hello, I'd like to speak to Mr Pérez, please."],
@@ -798,7 +825,9 @@ const ES_UNITS = [
    {q:["Lee el mensaje: «Hola, soy Luis. Hoy no puedo ir a clase. Te llamo mañana». ¿Qué pasa?","Read the message: «Hi, it's Luis. I can't go to class today. I'll call you tomorrow». What's happening?"], o:[["Luis no va a clase hoy.","Luis isn't going to class today."],["Luis va a clase mañana.","Luis is going to class tomorrow."],["Luis está en clase.","Luis is in class."]]},
    {q:["No oyes bien. Dices…","You can't hear well. You say…"], o:[["No te oigo bien. ¿Puedes repetir?","I can't hear you well. Can you repeat?"],["Muy bien, gracias.","Very well, thanks."],["Me llamo Fátima.","My name is Fátima."]]},
    {q:["¿___ repetir, por favor?","___ you repeat, please?"], o:[["Puedes","Can"],["Sabes","Do you know how to"],["Tienes","Do you have"]]},
-   {q:["Contestas al teléfono. Dices…","You answer the phone. You say…"], o:[["¿Diga?","Hello?"],["¿Cuánto es?","How much is it?"],["Hasta mañana.","See you tomorrow."]]}
+   {q:["Contestas al teléfono. Dices…","You answer the phone. You say…"], o:[["¿Diga?","Hello?"],["¿Cuánto es?","How much is it?"],["Hasta mañana.","See you tomorrow."]]},
+   {q:["Escucha y toca","Listen and tap"], say:"el cargador", po:[["🔌📱","el cargador","the charger"],["🔋","la batería","the battery"],["📶","la wifi","the wifi"]]},
+   {q:["¿Qué palabra es?","Which word is it?"], pic:"📻", o:[["la radio","the radio"],["el periódico","the newspaper"],["el ordenador","the computer"]]}
   ],
   practice:[["En pareja, espalda con espalda: uno llama y deja un recado; el otro lo escribe.","In pairs, back to back: one calls and leaves a message; the other writes it down."],["Deletrea tu nombre y tu apellido a un compañero.","Spell your first name and surname to a classmate."]],
   trace:[["🔁","¿Puedes repetir?"],["🐢","más despacio"],["📝","el recado"]]
@@ -807,6 +836,8 @@ const ES_UNITS = [
   goal:["Decir lo que te gusta y quedar con alguien.","Say what you like and arrange to meet someone."],
   learn:[
    {h:["Tiempo libre","Free time"], pics:[["🏖️","la playa","the beach"],["⚽","el fútbol","football"],["🎵","la música","music"],["🚶","pasear","to go for a walk"],["📺","ver la tele","to watch TV"],["🥘","cocinar","to cook"]]},
+   {h:["Más palabras: el tiempo libre","More words: free time"], pics:[["🎬","el cine","the cinema"],["📕","leer","to read"],["🏊","nadar","to swim"],["🏃","correr","to run"],["🏋️","el gimnasio","the gym"],["🤼","la lucha canaria","Canarian wrestling"],["🥾⛰️","hacer senderismo","to go hiking"],["🎨","pintar","to paint"],["🎉","la fiesta","the party"]],
+     lines:[["Los sábados voy al gimnasio y los domingos hago senderismo.","On Saturdays I go to the gym and on Sundays I go hiking."],["¿Te gusta la lucha canaria?","Do you like Canarian wrestling?"]]},
    {h:["Diálogo: ¿quedamos?","Dialogue: shall we meet?"], dlg:[
      ["Ana","Kofi, ¿qué vas a hacer el domingo?","Kofi, what are you going to do on Sunday?"],
      ["Kofi","No sé. ¿Por qué?","I don't know. Why?"],
@@ -826,7 +857,9 @@ const ES_UNITS = [
    {q:["Lee el cartel: «Concierto gratis en el parque. Sábado, 19:00». ¿Cuánto cuesta?","Read the poster: «Free concert in the park. Saturday, 19:00». How much does it cost?"], o:[["Nada, es gratis.","Nothing, it's free."],["Diecinueve euros.","Nineteen euros."],["Un euro.","One euro."]]},
    {q:["Me ___ los perros.","I ___ dogs."], o:[["gustan","like"],["gusta","like (one thing)"],["gusto","taste"]]},
    {q:["El domingo ___ a cocinar.","On Sunday I'm ___ to cook."], o:[["voy","going"],["soy","am"],["tengo","have"]]},
-   {q:["Kofi no quiere ver el fútbol. ¿Qué prefiere?","Kofi doesn't want to watch football. What does he prefer?"], o:[["Pasear.","Going for a walk."],["Cocinar.","Cooking."],["Dormir.","Sleeping."]]}
+   {q:["Kofi no quiere ver el fútbol. ¿Qué prefiere?","Kofi doesn't want to watch football. What does he prefer?"], o:[["Pasear.","Going for a walk."],["Cocinar.","Cooking."],["Dormir.","Sleeping."]]},
+   {q:["Escucha y toca","Listen and tap"], say:"nadar", po:[["🏊","nadar","to swim"],["🏃","correr","to run"],["🎨","pintar","to paint"]]},
+   {q:["¿Qué palabra es?","Which word is it?"], pic:"🎬", o:[["el cine","the cinema"],["la fiesta","the party"],["el gimnasio","the gym"]]}
   ],
   practice:[["En pareja: queda con un compañero para el fin de semana: qué, dónde y a qué hora.","In pairs: arrange to meet a classmate at the weekend: what, where and what time."],["Escribe tres cosas que te gustan y una que no te gusta.","Write three things you like and one you don't like."]],
   trace:[["❤️","me gusta"],["📅","voy a"],["🕐","¿quedamos?"]]
