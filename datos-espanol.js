@@ -465,7 +465,7 @@ const ES_UNITS = [
   goal:["Dar tus datos en una oficina: nombre, apellido, dirección y teléfono.","Give your details at an office: name, surname, address and phone number."],
   learn:[
    {h:["Palabras de la oficina","Office words"], pics:[["📄","el formulario","the form"],["🏠","la dirección","the address"],["📞","el teléfono","the phone number"],["📧","el correo electrónico","the email"],["✍️","la firma","the signature"],["📅","la cita","the appointment"]]},
-   {h:["Más palabras: tus datos","More words: your details"], pics:[["🪪","el NIE","the NIE (foreigner ID number)"],["🗺️","el país","the country"],["🇸🇳🇪🇸","la nacionalidad","nationality"],["🎂🔢","la edad","age"],["👶📅","la fecha de nacimiento","the date of birth"],["✉️🔢","el código postal","the postcode"],["💍","casado","married"],["👰💔🤵","divorciado","divorced"]],
+   {h:["Más palabras: tus datos","More words: your details"], pics:[["🆔","el NIE","the NIE (foreigner ID number)"],["🗺️","el país","the country"],["🇸🇳🇪🇸","la nacionalidad","nationality"],["🎂🔢","la edad","age"],["👶📅","la fecha de nacimiento","the date of birth"],["✉️🔢","el código postal","the postcode"],["💍","casado","married"],["👰💔🤵","divorciado","divorced"]],
      words:[["el apellido","the surname"],["soltero","single"]],
      lines:[["Soy soltero. No estoy casado.","I'm single. I'm not married."],["¿Cuál es tu fecha de nacimiento?","What is your date of birth?"]]},
    {h:["Diálogo: en el ayuntamiento","Dialogue: at the town hall"], dlg:[
@@ -499,6 +499,9 @@ const ES_UNITS = [
   goal:["Decir la hora y contar lo que haces cada día.","Tell the time and say what you do every day."],
   learn:[
    {h:["Lo que hago cada día","What I do every day"], pics:[["⏰","me levanto","I get up"],["🚿","me ducho","I have a shower"],["☕","desayuno","I have breakfast"],["💼","trabajo","I work"],["🍽️","como","I have lunch"],["🛏️","me acuesto","I go to bed"]]},
+   {h:["Más palabras: mi día","More words: my day"], pics:[["👕","me visto","I get dressed"],["📖","estudio","I study"],["🚶🏠","vuelvo a casa","I go back home"],["🍲🌙","ceno","I have dinner"],["😴","duermo","I sleep"],["🌅","la mañana","the morning"],["🌇","la tarde","the afternoon"],["🌃","la noche","the night"],["⌚","el reloj","the watch"]],
+     words:[["el fin de semana","the weekend"]],
+     lines:[["Por la mañana estudio y por la tarde trabajo.","In the morning I study and in the afternoon I work."],["Ceno a las nueve de la noche.","I have dinner at nine at night."]]},
    {h:["Diálogo: en el descanso","Dialogue: at the break"], dlg:[
      ["Luis","Fátima, ¿a qué hora te levantas?","Fátima, what time do you get up?"],
      ["Fátima","Me levanto a las seis y media.","I get up at half past six."],
@@ -519,7 +522,9 @@ const ES_UNITS = [
    {q:["Lee: «Farmacia. Horario: de lunes a sábado, de 9:00 a 21:00. Domingo: cerrado». ¿Abre el domingo?","Read: «Pharmacy. Opening hours: Monday to Saturday, 9:00 to 21:00. Sunday: closed». Is it open on Sunday?"], o:[["No, el domingo está cerrada.","No, it is closed on Sunday."],["Sí, de 9:00 a 21:00.","Yes, from 9:00 to 21:00."],["Sí, por la mañana.","Yes, in the morning."]]},
    {q:["Yo ___ a las siete.","I ___ at seven."], o:[["me levanto","get up"],["levanto","lift"],["te levantas","you get up"]]},
    {q:["—¿Qué hora es? —___ las dos.","—What time is it? —___ two o'clock."], o:[["Son"],["Es"],["Están"]]},
-   {q:["Después del viernes viene el…","After Friday comes…"], o:[["sábado","Saturday"],["jueves","Thursday"],["lunes","Monday"]]}
+   {q:["Después del viernes viene el…","After Friday comes…"], o:[["sábado","Saturday"],["jueves","Thursday"],["lunes","Monday"]]},
+   {q:["Escucha y toca","Listen and tap"], say:"ceno", po:[["🍲🌙","ceno","I have dinner"],["😴","duermo","I sleep"],["👕","me visto","I get dressed"]]},
+   {q:["¿Qué palabra es?","Which word is it?"], pic:"🌇", o:[["la tarde","the afternoon"],["la mañana","the morning"],["la noche","the night"]]}
   ],
   practice:[["En pareja: pregunta «¿A qué hora te levantas?» y «¿A qué hora te acuestas?».","In pairs: ask «What time do you get up?» and «What time do you go to bed?»."],["Escribe tu día en cuatro frases: me levanto a las…","Write your day in four sentences: I get up at…"]],
   trace:[["⏰","me levanto"],["🍽️","como"],["🛏️","me acuesto"]]
@@ -528,6 +533,9 @@ const ES_UNITS = [
   goal:["Coger la guagua: preguntar adónde va, cuándo pasa y cuánto cuesta.","Take the bus: ask where it goes, when it comes and how much it costs."],
   learn:[
    {h:["Palabras de la guagua","Bus words"], pics:[["🚌","la guagua","the bus"],["🚏","la parada","the bus stop"],["🎫","el billete","the ticket"],["💳","la tarjeta","the card"],["🕐","el horario","the timetable"],["🔔","el timbre","the bell"]], tip:["En Canarias, el autobús se llama <b>guagua</b>.","In the Canary Islands, the bus is called <b>guagua</b>."]},
+   {h:["Más palabras: moverse por la isla","More words: getting around the island"], pics:[["🚕","el taxi","the taxi"],["🚗","el coche","the car"],["🛵","la moto","the motorbike"],["🚲","la bicicleta","the bike"],["👣","a pie","on foot"],["✈️","el avión","the plane"],["⛴️","el barco","the boat"],["🚌🏢","la estación de guaguas","the bus station"]],
+     words:[["el conductor","the driver"]],
+     lines:[["Voy a clase a pie. Mi hermano va en moto.","I walk to class. My brother goes by motorbike."],["Para ir a Tenerife, cojo el barco o el avión.","To go to Tenerife, I take the boat or the plane."]]},
    {h:["Diálogo: en la parada","Dialogue: at the bus stop"], dlg:[
      ["Moussa","Buenos días. ¿Esta guagua va al hospital?","Good morning. Does this bus go to the hospital?"],
      ["Conductora","No. Para el hospital, coge la línea 12.","No. For the hospital, take line 12."],
@@ -547,7 +555,9 @@ const ES_UNITS = [
    {q:["Lee: «Línea 12. Primera guagua: 6:30. Última guagua: 22:00». ¿A qué hora sale la última?","Read: «Line 12. First bus: 6:30. Last bus: 22:00». What time does the last one leave?"], o:[["A las diez de la noche.","At ten at night."],["A las seis y media.","At half past six."],["A las doce.","At twelve."]]},
    {q:["Voy ___ trabajo en guagua.","I go ___ work by bus."], o:[["al","to"],["el","the"],["en","in"]]},
    {q:["Voy al mercado ___ guagua.","I go to the market ___ bus."], o:[["en","by"],["a","to the"],["de","of"]]},
-   {q:["Quieres bajar en la próxima parada. Tocas…","You want to get off at the next stop. You press…"], o:[["el timbre.","the bell."],["el billete.","the ticket."],["la tarjeta.","the card."]]}
+   {q:["Quieres bajar en la próxima parada. Tocas…","You want to get off at the next stop. You press…"], o:[["el timbre.","the bell."],["el billete.","the ticket."],["la tarjeta.","the card."]]},
+   {q:["Escucha y toca","Listen and tap"], say:"la bicicleta", po:[["🚲","la bicicleta","the bike"],["🛵","la moto","the motorbike"],["🚕","el taxi","the taxi"]]},
+   {q:["¿Qué palabra es?","Which word is it?"], pic:"⛴️", o:[["el barco","the boat"],["el avión","the plane"],["el coche","the car"]]}
   ],
   practice:[["En pareja: uno pregunta adónde va la guagua y el otro contesta.","In pairs: one asks where the bus goes and the other answers."],["Busca en el móvil qué guagua va de tu casa a clase.","Find on your phone which bus goes from your home to class."]],
   trace:[["🚏","la parada"],["🎫","el billete"],["🚌","la guagua"]]
@@ -565,7 +575,9 @@ const ES_UNITS = [
      ["Vecino","Sigue todo recto y gira la segunda a la derecha.","Go straight on and take the second right."],
      ["Grace","¿Todo recto y la segunda a la derecha?","Straight on and the second right?"],
      ["Vecino","Sí. Está al lado del banco.","Yes. It's next to the bank."]]},
-   {h:["El camino","The way"], pics:[["⬆️","todo recto","straight on"],["➡️","a la derecha","on the right"],["⬅️","a la izquierda","on the left"]]},
+   {h:["El camino","The way"], pics:[["⬆️","todo recto","straight on"],["➡️","a la derecha","on the right"],["⬅️","a la izquierda","on the left"]], words:[["cerca","near"],["lejos","far"]]},
+   {h:["Más palabras: el barrio","More words: the neighbourhood"], pics:[["🏘️","el barrio","the neighbourhood"],["🌳","el parque","the park"],["⛲","la plaza","the square"],["🥖🏪","la panadería","the bakery"],["👮","la policía","the police"]],
+     lines:[["Mi barrio tiene un parque y una plaza.","My neighbourhood has a park and a square."],["La panadería está cerca de mi casa.","The bakery is near my house."]]},
    {h:["Así se dice","How to say it"], p:["<b>Hay</b> + algo que no conoces: hay una farmacia. <b>Está</b> + dónde: la farmacia está al lado del banco.","<b>Hay</b> + something you don't know: there is a pharmacy. <b>Está</b> + where: the pharmacy is next to the bank."], lines:[["¿Hay un supermercado por aquí?","Is there a supermarket around here?"],["¿Dónde está el centro de salud?","Where is the health centre?"],["Está enfrente del colegio.","It's opposite the school."],["Está cerca. Está lejos.","It's near. It's far."]]}
   ],
   quiz:[
@@ -576,7 +588,9 @@ const ES_UNITS = [
    {q:["Lee el cartel: «Centro de salud ➡️ 200 m». ¿Hacia dónde vas?","Read the sign: «Health centre ➡️ 200 m». Which way do you go?"], o:[["A la derecha.","To the right."],["A la izquierda.","To the left."],["Hacia atrás.","Backwards."]]},
    {q:["___ un banco en mi calle.","___ a bank in my street."], o:[["Hay","There is"],["Está","It is"],["Es","It's"]]},
    {q:["El supermercado ___ enfrente del colegio.","The supermarket ___ opposite the school."], o:[["está","is"],["hay","there is"],["es","is (ser)"]]},
-   {q:["Completa: «Sigue ___ recto».","Complete: «Sigue ___ recto»."], o:[["todo"],["toda"],["todos"]]}
+   {q:["Completa: «Sigue ___ recto».","Complete: «Sigue ___ recto»."], o:[["todo"],["toda"],["todos"]]},
+   {q:["Escucha y toca","Listen and tap"], say:"la panadería", po:[["🥖🏪","la panadería","the bakery"],["🌳","el parque","the park"],["👮","la policía","the police"]]},
+   {q:["La farmacia está a dos minutos andando. Está muy…","The pharmacy is two minutes' walk away. It's very…"], o:[["cerca","near"],["lejos","far"],["enfrente","opposite"]]}
   ],
   practice:[["En pareja: explica cómo ir de la escuela a la parada de guagua.","In pairs: explain how to go from the school to the bus stop."],["Dibuja tu calle y escribe qué hay: una farmacia, un bar…","Draw your street and write what there is: a pharmacy, a bar…"]],
   trace:[["💊","la farmacia"],["➡️","a la derecha"],["⬅️","a la izquierda"]]
@@ -585,6 +599,9 @@ const ES_UNITS = [
   goal:["Comprar comida: pedir, preguntar el precio y pagar.","Buy food: ask for things, ask the price and pay."],
   learn:[
    {h:["La compra","The shopping"], pics:[["🍅","tomates","tomatoes"],["🥔","papas","potatoes"],["🍌","plátanos","bananas"],["🥚","huevos","eggs"],["🐟","pescado","fish"],["🍗","pollo","chicken"]], tip:["En Canarias se dice <b>papas</b>, no patatas.","In the Canary Islands people say <b>papas</b>, not patatas."]},
+   {h:["Más palabras: la compra","More words: the shopping"], pics:[["🥩","carne","meat"],["🧀","queso","cheese"],["🧅","cebollas","onions"],["🍎","manzanas","apples"],["🍊","naranjas","oranges"],["🛍️","la bolsa","the bag"],["🏷️💶","el precio","the price"]],
+     words:[["lentejas","lentils"],["la caja","the checkout"]],
+     lines:[["Quiero medio kilo de queso y una bolsa, por favor.","I'd like half a kilo of cheese and a bag, please."],["¿Dónde está la caja?","Where is the checkout?"]]},
    {h:["Diálogo: en el mercado","Dialogue: at the market"], dlg:[
      ["Vendedora","Buenos días. ¿Qué te pongo?","Good morning. What can I get you?"],
      ["Ibrahim","Me pones un kilo de tomates, por favor.","A kilo of tomatoes, please."],
@@ -604,7 +621,9 @@ const ES_UNITS = [
    {q:["Lee: «Oferta: pollo, 5 € el kilo. Plátanos, 2 € el kilo». ¿Cuánto cuesta un kilo de plátanos?","Read: «Offer: chicken, €5 a kilo. Bananas, €2 a kilo». How much is a kilo of bananas?"], o:[["Dos euros.","Two euros."],["Cinco euros.","Five euros."],["Siete euros.","Seven euros."]]},
    {q:["—¿Qué te pongo? —___ un kilo de tomates.","—What can I get you? —___ a kilo of tomatoes."], o:[["Quiero","I'd like"],["Tengo","I have"],["Soy","I am"]]},
    {q:["Una docena son…","A dozen is…"], o:[["doce.","twelve."],["diez.","ten."],["dos.","two."]]},
-   {q:["Para pagar, preguntas…","To pay, you ask…"], o:[["¿Cuánto es?","How much is it?"],["¿Qué hora es?","What time is it?"],["¿Dónde está?","Where is it?"]]}
+   {q:["Para pagar, preguntas…","To pay, you ask…"], o:[["¿Cuánto es?","How much is it?"],["¿Qué hora es?","What time is it?"],["¿Dónde está?","Where is it?"]]},
+   {q:["Escucha y toca","Listen and tap"], say:"cebollas", po:[["🧅","cebollas","onions"],["🍎","manzanas","apples"],["🧀","queso","cheese"]]},
+   {q:["¿Qué palabra es?","Which word is it?"], pic:"🥩", o:[["carne","meat"],["pescado","fish"],["pollo","chicken"]]}
   ],
   practice:[["En pareja: uno vende y el otro compra tres cosas. Después, cambia de papel.","In pairs: one sells and the other buys three things. Then swap roles."],["Escribe tu lista de la compra con cantidades: un kilo de…, una docena de…","Write your shopping list with amounts: a kilo of…, a dozen…"]],
   trace:[["🍅","un kilo"],["🥚","una docena"],["💶","¿Cuánto es?"]]
@@ -613,6 +632,9 @@ const ES_UNITS = [
   goal:["Pedir cita y explicar al médico qué te pasa.","Make an appointment and tell the doctor what's wrong."],
   learn:[
    {h:["¿Qué te pasa?","What's wrong?"], pics:[["🤒","tengo fiebre","I have a temperature"],["🤕","me duele la cabeza","I have a headache"],["🤧","estoy resfriado","I have a cold"],["😷","tengo tos","I have a cough"],["🤢","tengo náuseas","I feel sick"],["🩺","el médico","the doctor"]]},
+   {h:["Más palabras: el cuerpo y la consulta","More words: the body and the doctor's"], pics:[["👄","la boca","the mouth"],["❤️","el corazón","the heart"],["🥱","estoy cansado","I'm tired"],["👩‍⚕️","la enfermera","the nurse"],["💳🏥","la tarjeta sanitaria","the health card"],["🩸🧪","el análisis de sangre","the blood test"]],
+     words:[["la garganta","the throat"],["la espalda","the back"],["el estómago","the stomach"]],
+     lines:[["Me duele la espalda desde hace una semana.","My back has hurt for a week."],["La enfermera me hace un análisis de sangre.","The nurse does a blood test on me."]]},
    {h:["Diálogo: en la consulta","Dialogue: at the doctor's"], dlg:[
      ["Médico","Hola, Rosa. ¿Qué te pasa?","Hello, Rosa. What's wrong?"],
      ["Rosa","Me duele mucho la garganta.","My throat hurts a lot."],
@@ -632,7 +654,9 @@ const ES_UNITS = [
    {q:["Lee el SMS: «Cita: Dr. Ejemplo, martes 14, a las 10:30, consulta 3». ¿Qué día es la cita?","Read the text message: «Appointment: Dr Ejemplo, Tuesday 14th, 10:30, room 3». What day is the appointment?"], o:[["El martes.","On Tuesday."],["El jueves.","On Thursday."],["El lunes.","On Monday."]]},
    {q:["Me ___ la espalda.","My back ___."], o:[["duele","hurts"],["tengo","I have"],["estoy","I am"]]},
    {q:["___ fiebre y tos.","I ___ a temperature and a cough."], o:[["Tengo","have"],["Me duele","hurts"],["Estoy","am"]]},
-   {q:["No entiendes al médico. Dices…","You don't understand the doctor. You say…"], o:[["¿Me lo puedes repetir, por favor?","Can you repeat it, please?"],["Hasta mañana.","See you tomorrow."],["Me llamo Rosa.","My name is Rosa."]]}
+   {q:["No entiendes al médico. Dices…","You don't understand the doctor. You say…"], o:[["¿Me lo puedes repetir, por favor?","Can you repeat it, please?"],["Hasta mañana.","See you tomorrow."],["Me llamo Rosa.","My name is Rosa."]]},
+   {q:["Escucha y toca","Listen and tap"], say:"la enfermera", po:[["👩‍⚕️","la enfermera","the nurse"],["🩺","el médico","the doctor"],["💳🏥","la tarjeta sanitaria","the health card"]]},
+   {q:["¿Qué palabra es?","Which word is it?"], pic:"👄", o:[["la boca","the mouth"],["la espalda","the back"],["la garganta","the throat"]]}
   ],
   practice:[["En pareja: uno es el médico y el otro explica qué le pasa.","In pairs: one is the doctor and the other explains what's wrong."],["Practica una llamada: pide cita para el jueves por la mañana.","Practise a phone call: make an appointment for Thursday morning."]],
   trace:[["🤒","tengo fiebre"],["🤕","me duele"],["📅","pedir cita"]]
