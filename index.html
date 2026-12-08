@@ -565,7 +565,7 @@ const COURSES = {
  lo: {t:["LibreOffice","LibreOffice"], ic:"📝", blocks:["W","K"], word:["Unidad","Unit"], pernum:true,
       d:["El documento de texto (Writer) y la hoja de cálculo (Calc): cartas, currículum, tablas, sumas, gráficos y un presupuesto.","Text documents (Writer) and spreadsheets (Calc): letters, CV, tables, sums, charts and a budget."]},
  esp:{t:["Español interactivo","Interactive Spanish"], ic:"🗣️", blocks:["L","H","A1","A2","D2","CC","CS"], word:["Lección","Lesson"], pernum:true,
-      d:["Desde cero hasta el A2: las letras, las primeras palabras y situaciones reales del día a día. Con dibujos, diálogos y audio.","From scratch to A2: letters, first words and real everyday situations. With pictures, dialogues and audio."]}
+      d:["Desde cero hasta el CCSE: las letras, las primeras palabras, situaciones reales del día a día y la preparación del DELE A2 y del CCSE. Con dibujos, diálogos y audio.","From scratch to the CCSE: letters, first words, real everyday situations and preparation for the DELE A2 and the CCSE. With pictures, dialogues and audio."]}
 };
 const CKEYS = Object.keys(COURSES);
 
@@ -1141,7 +1141,7 @@ function renderHome(){
     <p class="eyebrow">Educación de personas adultas · EIPA</p>
     <h1>Aula Digital EIPA</h1>
     <p class="en" style="font-size:1.1rem">Digital Classroom</p>
-    <p class="lead">${bi(["Tres cursos de informática y uno de español. Los de informática van uno detrás de otro: primero el ordenador y el móvil, después la inteligencia artificial y por último los programas de oficina. El de español es para quien empieza con el idioma. Con un solo código guarda su progreso en todos.","Three computing courses and one Spanish course. The computing courses go one after another: first the computer and the phone, then artificial intelligence and finally office programs. The Spanish course is for those starting with the language. One code saves your progress in all of them."])}</p>
+    <p class="lead">${bi(["Tres cursos de informática y uno de español. Los de informática van uno detrás de otro: primero el ordenador y el móvil, después la inteligencia artificial y por último los programas de oficina. El de español va desde cero hasta el CCSE. Con un solo código guarda su progreso en todos.","Three computing courses and one Spanish course. The computing courses go one after another: first the computer and the phone, then artificial intelligence and finally office programs. The Spanish course goes from scratch to the CCSE. One code saves your progress in all of them."])}</p>
   </div><figure class="fig" aria-hidden="true">${SVG.pc}</figure></div>
   <div class="courses">`;
   CKEYS.forEach((c,i)=>{ const C = COURSES[c], L = unitsOf(c), d = courseDone(c), sc = L.filter(u=>S.scores[u.id]);
@@ -1232,9 +1232,9 @@ function sortHTML(u){
 }
 // Números del banco del manual CCSE agrupados: [1001,1002,1003,1015] → "1001-1003, 1015"
 function rangos(nums){ const a = [...nums].sort((x,y)=>x-y), out = []; for (let i = 0; i < a.length; i++) { let j = i; while (j+1 < a.length && a[j+1] === a[j]+1) j++; out.push(j > i ? a[i] + "-" + a[j] : "" + a[i]); i = j; } return out.join(", "); }
-// Lecciones CCSE: línea final que manda a sus preguntas del manual oficial
-function ccseManualHTML(u){ if (!u.banco || !u.banco.length) return ""; const t = Math.floor(u.banco[0]/1000), r = rangos(u.banco);
-  return `<p class="ccse-manual">📘 ${bi([`Practica en el manual oficial las preguntas ${r} (páginas ${CCSE_FMT.pag[t]}).`, `Practise the questions ${r} in the official manual (pages ${CCSE_FMT.pag[t]}).`])} <a href="${CCSE_FMT.url}" target="_blank" rel="noopener">cervantes.org</a></p>`; }
+// Lecciones CCSE: línea final con las páginas y el enlace del manual (los números ya están en la tarea de clase)
+function ccseManualHTML(u){ if (!u.banco || !u.banco.length) return ""; const t = Math.floor(u.banco[0]/1000);
+  return `<p class="ccse-manual">📘 ${bi([`Practica estas preguntas en el manual oficial (páginas ${CCSE_FMT.pag[t]}).`, `Practise these questions in the official manual (pages ${CCSE_FMT.pag[t]}).`])} <a href="${CCSE_FMT.url}" target="_blank" rel="noopener">cervantes.org</a></p>`; }
 function renderUnit(u){
   if (u.exam) return renderExam(u);
   const L = unitsOf(u.c), idx = L.indexOf(u), C = COURSES[u.c], lab = unitLabel(u);
@@ -1793,7 +1793,7 @@ function guideTable(c){
 function renderGuia(){
   return `<div class="prose">
   <h2>Guía docente · Aula Digital EIPA</h2>
-  <p>El Aula Digital reúne tres cursos de informática en orden: <b>1. Informática básica</b> (16 unidades), <b>2. La IA y Yo</b> (3 niveles de 12 sesiones) y <b>3. LibreOffice</b> (12 unidades de Writer y 12 de Calc). Además, <b>4. Español interactivo</b> (16 lecciones de leer y escribir, 8 de hablar y entender y 12 situaciones del nivel A1) es para el alumnado que empieza con el idioma. Todos funcionan igual: explicación con botón «Escuchar», ejercicios con nota sobre 10 (cuenta el primer intento), tareas reales para marcar y ficha imprimible con solucionario en página aparte. Todos los textos llevan subtítulos en inglés.</p>
+  <p>El Aula Digital reúne tres cursos de informática en orden: <b>1. Informática básica</b> (16 unidades), <b>2. La IA y Yo</b> (3 niveles de 12 sesiones) y <b>3. LibreOffice</b> (12 unidades de Writer y 12 de Calc). Además, <b>4. Español interactivo</b> va desde cero hasta el CCSE: empieza por las letras y sigue con el A1, el A2 (con simulacros del DELE A2) y la preparación del CCSE. Todos funcionan igual: explicación con botón «Escuchar», ejercicios con nota sobre 10 (cuenta el primer intento), tareas reales para marcar y ficha imprimible con solucionario en página aparte. Todos los textos llevan subtítulos en inglés.</p>
   <p><b>Códigos de clase y panel.</b> Con un solo código, cada alumno guarda su progreso de los tres cursos. En el <a href="panel.html" target="_blank" rel="noopener">panel docente</a> ve las notas de cada curso en su pestaña y, en La IA y Yo, asigna el nivel de cada persona.</p>
   <p><b>Registro.</b> Informática y LibreOffice tratan de usted; La IA y Yo y Español interactivo tutean.</p>
   <ul class="toc"><li><a href="#g-inf">1. Informática básica</a></li><li><a href="#g-ia">2. La IA y Yo</a></li><li><a href="#g-lo">3. LibreOffice</a></li><li><a href="#g-esp">4. Español interactivo</a></li></ul>
@@ -1913,7 +1913,7 @@ function route(){
    Cada subtítulo inglés (.en, .en-inline, .svg-en, .tr-en) se cambia por su traducción; el original queda en data-en0. */
 const TR_SEL = ".en, .en-inline, .svg-en, .tr-en";
 const TR_PAT = [
-  [/^Practise the questions (.+) in the official manual \(pages (.+)\)\.$/, m=>`Entraîne-toi aux questions ${m[1]} dans le manuel officiel (pages ${m[2]}).`],
+  [/^Practise these questions in the official manual \(pages (.+)\)\.$/, m=>`Entraîne-toi à ces questions dans le manuel officiel (pages ${m[1]}).`],
   [/^Mock exam (\d+)$/, m=>`Examen blanc ${m[1]}`],
   [/^Mock exam (\d+) · (Reading|Listening)$/, m=>`Examen blanc ${m[1]} · ${m[2]==="Reading" ? "Lecture" : "Écoute"}`],
   [/^Right answers: (\d+) of (\d+)\.$/, m=>`Bonnes réponses : ${m[1]} sur ${m[2]}.`],

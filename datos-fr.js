@@ -17,7 +17,7 @@ const FR = {
 "Do you have a class code? Sign in to save your marks and continue on any device.": "Vous avez un code de classe ? Connectez-vous pour enregistrer vos notes et continuer sur n'importe quel appareil.",
 "Sign in": "Se connecter",
 "Digital Classroom": "Classe numérique",
-"Three computing courses and one Spanish course. The computing courses go one after another: first the computer and the phone, then artificial intelligence and finally office programs. The Spanish course is for those starting with the language. One code saves your progress in all of them.": "Trois cours d'informatique et un cours d'espagnol. Les cours d'informatique se suivent : d'abord l'ordinateur et le téléphone, puis l'intelligence artificielle et enfin les logiciels de bureau. Le cours d'espagnol est pour ceux qui commencent la langue. Un seul code enregistre votre progression dans tous les cours.",
+"Three computing courses and one Spanish course. The computing courses go one after another: first the computer and the phone, then artificial intelligence and finally office programs. The Spanish course goes from scratch to the CCSE. One code saves your progress in all of them.": "Trois cours d'informatique et un cours d'espagnol. Les cours d'informatique se suivent : d'abord l'ordinateur et le téléphone, puis l'intelligence artificielle et enfin les logiciels de bureau. Le cours d'espagnol va de zéro jusqu'au CCSE. Un seul code enregistre votre progression dans tous les cours.",
 "Screen": "Écran",
 "Tower": "Tour",
 "Keyboard": "Clavier",
@@ -4843,7 +4843,7 @@ const FR = {
 "did you come": "es-tu venu",
 "do you come": "viens-tu",
 "Last year ___ a cooking course.": "L'année dernière, ___ une formation de cuisine.",
-"From scratch to A2: letters, first words and real everyday situations. With pictures, dialogues and audio.": "Depuis zéro jusqu'au A2 : les lettres, les premiers mots et des situations réelles de tous les jours. Avec des images, des dialogues et du son.",
+"From scratch to the CCSE: letters, first words, real everyday situations and preparation for the DELE A2 and the CCSE. With pictures, dialogues and audio.": "Depuis zéro jusqu'au CCSE : les lettres, les premiers mots, des situations réelles de tous les jours et la préparation du DELE A2 et du CCSE. Avec des images, des dialogues et du son.",
 /* Español interactivo · Simulacros DELE A2 */
 "Do the Reading test as in the DELE A2 exam.": "Faire l'épreuve de lecture comme à l'examen DELE A2.",
 "Do the Listening test as in the DELE A2 exam.": "Faire l'épreuve d'écoute comme à l'examen DELE A2.",

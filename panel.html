@@ -159,6 +159,10 @@ const fmt = n => n == null ? "" : (Math.round(n*10)/10).toLocaleString("es-ES");
 // Casilla de una lección: la mejor nota; en los simulacros del DELE, los puntos sobre 25 (nota × 2,5)
 const cellVal = (k, n) => fmt(k.dele || k.ccse ? n*2.5 : n);
 const gcls = n => n >= 7 ? "hi" : n >= 5 ? "md" : "lo";
+// Simulacros CCSE: verde = Apto (15 aciertos o más); amarillo = cerca (12-14); rojo, el resto
+const aciertos = n => Math.round(n*2.5);
+const esApto = n => aciertos(n) >= CCSE_FMT.apto;
+const ccls = (k, n) => !k.ccse ? gcls(n) : esApto(n) ? "hi" : aciertos(n) >= CCSE_FMT.apto - 3 ? "md" : "lo";
 
 let groups = [], cur = null, students = [], unsubG = null, unsubS = null;
 
@@ -229,7 +233,7 @@ function renderMain(){
   const lv = c==="ia" || c==="esp"; // cursos con nivel por alumno
   const headOf = cols => cols.map(k=>`<th class="u" title="${esc(k.t)}">${k.lab}</th>`).join("");
   const row = i=>{ const s = students[i], x = st[i], sc = s.scores || {}, cols = colsFor(s, c);
-    const cells = cols.map(k=>{ const v = sc[k.id]; return `<td class="u">${v ? `<span class="g ${gcls(v.best)}" title="${esc(k.t)}: mejor ${cellVal(k, v.best)}${k.dele ? " / 25 puntos DELE" : k.ccse ? " / 25 aciertos" : ""} · última ${cellVal(k, v.nota)}">${cellVal(k, v.best)}</span>` : `<span class="muted" title="${esc(k.t)}">·</span>`}</td>`; }).join("");
+    const cells = cols.map(k=>{ const v = sc[k.id]; return `<td class="u">${v ? `<span class="g ${ccls(k, v.best)}" title="${esc(k.t)}: mejor ${cellVal(k, v.best)}${k.dele ? " / 25 puntos DELE" : k.ccse ? " / 25 aciertos" + (esApto(v.best) ? " · Apto" : " · No apto todavía") : ""} · última ${cellVal(k, v.nota)}">${cellVal(k, v.best)}</span>` : `<span class="muted" title="${esc(k.t)}">·</span>`}</td>`; }).join("");
     const lvl = c==="esp" ? `<td><select class="lvl" data-lvl="${s.code}" data-campo="nivelEsp" title="Nivel de Español">${[["","Sin asignar (Inicial)"], ...NIVELES.esp.lista.map(l=>[l.k, l.t[0]])].map(([v,t])=>`<option value="${v}" ${(nivelValido("esp", s.nivelEsp) || "")===v?"selected":""}>${t}</option>`).join("")}</select></td>`
       : c==="ia" ? `<td><select class="lvl" data-lvl="${s.code}" data-campo="nivelIA" title="Nivel de La IA y Yo">${[0,1,2,3].map(l=>`<option value="${l}" ${(s.nivelIA||0)===l?"selected":""}>${l ? "Nivel "+l : "Sin asignar (N"+iaLevel(s)+")"}</option>`).join("")}</select></td>` : "";
     return `<tr><td class="code">${s.code}</td><td><input class="apodo" data-apodo="${s.code}" value="${esc(s.apodo)}" placeholder="iniciales" maxlength="20"></td>${lvl}<td>${x.n}/${x.total}</td><td>${x.media!=null ? `<span class="g ${gcls(x.media)}">${fmt(x.media)}</span>` : "—"}</td>${cells}${lv ? `<td class="small muted">${x.otros || "—"}</td>` : ""}<td class="small muted">${x.last}</td><td><button class="del" data-del="${s.code}" title="Borrar este código">✕</button></td></tr>`; };
@@ -251,7 +255,7 @@ function renderMain(){
     <div class="tabs" role="tablist">${tabs}</div>
     <div class="stats"><div class="stat"><b>${students.length}</b>alumnos</div><div class="stat"><b>${st.filter(x=>x.n>0).length}</b>han hecho algún cuestionario de ${CNAME[c]}</div><div class="stat"><b>${avg!=null?fmt(avg):"—"}</b>nota media en ${CNAME[c]}</div></div>
     ${students.length ? `${tables}
-    <p class="small muted" style="margin-top:8px">${c==="ia" ? "Elija el nivel de cada alumno: el curso le abrirá ese nivel. Las columnas S1–S12 son las sesiones de su nivel; «Otros niveles» cuenta las sesiones con nota en los demás. " : c==="lo" ? "W1–W12 son las unidades de Writer y C1–C12 las de Calc. " : c==="esp" ? "Elija el nivel de cada alumno: el curso le abrirá ese nivel y aquí pasará a la tabla de ese nivel. Inicial: L1–L16 (leer y escribir) y H1–H8 (hablar y entender). A1: A1·1–A1·12. A2: A2·1–A2·12 y los simulacros del DELE (S1 L = Leer, S1 E = Escuchar), que muestran los puntos sobre 25. CCSE: CC·1–CC·12 (lecciones) y los simulacros S1–S3, que muestran los aciertos sobre 25. «Cuestionarios» y «Media» cuentan su nivel; «Otros niveles», las lecciones con nota en los demás. " : ""}Cada casilla muestra la mejor nota. Pase el ratón por encima para ver el título y la última nota. Se actualiza sola mientras el alumnado trabaja.</p>` : `<p class="muted">Este grupo aún no tiene códigos. Escriba cuántos alumnos tiene y pulse «Crear códigos».</p>`}
+    <p class="small muted" style="margin-top:8px">${c==="ia" ? "Elija el nivel de cada alumno: el curso le abrirá ese nivel. Las columnas S1–S12 son las sesiones de su nivel; «Otros niveles» cuenta las sesiones con nota en los demás. " : c==="lo" ? "W1–W12 son las unidades de Writer y C1–C12 las de Calc. " : c==="esp" ? "Elija el nivel de cada alumno: el curso le abrirá ese nivel y aquí pasará a la tabla de ese nivel. Inicial: L1–L16 (leer y escribir) y H1–H8 (hablar y entender). A1: A1·1–A1·12. A2: A2·1–A2·12 y los simulacros del DELE (S1 L = Leer, S1 E = Escuchar), que muestran los puntos sobre 25. CCSE: CC·1–CC·12 (lecciones) y los simulacros S1–S3, que muestran los aciertos sobre 25: verde = Apto (15 aciertos o más), amarillo = cerca (12-14), rojo = menos de 12. «Cuestionarios» y «Media» cuentan su nivel; «Otros niveles», las lecciones con nota en los demás. " : ""}Cada casilla muestra la mejor nota. Pase el ratón por encima para ver el título y la última nota. Se actualiza sola mientras el alumnado trabaja.</p>` : `<p class="muted">Este grupo aún no tiene códigos. Escriba cuántos alumnos tiene y pulse «Crear códigos».</p>`}
     <p class="msg" id="main-msg" hidden></p>`;
 }
 $("#main").addEventListener("submit", async e=>{
