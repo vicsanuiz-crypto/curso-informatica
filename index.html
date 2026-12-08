@@ -281,12 +281,20 @@ body.dev-android .dev-only.android, body.dev-iphone .dev-only.iphone{display:blo
 @font-face{font-family:"Twemoji Country Flags";unicode-range:U+1F1E6-1F1FF,U+1F3F4,U+E0062-E0063,U+E0065,U+E0067,U+E006C,U+E006E,U+E0073-E0074,U+E0077,U+E007F;src:url("https://cdn.jsdelivr.net/npm/country-flag-emoji-polyfill@0.1.8/dist/TwemojiCountryFlags.woff2") format("woff2");font-display:swap}
 body.esp-on{--font-body:"Twemoji Country Flags","Andika","Atkinson Hyperlegible","Segoe UI",Verdana,sans-serif}
 body.esp-on main{font-size:1.06rem}
-.pics{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px;margin-top:10px}
+.pics{display:grid;grid-template-columns:repeat(auto-fill,minmax(7.5rem,1fr));gap:10px;margin-top:10px}
 .pic{display:flex;flex-direction:column;align-items:center;gap:2px;border:2px solid var(--line);background:var(--surface);border-radius:12px;padding:10px 6px;text-align:center;cursor:pointer;color:var(--ink)}
 .pic:hover,.tile:hover,.say-btn:hover{border-color:var(--accent)}
 .pic .em,.opt-pic .em{font-size:3rem;line-height:1.15}
 .pic .es{font-weight:700;font-size:1.15rem}
 .pic .en,.opt-pic .en{font-size:.82rem;margin-top:0}
+.pic .es,.pic .en{overflow-wrap:anywhere}
+.pic.word{justify-content:center;min-height:7rem}
+.pic .em.n2,.pic .em.n3{display:flex;align-items:center;justify-content:center;min-height:3.45rem;white-space:nowrap}
+.pic,.opt-pic{container-type:inline-size}
+.pic .em.n2{font-size:2.3rem;font-size:min(2.3rem,38cqi)}.pic .em.n3{font-size:1.8rem;font-size:min(2rem,26cqi)}
+.opt-pic .em.n2,.opt-pic .em.n3{white-space:nowrap}
+.opt-pic .em.n2{font-size:1.9rem;font-size:min(2.1rem,38cqi)}.opt-pic .em.n3{font-size:1.5rem;font-size:min(1.8rem,26cqi)}
+.q-pic.n2,.q-pic.n3{font-size:2.8rem;white-space:nowrap}
 .tiles{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
 .tile{min-width:3.2em;border:2px solid var(--accent);background:var(--surface);color:var(--accent);border-radius:12px;padding:6px 14px;font-size:2rem;font-weight:700;line-height:1.2;cursor:pointer}
 .lines{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:8px}
@@ -303,7 +311,7 @@ body.esp-on main{font-size:1.06rem}
 .say-btn.big{font-size:1.1rem;padding:8px 16px;font-weight:700}
 .q-media{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:8px}
 .q-pic{font-size:3.6rem;line-height:1}
-.opts.opts-pic{grid-template-columns:repeat(auto-fill,minmax(120px,1fr))}
+.opts.opts-pic{grid-template-columns:repeat(auto-fill,minmax(7.5rem,1fr))}
 .opt.opt-pic{display:flex;flex-direction:column;align-items:center;text-align:center;gap:2px;padding:10px 6px}
 .opt-pic .em{font-size:2.5rem}
 .opt-pic .es{font-weight:700}
@@ -1210,13 +1218,19 @@ function renderCourse(c){
 }
 
 /* ---------- Unidad ---------- */
+// Dibujo combinado (👰💔🤵): 2 o 3 emojis distintos se ven más pequeños para caber en el móvil.
+// El mismo emoji repetido (💶💶) es para contar y se queda como está.
+const SEG_EM = typeof Intl !== "undefined" && Intl.Segmenter ? new Intl.Segmenter("es", {granularity:"grapheme"}) : null;
+function emCls(s){ if (!SEG_EM || !s) return ""; const g = [...SEG_EM.segment(String(s).replace(/\s+/g, ""))].map(x=>x.segment);
+  return g.length > 1 && new Set(g).size > 1 ? " n" + Math.min(g.length, 3) : ""; }
 function learnCard(l){
   let body = "";
   if (l.p) body += `<p>${bi(l.p)}</p>`;
   if (l.list) body += `<ul class="terms">${l.list.map(x=>`<li><span class="es"><b>${x[0]}</b> ${x[1]}</span>${x[3]?`<span class="en" lang="en"><b>${x[2]}</b> ${x[3]}</span>`:""}</li>`).join("")}</ul>`;
   if (l.steps) body += `<ol class="howto-steps">${l.steps.map(s=>`<li>${bi(s)}</li>`).join("")}</ol>`;
   if (l.android) body += `<div class="dev-only android"><span class="devtag">Android</span><p>${bi(l.android)}</p></div><div class="dev-only iphone"><span class="devtag">iPhone</span><p>${bi(l.iphone)}</p></div>`;
-  if (l.pics) body += `<div class="pics">${l.pics.map(p=>`<button class="pic" data-say="${escA(p[1])}"><span class="em" aria-hidden="true">${p[0]}</span>${bi([p[1],p[2]])}</button>`).join("")}</div>`;
+  if (l.pics) body += `<div class="pics">${l.pics.map(p=>`<button class="pic" data-say="${escA(p[1])}"><span class="em${emCls(p[0])}" aria-hidden="true">${p[0]}</span>${bi([p[1],p[2]])}</button>`).join("")}</div>`;
+  if (l.words) body += `<div class="pics">${l.words.map(w=>`<button class="pic word" data-say="${escA(w[0])}">${bi([w[0],w[1]])}</button>`).join("")}</div>`;
   if (l.tiles) body += `<div class="tiles">${l.tiles.map(t=>`<button class="tile" data-say="${escA(t)}">${t}</button>`).join("")}</div>`;
   if (l.dlg){ const who = [...new Set(l.dlg.map(t=>t[0]))];
     body += `<div class="dlg">${l.dlg.map(t=>{ const sp = who.indexOf(t[0]) === 1 ? 1 : 0;
@@ -1232,10 +1246,10 @@ function quizHTML(u){
     const head = q.kind==="case"
       ? `<p class="kind">Supuesto práctico <span class="en-inline">Case</span></p><p class="case-box">${bi(q.q)}</p><p><b>${++n}.</b> ${bi(q.ask)}</p>`
       : `<p><b>${++n}.</b> ${bi(q.q)}</p>${q.txt ? `<p class="q-txt">${q.txt}</p>` : ""}`;
-    const media = q.pic || q.say ? `<div class="q-media">${q.pic ? `<span class="q-pic" aria-hidden="true">${q.pic}</span>` : ""}${q.say ? `<button class="say-btn big" data-say="${escA(q.say)}">🔊 Escucha <span class="en-inline">Listen</span></button>` : ""}</div>` : "";
+    const media = q.pic || q.say ? `<div class="q-media">${q.pic ? `<span class="q-pic${emCls(q.pic)}" aria-hidden="true">${q.pic}</span>` : ""}${q.say ? `<button class="say-btn big" data-say="${escA(q.say)}">🔊 Escucha <span class="en-inline">Listen</span></button>` : ""}</div>` : "";
     const short = esp && !isPic && opts.every(([o])=>o[0].length<=4);
     const btns = opts.map(([o,oi])=> isPic
-      ? `<button class="opt opt-pic" data-ok="${oi===0}" data-say="${escA(o[1])}"><span class="em" aria-hidden="true">${o[0]}</span>${bi([o[1],o[2]])}</button>`
+      ? `<button class="opt opt-pic" data-ok="${oi===0}" data-say="${escA(o[1])}"><span class="em${emCls(o[0])}" aria-hidden="true">${o[0]}</span>${bi([o[1],o[2]])}</button>`
       : `<button class="opt" data-ok="${oi===0}"${esp ? ` data-say="${escA(o[0])}"` : ""}>${bi(o)}</button>`).join("");
     return `<div class="q ${q.kind==="case"?"q-case":""}" data-u="${u.id}" data-q="${qi}">${head}${media}<div class="opts${isPic ? " opts-pic" : short ? " opts-short" : ""}">${btns}</div><p class="fb" hidden></p></div>`; }).join("");
 }

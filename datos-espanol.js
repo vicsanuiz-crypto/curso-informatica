@@ -465,6 +465,9 @@ const ES_UNITS = [
   goal:["Dar tus datos en una oficina: nombre, apellido, dirección y teléfono.","Give your details at an office: name, surname, address and phone number."],
   learn:[
    {h:["Palabras de la oficina","Office words"], pics:[["📄","el formulario","the form"],["🏠","la dirección","the address"],["📞","el teléfono","the phone number"],["📧","el correo electrónico","the email"],["✍️","la firma","the signature"],["📅","la cita","the appointment"]]},
+   {h:["Más palabras: tus datos","More words: your details"], pics:[["🪪","el NIE","the NIE (foreigner ID number)"],["🗺️","el país","the country"],["🇸🇳🇪🇸","la nacionalidad","nationality"],["🎂🔢","la edad","age"],["👶📅","la fecha de nacimiento","the date of birth"],["✉️🔢","el código postal","the postcode"],["💍","casado","married"],["👰💔🤵","divorciado","divorced"]],
+     words:[["el apellido","the surname"],["soltero","single"]],
+     lines:[["Soy soltero. No estoy casado.","I'm single. I'm not married."],["¿Cuál es tu fecha de nacimiento?","What is your date of birth?"]]},
    {h:["Diálogo: en el ayuntamiento","Dialogue: at the town hall"], dlg:[
      ["Funcionaria","Buenos días. ¿Qué necesitas?","Good morning. What do you need?"],
      ["Kofi","Hola. Quiero empadronarme.","Hello. I want to register on the town census."],
@@ -485,7 +488,9 @@ const ES_UNITS = [
    {q:["Lee: «Ayuntamiento. Cita previa: de lunes a viernes, de 9:00 a 14:00». ¿Cuándo hay cita?","Read: «Town hall. Appointments: Monday to Friday, 9:00 to 14:00». When are there appointments?"], o:[["Por la mañana, de lunes a viernes.","In the morning, Monday to Friday."],["Los sábados.","On Saturdays."],["Por la noche.","At night."]]},
    {q:["—¿Cómo se escribe tu apellido? —…","—How do you spell your surname? —…"], o:[["Ge, a, ere, ce, i, a.","G, A, R, C, I, A."],["Tengo treinta años.","I am thirty years old."],["Vivo en Telde.","I live in Telde."]]},
    {q:["Yo ___ treinta y dos años.","I ___ thirty-two years old."], o:[["tengo","have"],["soy","am"],["vivo","live"]]},
-   {q:["Yo ___ de Senegal.","I ___ from Senegal."], o:[["soy","am"],["tengo","have"],["llamo","call"]]}
+   {q:["Yo ___ de Senegal.","I ___ from Senegal."], o:[["soy","am"],["tengo","have"],["llamo","call"]]},
+   {q:["Escucha y toca","Listen and tap"], say:"divorciado", po:[["👰💔🤵","divorciado","divorced"],["💍","casado","married"],["👶📅","la fecha de nacimiento","the date of birth"]]},
+   {q:["¿Qué palabra es?","Which word is it?"], pic:"✉️🔢", o:[["el código postal","the postcode"],["el apellido","the surname"],["la edad","age"]]}
   ],
   practice:[["En pareja: uno es el funcionario y el otro da sus datos. Después, cambia de papel.","In pairs: one is the clerk and the other gives their details. Then swap roles."],["Rellena un formulario con datos inventados: nombre, dirección y teléfono.","Fill in a form with made-up details: name, address and phone number."]],
   trace:[["✍️","la firma"],["🏠","la dirección"],["📞","el teléfono"]]
