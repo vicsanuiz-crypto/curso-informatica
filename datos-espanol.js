@@ -940,7 +940,7 @@ const ES_UNITS = [
 { id:"a1r3", c:"esp", b:"A1R", ic:"🏛️", t:["Trámites, servicios y dinero","Paperwork, services and money"],
   goal:["Repasar y ampliar las palabras de los trámites, los servicios del barrio, el dinero, las tiendas y el trabajo.","Review and expand the words for paperwork, local services, money, shops and work."],
   learn:[
-   {h:["Papeles y trámites","Paperwork"], pics:[["📄","el formulario","the form"],["✍️","la firma","the signature"],["🏠","la dirección","the address"],["📅","la cita","the appointment"],["🛂","la Oficina de Extranjería","the Immigration Office"],["🏠📋","empadronarse","to register at the town hall"],["🏛️","el Cabildo","the Cabildo (island council)"],["🗳️","votar","to vote"]],
+   {h:["Papeles y trámites","Paperwork"], pics:[["📄","el formulario","the form"],["✍️","la firma","the signature"],["🏠","la dirección","the address"],["📅","la cita","the appointment"],["🛂","la Oficina de Extranjería","the Immigration Office"],["🏘️📋","empadronarse","to register at the town hall"],["🏛️","el Cabildo","the Cabildo (island council)"],["🗳️","votar","to vote"]],
      words:[["el permiso de residencia","the residence permit"]],
      lines:[["Tengo cita en la Oficina de Extranjería el lunes.","I have an appointment at the Immigration Office on Monday."],["Rellena el formulario y pon tu firma aquí.","Fill in the form and sign here."]]},
    {h:["Servicios del barrio","Local services"], pics:[["🏦","el banco","the bank"],["📮","Correos","the post office"],["👮","la policía","the police"],["🚒","los bomberos","the fire brigade"],["🏥","el hospital","the hospital"],["📚🏛️","la biblioteca","the library"]],
