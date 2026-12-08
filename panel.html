@@ -194,7 +194,7 @@ onAuthStateChanged(auth, user=>{
 
 /* ---- Grupos ---- */
 function renderGroups(){
-  $("#groups").innerHTML = groups.length ? groups.map(g=>`<button data-g="${g.id}" class="${g.id===cur?"cur":""}">${esc(g.nombre)}</button>`).join("") : `<p class="small muted">Aún no hay grupos.</p>`;
+  $("#groups").innerHTML = groups.length ? groups.map(g=>`<button data-g="${esc(g.id)}" class="${g.id===cur?"cur":""}">${esc(g.nombre)}</button>`).join("") : `<p class="small muted">Aún no hay grupos.</p>`;
 }
 $("#groups").onclick = e=>{ const b = e.target.closest("[data-g]"); if (b) selectGroup(b.dataset.g); };
 $("#new-group").onsubmit = async e=>{
@@ -234,9 +234,9 @@ function renderMain(){
   const headOf = cols => cols.map(k=>`<th class="u" title="${esc(k.t)}">${k.lab}</th>`).join("");
   const row = i=>{ const s = students[i], x = st[i], sc = s.scores || {}, cols = colsFor(s, c);
     const cells = cols.map(k=>{ const v = sc[k.id]; return `<td class="u">${v ? `<span class="g ${ccls(k, v.best)}" title="${esc(k.t)}: mejor ${cellVal(k, v.best)}${k.dele ? " / 25 puntos DELE" : k.ccse ? " / 25 aciertos" + (esApto(v.best) ? " · Apto" : " · No apto todavía") : ""} · última ${cellVal(k, v.nota)}">${cellVal(k, v.best)}</span>` : `<span class="muted" title="${esc(k.t)}">·</span>`}</td>`; }).join("");
-    const lvl = c==="esp" ? `<td><select class="lvl" data-lvl="${s.code}" data-campo="nivelEsp" title="Nivel de Español">${[["","Sin asignar (Inicial)"], ...NIVELES.esp.lista.map(l=>[l.k, l.t[0]])].map(([v,t])=>`<option value="${v}" ${(nivelValido("esp", s.nivelEsp) || "")===v?"selected":""}>${t}</option>`).join("")}</select></td>`
-      : c==="ia" ? `<td><select class="lvl" data-lvl="${s.code}" data-campo="nivelIA" title="Nivel de La IA y Yo">${[0,1,2,3].map(l=>`<option value="${l}" ${(s.nivelIA||0)===l?"selected":""}>${l ? "Nivel "+l : "Sin asignar (N"+iaLevel(s)+")"}</option>`).join("")}</select></td>` : "";
-    return `<tr><td class="code">${s.code}</td><td><input class="apodo" data-apodo="${s.code}" value="${esc(s.apodo)}" placeholder="iniciales" maxlength="20"></td>${lvl}<td>${x.n}/${x.total}</td><td>${x.media!=null ? `<span class="g ${gcls(x.media)}">${fmt(x.media)}</span>` : "—"}</td>${cells}${lv ? `<td class="small muted">${x.otros || "—"}</td>` : ""}<td class="small muted">${x.last}</td><td><button class="del" data-del="${s.code}" title="Borrar este código">✕</button></td></tr>`; };
+    const lvl = c==="esp" ? `<td><select class="lvl" data-lvl="${esc(s.code)}" data-campo="nivelEsp" title="Nivel de Español">${[["","Sin asignar (Inicial)"], ...NIVELES.esp.lista.map(l=>[l.k, l.t[0]])].map(([v,t])=>`<option value="${v}" ${(nivelValido("esp", s.nivelEsp) || "")===v?"selected":""}>${t}</option>`).join("")}</select></td>`
+      : c==="ia" ? `<td><select class="lvl" data-lvl="${esc(s.code)}" data-campo="nivelIA" title="Nivel de La IA y Yo">${[0,1,2,3].map(l=>`<option value="${l}" ${(s.nivelIA||0)===l?"selected":""}>${l ? "Nivel "+l : "Sin asignar (N"+iaLevel(s)+")"}</option>`).join("")}</select></td>` : "";
+    return `<tr><td class="code">${esc(s.code)}</td><td><input class="apodo" data-apodo="${esc(s.code)}" value="${esc(s.apodo)}" placeholder="iniciales" maxlength="20"></td>${lvl}<td>${x.n}/${x.total}</td><td>${x.media!=null ? `<span class="g ${gcls(x.media)}">${fmt(x.media)}</span>` : "—"}</td>${cells}${lv ? `<td class="small muted">${x.otros || "—"}</td>` : ""}<td class="small muted">${x.last}</td><td><button class="del" data-del="${esc(s.code)}" title="Borrar este código">✕</button></td></tr>`; };
   const table = (idx, head, k) => `<div class="tbl-wrap"><table${k ? ` data-nivel="${k}"` : ""}><thead><tr><th>Código</th><th>Apodo</th>${lv?"<th>Nivel</th>":""}<th>Cuestionarios</th><th>Media</th>${head}${lv?"<th>Otros niveles</th>":""}<th>Última vez</th><th></th></tr></thead><tbody>${idx.map(row).join("")}</tbody></table></div>`;
   const all = students.map((s,i)=>i);
   // En Español, una tabla por nivel: cada alumno sale en la de su nivel, con las lecciones de ese nivel
@@ -308,7 +308,7 @@ function printCards(){
   $("#print-area").innerHTML = `<div class="cards">${students.map(s=>`<div class="card">
     <h3>Aula Digital EIPA <span class="en">Digital Classroom</span></h3>
     <div>Su código · <span class="en">Your code</span></div>
-    <div class="c">${s.code}</div>
+    <div class="c">${esc(s.code)}</div>
     <ol><li>Abra / <span class="en">Open</span>: <b>${COURSE_URL}</b></li><li>Pulse «👤 Entrar con código» · <span class="en">Press «Sign in with code»</span></li><li>Escriba su código · <span class="en">Type your code</span></li></ol>
     <div class="name">Nombre (lo escribe el docente) · ${esc(g.nombre)}${s.apodo ? " · " + esc(s.apodo) : ""}</div></div>`).join("")}</div>`;
   window.print();
@@ -316,7 +316,7 @@ function printCards(){
 
 /* ---- CSV para Excel (separador ;) ---- */
 function downloadCSV(){
-  const g = groups.find(x=>x.id===cur), q = v => `"${String(v ?? "").replace(/"/g,'""')}"`;
+  const g = groups.find(x=>x.id===cur), q = v => { let t = String(v ?? ""); if (/^[=+\-@\t\r]/.test(t)) t = "'" + t; return `"${t.replace(/"/g,'""')}"`; };
   const c = curC, ia = c==="ia", es = c==="esp";
   // En La IA y Yo se exportan los tres niveles completos (36 columnas) y el nivel de cada alumno
   const cols = ia ? [1,2,3].flatMap(l=>COLS.ia(l).map(k=>({...k, lab:`N${l} ${k.lab}`}))) : COLS[c];

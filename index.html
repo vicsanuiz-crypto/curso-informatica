@@ -969,13 +969,22 @@ function setSync(st){ const el = $("#sync"); if (!el) return;
   el.textContent = !CODE ? "" : st==="saving" ? "Guardando…" : st==="err" ? "⚠ Sin conexión: no se ha guardado" : "✓ Guardado"; }
 function accUI(){ const a = $("#t-acc"); if (!a) return;
   a.classList.toggle("on", !!CODE); a.textContent = CODE ? `👤 ${CODE}` : "👤 Entrar con código"; if (!CODE) setSync(""); }
+// Lo que llega de la nube se limpia antes de usarlo: notas con números, «terminada» y casillas como sí/no.
+// Así, aunque alguien cambiara un documento con un código adivinado, no puede meter HTML en la página.
+function limpiaNotas(o){ const r = {}; if (!o || typeof o !== "object") return r;
+  for (const [k, v] of Object.entries(o)) { if (!v || typeof v !== "object") continue;
+    const num = x => typeof x === "number" && isFinite(x);
+    if (!["ok","total","nota","best"].every(x => num(v[x]))) continue;
+    r[k] = {ok:v.ok, total:v.total, nota:v.nota, best:v.best}; if (typeof v.date === "string" && /^\d{4}-\d{2}-\d{2}$/.test(v.date)) r[k].date = v.date; }
+  return r; }
+function limpiaMarcas(o){ const r = {}; if (o && typeof o === "object") for (const [k, v] of Object.entries(o)) if (v === true) r[k] = true; return r; }
 async function cloudLogin(code, remember){
   const {fs, db} = await fbInit();
   const snap = await fs.getDoc(fs.doc(db, "alumnos", code));
   if (!snap.exists()) { const e = new Error("nf"); e.nf = true; throw e; }
   const d = snap.data();
   if (!CODE) LOCALP = {done:S.done, checks:S.checks, scores:S.scores};
-  CODE = code; S.done = d.done || {}; S.checks = d.checks || {}; S.scores = d.scores || {};
+  CODE = code; S.done = limpiaMarcas(d.done); S.checks = limpiaMarcas(d.checks); S.scores = limpiaNotas(d.scores);
   NIVEL = {ia:nivelValido("ia", d.nivelIA), esp:nivelValido("esp", d.nivelEsp)};
   try { sessionStorage.setItem("cib-code", code); if (remember) localStorage.setItem("cib-code", code); } catch(e) {}
   accUI(); setSync("ok");
