@@ -1777,7 +1777,7 @@ function solHTML(u){
 }
 function printUnits(list){
   const pa = $("#print-area");
-  pa.innerHTML = `<div class="cuaderno">${list.map(fichaHTML).join("")}<section class="ficha f-sol"><h2>Solucionario para el docente</h2><p style="margin-bottom:10px">Retire esta página antes de fotocopiar.</p>${list.map(solHTML).join("")}</section></div>`;
+  pa.innerHTML = `<div class="cuaderno">${list.map(fichaHTML).join("")}</div>`;
   trApply();
   document.body.classList.add("printing");
   const off = ()=>{ document.body.classList.remove("printing"); window.removeEventListener("afterprint", off); };
@@ -1793,7 +1793,7 @@ function guideTable(c){
 function renderGuia(){
   return `<div class="prose">
   <h2>Guía docente · Aula Digital EIPA</h2>
-  <p>El Aula Digital reúne tres cursos de informática en orden: <b>1. Informática básica</b> (16 unidades), <b>2. La IA y Yo</b> (3 niveles de 12 sesiones) y <b>3. LibreOffice</b> (12 unidades de Writer y 12 de Calc). Además, <b>4. Español interactivo</b> va desde cero hasta el CCSE: empieza por las letras y sigue con el A1, el A2 (con simulacros del DELE A2) y la preparación del CCSE. Todos funcionan igual: explicación con botón «Escuchar», ejercicios con nota sobre 10 (cuenta el primer intento), tareas reales para marcar y ficha imprimible con solucionario en página aparte. Todos los textos llevan subtítulos en inglés.</p>
+  <p>El Aula Digital reúne tres cursos de informática en orden: <b>1. Informática básica</b> (16 unidades), <b>2. La IA y Yo</b> (3 niveles de 12 sesiones) y <b>3. LibreOffice</b> (12 unidades de Writer y 12 de Calc). Además, <b>4. Español interactivo</b> va desde cero hasta el CCSE: empieza por las letras y sigue con el A1, el A2 (con simulacros del DELE A2) y la preparación del CCSE. Todos funcionan igual: explicación con botón «Escuchar», ejercicios con nota sobre 10 (cuenta el primer intento), tareas reales para marcar y ficha imprimible. Todos los textos llevan subtítulos en inglés.</p>
   <p><b>Códigos de clase y panel.</b> Con un solo código, cada alumno guarda su progreso de los tres cursos. En el <a href="panel.html" target="_blank" rel="noopener">panel docente</a> ve las notas de cada curso en su pestaña y, en La IA y Yo, asigna el nivel de cada persona.</p>
   <p><b>Registro.</b> Informática y LibreOffice tratan de usted; La IA y Yo y Español interactivo tutean.</p>
   <ul class="toc"><li><a href="#g-inf">1. Informática básica</a></li><li><a href="#g-ia">2. La IA y Yo</a></li><li><a href="#g-lo">3. LibreOffice</a></li><li><a href="#g-esp">4. Español interactivo</a></li></ul>
@@ -1862,10 +1862,10 @@ const ODT_FR = {inf:"Cuaderno_Fichas_Informatica_Basica_FR.odt", ia:"Cuaderno_Fi
 const PDF_FR = {inf:"Cuaderno_Fichas_Informatica_Basica_EIPA_FR.pdf", ia:"Cuaderno_Fichas_La_IA_y_Yo_FR.pdf", lo:"Cuaderno_Fichas_LibreOffice_FR.pdf", esp:"Cuaderno_Fichas_Espanol_FR.pdf"};
 function renderCuaderno(c){
   const L = unitsOf(c), C = COURSES[c];
-  return `<div class="unit-head no-print"><h1>Fichas: ${C.t[0]}</h1><p class="en">Worksheets: ${C.t[1]}</p><p style="margin-top:8px">Las ${L.length} fichas del curso y, al final, el solucionario en página aparte. ${S.sub==="fr" ? "Incluye los subtítulos en francés." : S.en ? "Incluye los subtítulos en inglés." : "Sin subtítulos."}</p>
+  return `<div class="unit-head no-print"><h1>Fichas: ${C.t[0]}</h1><p class="en">Worksheets: ${C.t[1]}</p><p style="margin-top:8px">Las ${L.filter(u => !u.exam || u.ficha).length} fichas del curso. ${S.sub==="fr" ? "Incluye los subtítulos en francés." : S.en ? "Incluye los subtítulos en inglés." : "Sin subtítulos."}</p>
     <div class="toolbar">${CKEYS.map(k=>`<a class="chip ${k===c?"on":""}" href="#cuaderno/${k}" style="text-decoration:none;color:inherit">${COURSES[k].ic} ${COURSES[k].t[0]}</a>`).join("")}<button class="chip" data-printall>🖨 Imprimir estas fichas</button></div>
     ${(S.sub==="fr" ? ODT_FR : ODT)[c] ? `<div class="acc-banner" style="margin-top:14px;margin-bottom:0"><p>${bi([c==="ia" || c==="esp" ? "¿Sin imprimir? Descarga el cuaderno para rellenarlo en el ordenador con LibreOffice Writer: escribe las respuestas en las casillas amarillas y guárdalo con tu nombre." : "¿Sin imprimir? Descargue el cuaderno para rellenarlo en el ordenador con LibreOffice Writer: escriba las respuestas en las casillas amarillas y guárdelo con su nombre.","No printing? Download the workbook to fill in on the computer with LibreOffice Writer: type your answers in the yellow boxes and save it with your name."])}</p><div class="hero-actions"><a class="btn" href="${(S.sub==="fr" ? ODT_FR : ODT)[c]}" download>⬇ Cuaderno para el ordenador (.odt)</a>${S.sub==="fr" && PDF_FR[c] ? `<a class="btn ghost" href="${PDF_FR[c]}" download>⬇ PDF para imprimir</a>` : ""}</div></div>` : ""}</div>
-  <div class="cuaderno" style="margin-top:18px">${L.map(fichaHTML).join("")}<section class="ficha f-sol"><h2>Solucionario para el docente</h2><p style="margin-bottom:10px">Retire estas páginas antes de fotocopiar.</p>${L.map(solHTML).join("")}</section></div>`;
+  <div class="cuaderno" style="margin-top:18px">${L.map(fichaHTML).join("")}</div>`;
 }
 
 /* ---------- Mis notas ---------- */
