@@ -864,6 +864,44 @@ const ES_UNITS = [
   practice:[["En pareja: queda con un compañero para el fin de semana: qué, dónde y a qué hora.","In pairs: arrange to meet a classmate at the weekend: what, where and what time."],["Escribe tres cosas que te gustan y una que no te gusta.","Write three things you like and one you don't like."]],
   trace:[["❤️","me gusta"],["📅","voy a"],["🕐","¿quedamos?"]]
 },
+/* === A1 · REPASO DE VOCABULARIO === */
+{ id:"a1r1", c:"esp", b:"A1R", ic:"😊", t:["Personas: cómo eres y cómo estás","People: what you're like and how you feel"],
+  goal:["Repasar y ampliar las palabras para hablar de ti: cómo te sientes, cómo eres, tu cuerpo, tus datos y tu familia.","Review and expand the words to talk about yourself: how you feel, what you're like, your body, your details and your family."],
+  learn:[
+   {h:["¿Cómo estás?","How are you?"], pics:[["😊","contento","happy"],["😢","triste","sad"],["🥶","tengo frío","I'm cold"],["🥱","estoy cansado","I'm tired"],["😠","enfadado","angry"],["😨","tengo miedo","I'm scared"],["🥵","tengo calor","I'm hot"],["😬","nervioso","nervous"]],
+     words:[["tengo hambre","I'm hungry"]],
+     lines:[["Hoy estoy contento: tengo un trabajo nuevo.","Today I'm happy: I have a new job."],["Tengo frío. ¿Cierras la ventana, por favor?","I'm cold. Can you close the window, please?"]]},
+   {h:["¿Cómo eres?","What are you like?"], pics:[["🧓","mayor","elderly"],["🧔","la barba","the beard"],["👱","rubio","blond"]],
+     words:[["alto","tall"],["bajo","short"],["joven","young"],["moreno","dark-haired"],["simpático","nice"]],
+     lines:[["Mi hermano es alto y moreno. Tiene barba.","My brother is tall and dark-haired. He has a beard."],["Mi vecina es mayor y muy simpática.","My neighbour is elderly and very nice."]]},
+   {h:["El cuerpo","The body"], pics:[["🙂","la cara","the face"],["👄","la boca","the mouth"],["❤️","el corazón","the heart"]],
+     words:[["el pelo","the hair"],["el cuello","the neck"],["la garganta","the throat"],["la espalda","the back"],["el estómago","the stomach"]],
+     lines:[["Me duele el cuello.","My neck hurts."],["Tiene el pelo largo y la cara redonda.","She has long hair and a round face."]]},
+   {h:["Tus datos","Your details"], pics:[["🆔","el NIE","the NIE (foreigner ID number)"],["🎂🔢","la edad","age"],["🇸🇳🇪🇸","la nacionalidad","nationality"],["👶📅","la fecha de nacimiento","the date of birth"],["💍","casado","married"],["👰💔🤵","divorciado","divorced"]],
+     words:[["el apellido","the surname"],["soltero","single"]],
+     lines:[["Mi apellido es Diallo y tengo cuarenta años.","My surname is Diallo and I'm forty years old."],["Estoy casada. Mi marido es de Gambia.","I'm married. My husband is from Gambia."]]},
+   {h:["La familia y los amigos","Family and friends"], pics:[["👨‍👩‍👧","la familia","the family"],["💍👨","el marido","the husband"],["🧒","los niños","the children"],["💑","la pareja","the partner"],["👶","el bebé","the baby"]],
+     words:[["el amigo","the friend"],["el tío","the uncle"],["la prima","the cousin"],["el vecino","the neighbour"]],
+     lines:[["Vivo con mi pareja y nuestro bebé en Telde.","I live with my partner and our baby in Telde."],["Mi tío y mi prima viven en Vecindario.","My uncle and my cousin live in Vecindario."]]}
+  ],
+  quiz:[
+   {q:["Escucha y toca","Listen and tap"], say:"triste", po:[["😢","triste","sad"],["😊","contento","happy"],["😠","enfadado","angry"]]},
+   {q:["Escucha y toca","Listen and tap"], say:"tengo frío", po:[["🥶","tengo frío","I'm cold"],["🥵","tengo calor","I'm hot"],["😨","tengo miedo","I'm scared"]]},
+   {q:["Escucha y toca","Listen and tap"], say:"la barba", po:[["🧔","la barba","the beard"],["👱","rubio","blond"],["🧓","mayor","elderly"]]},
+   {q:["Escucha y toca","Listen and tap"], say:"la pareja", po:[["💑","la pareja","the partner"],["🧒","los niños","the children"],["👨‍👩‍👧","la familia","the family"]]},
+   {q:["Escucha y toca","Listen and tap"], say:"la cara", po:[["🙂","la cara","the face"],["👄","la boca","the mouth"],["❤️","el corazón","the heart"]]},
+   {q:["¿Qué palabra es?","Which word is it?"], pic:"😬", o:[["nervioso","nervous"],["contento","happy"],["enfadado","angry"]]},
+   {q:["Escucha y elige","Listen and choose"], say:"Mi hermano es alto y moreno", o:[["Mi hermano es alto y moreno.","My brother is tall and dark-haired."],["Mi hermano es bajo y rubio.","My brother is short and blond."],["Mi hermano es mayor.","My brother is elderly."]]},
+   {q:["Quieres comer. Dices…","You want to eat. You say…"], o:[["Tengo hambre.","I'm hungry."],["Tengo frío.","I'm cold."],["Tengo miedo.","I'm scared."]]},
+   {q:["Hace mucho sol en la playa. Dices…","It's very sunny on the beach. You say…"], o:[["Tengo calor.","I'm hot."],["Estoy triste.","I'm sad."],["Tengo hambre.","I'm hungry."]]},
+   {q:["La hermana de mi padre es mi…","My father's sister is my…"], o:[["tía","aunt"],["hermana","sister"],["abuela","grandmother"]]},
+   {q:["El hijo de mi tío es mi…","My uncle's son is my…"], o:[["primo","cousin"],["hermano","brother"],["vecino","neighbour"]]},
+   {q:["¿Qué palabra no es del cuerpo?","Which word is not a part of the body?"], o:[["la prima","the cousin"],["el cuello","the neck"],["la espalda","the back"]]},
+   {q:["En el formulario: «Estado civil». No tienes pareja y no estás casado. Escribes…","On the form: «Marital status». You don't have a partner and you're not married. You write…"], o:[["soltero","single"],["divorciado","divorced"],["casado","married"]]}
+  ],
+  practice:[["En pareja: describe a una persona de tu familia: cómo es y cómo está hoy.","In pairs: describe someone in your family: what they are like and how they are today."],["Escribe tres frases: cómo te sientes hoy, cómo eres y con quién vives.","Write three sentences: how you feel today, what you're like and who you live with."]],
+  trace:[["😊","contento"],["🧔","la barba"],["💑","la pareja"]]
+},
 /* === A2 · SITUACIONES DE LA VIDA DIARIA === */
 { id:"a2s1", c:"esp", b:"A2", ic:"🗓️", t:["¿Qué hiciste el fin de semana?","What did you do at the weekend?"],
   goal:["Contar qué hiciste el fin de semana.","Say what you did at the weekend."],

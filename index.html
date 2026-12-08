@@ -556,6 +556,7 @@ const B = {
  L:["Leer y escribir","Reading and writing"],
  H:["Hablar y entender","Speaking and understanding"],
  A1:["A1 · Situaciones de cada día","A1 · Everyday situations"],
+ A1R:["A1 · Repaso de vocabulario","A1 · Vocabulary review"],
  A2:["A2 · Situaciones de la vida diaria","A2 · Daily life situations"],
  D2:["DELE A2 · Simulacros","DELE A2 · Mock exams"],
  CC:["CCSE · España: leyes y sociedad","CCSE · Spain: laws and society"],
@@ -571,7 +572,7 @@ const COURSES = {
       d:["Usar la inteligencia artificial sin miedo: hablarle, pedirle bien, crear imágenes y vídeos y que no te engañen. Tres niveles.","Use artificial intelligence without fear: talk to it, ask well, create images and videos, and don't get tricked. Three levels."]},
  lo: {t:["LibreOffice","LibreOffice"], ic:"📝", blocks:["W","K"], word:["Unidad","Unit"], pernum:true,
       d:["El documento de texto (Writer) y la hoja de cálculo (Calc): cartas, currículum, tablas, sumas, gráficos y un presupuesto.","Text documents (Writer) and spreadsheets (Calc): letters, CV, tables, sums, charts and a budget."]},
- esp:{t:["Español interactivo","Interactive Spanish"], ic:"🗣️", blocks:["L","H","A1","A2","D2","CC","CS"], word:["Lección","Lesson"], pernum:true,
+ esp:{t:["Español interactivo","Interactive Spanish"], ic:"🗣️", blocks:["L","H","A1","A1R","A2","D2","CC","CS"], word:["Lección","Lesson"], pernum:true,
       d:["Desde cero hasta el CCSE: las letras, las primeras palabras, situaciones reales del día a día y la preparación del DELE A2 y del CCSE. Con dibujos, diálogos y audio.","From scratch to the CCSE: letters, first words, real everyday situations and preparation for the DELE A2 and the CCSE. With pictures, dialogues and audio."]}
 };
 const CKEYS = Object.keys(COURSES);
@@ -937,7 +938,8 @@ if (typeof LO_UNITS !== "undefined") U.push(...LO_UNITS);
 if (typeof ES_UNITS !== "undefined") U.push(...ES_UNITS);
 const unitsOf = c => U.filter(u=>u.c===c);
 function unitNum(u){ const C = COURSES[u.c], list = C.pernum ? U.filter(x=>x.c===u.c && x.b===u.b) : unitsOf(u.c); return list.indexOf(u) + 1; }
-function unitLabel(u){ const w = COURSES[u.c].word; return [`${w[0]} ${unitNum(u)}`, `${w[1]} ${unitNum(u)}`]; }
+// Los bloques de repaso de vocabulario (A1R…) numeran «Repaso 1, 2…» en vez de «Lección»
+function unitLabel(u){ const w = u.c === "esp" && /R$/.test(u.b) ? ["Repaso","Review"] : COURSES[u.c].word; return [`${w[0]} ${unitNum(u)}`, `${w[1]} ${unitNum(u)}`]; }
 let CUR_C = "inf";   // curso que se está viendo
 let NIVEL = {ia:null, esp:null}; // nivel que asigna el docente en los cursos con niveles (ver niveles.js)
 // Bloques del nivel del alumno (o del nivel por defecto); null en los cursos sin niveles
