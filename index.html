@@ -467,6 +467,7 @@ details.nav-block > summary::-webkit-details-marker{display:none}
 </div>
 <div id="print-area"></div>
 
+<script src="firebase-config.js"></script>
 <script src="niveles.js"></script>
 <script src="datos-ia.js"></script>
 <script src="datos-libreoffice.js"></script>
@@ -951,14 +952,19 @@ function save(){
 /* ---------- Cuenta con código de clase (Firebase) ----------
    El alumnado entra con un código al azar que le da su docente (p. ej. MOLA-4821).
    No se guardan nombres ni contraseñas. Si no hay internet, el curso funciona igual sin cuenta. */
-const FB_CFG = {apiKey:"AIzaSyCKbkwgRjIHfcW_xhA7agvSPJH1NXhMJQc", authDomain:"curso-informatica-eipa.firebaseapp.com", projectId:"curso-informatica-eipa", appId:"1:258113754394:web:98b2de0fdf8ec3930548a3"};
+// FB_CFG y APPCHECK_KEY están en firebase-config.js
 const FB_URL = "https://www.gstatic.com/firebasejs/10.12.2/";
 let FB = null, CODE = null, LOCALP = null, pushT = null;
-async function fbInit(){
-  if (FB) return FB;
-  const app = await import(FB_URL + "firebase-app.js"), fs = await import(FB_URL + "firebase-firestore.js");
-  FB = {fs, db: fs.getFirestore(app.initializeApp(FB_CFG))};
-  return FB;
+let FBP = null;
+function fbInit(){
+  if (FB) return Promise.resolve(FB);
+  return FBP || (FBP = (async () => {
+    const app = await import(FB_URL + "firebase-app.js"), fs = await import(FB_URL + "firebase-firestore.js");
+    const a = app.initializeApp(FB_CFG);
+    if (APPCHECK_KEY) { const ac = await import(FB_URL + "firebase-app-check.js"); ac.initializeAppCheck(a, {provider:new ac.ReCaptchaV3Provider(APPCHECK_KEY), isTokenAutoRefreshEnabled:true}); }
+    FB = {fs, db: fs.getFirestore(a)};
+    return FB;
+  })().catch(e => { FBP = null; throw e; }));
 }
 function normCode(s){ const t = String(s||"").toUpperCase().replace(/[^A-Z0-9]/g,""); return /^[A-Z]{4}[0-9]{4}$/.test(t) ? t.slice(0,4)+"-"+t.slice(4) : null; }
 function storedCode(){ try { return sessionStorage.getItem("cib-code") || localStorage.getItem("cib-code"); } catch(e) { return null; } }

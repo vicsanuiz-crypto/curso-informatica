@@ -118,12 +118,15 @@ th.u small{display:block;font-weight:400}
 <script src="datos-ia.js"></script>
 <script src="datos-libreoffice.js"></script>
 <script src="datos-espanol.js"></script>
+<script src="firebase-config.js"></script>
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import { getAuth, GoogleAuthProvider, signInWithPopup, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 import { getFirestore, collection, doc, getDoc, setDoc, updateDoc, deleteDoc, addDoc, onSnapshot, query, where, serverTimestamp, writeBatch } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
-const app = initializeApp({apiKey:"AIzaSyCKbkwgRjIHfcW_xhA7agvSPJH1NXhMJQc", authDomain:"curso-informatica-eipa.firebaseapp.com", projectId:"curso-informatica-eipa", appId:"1:258113754394:web:98b2de0fdf8ec3930548a3"});
+const app = initializeApp(FB_CFG);
+// App Check (ver firebase-config.js): se activa antes de leer o escribir nada
+if (APPCHECK_KEY) { const ac = await import("https://www.gstatic.com/firebasejs/10.12.2/firebase-app-check.js"); ac.initializeAppCheck(app, {provider:new ac.ReCaptchaV3Provider(APPCHECK_KEY), isTokenAutoRefreshEnabled:true}); }
 const auth = getAuth(app), db = getFirestore(app);
 const $ = s => document.querySelector(s);
 const COURSE_URL = "vicsanuiz-crypto.github.io/curso-informatica";
