@@ -324,7 +324,9 @@ const ES_UNITS = [
   goal:["Saludar y despedirte a cualquier hora del día.","Say hello and goodbye at any time of day."],
   learn:[
    {h:["Saludar y despedirse","Hello and goodbye"], p:["Toca cada dibujo para oír cómo se dice.","Tap each picture to hear how to say it."], pics:[["👋","¡Hola!","Hello!"],["🌅","Buenos días","Good morning"],["🌇","Buenas tardes","Good afternoon"],["🌙","Buenas noches","Good evening / Good night"],["🙏","Gracias","Thank you"],["🚶","Adiós","Goodbye"]]},
-   {h:["Una conversación corta","A short conversation"], lines:[["¡Hola! ¿Qué tal?","Hi! How are you?"],["Bien, gracias. ¿Y tú?","Fine, thanks. And you?"],["Muy bien.","Very well."],["Hasta mañana.","See you tomorrow."]], tip:["Por la mañana: buenos días. Después de comer: buenas tardes. Por la noche: buenas noches.","In the morning: buenos días. After lunch: buenas tardes. At night: buenas noches."]}
+   {h:["Una conversación corta","A short conversation"], lines:[["¡Hola! ¿Qué tal?","Hi! How are you?"],["Bien, gracias. ¿Y tú?","Fine, thanks. And you?"],["Muy bien.","Very well."],["Hasta mañana.","See you tomorrow."]], tip:["Por la mañana: buenos días. Después de comer: buenas tardes. Por la noche: buenas noches.","In the morning: buenos días. After lunch: buenas tardes. At night: buenas noches."]},
+   {h:["Más palabras: ¿qué tal?","More words: how are you?"], pics:[["👍","Bien","Fine"],["😐","Regular","So-so"],["👎","Mal","Not well"],["✅","Sí","Yes"],["❌","No","No"],["🤝","Mucho gusto","Nice to meet you"],["🙇","Perdón","Sorry"]],
+     lines:[["—¿Qué tal? —Regular, ¿y tú?","—How are you? —So-so, and you?"],["Soy Ana, mucho gusto.","I'm Ana, nice to meet you."],["Perdón, no entiendo.","Sorry, I don't understand."]]}
   ],
   quiz:[
    {q:["Escucha y toca","Listen and tap"], say:"buenas noches", po:[["🌙","Buenas noches","Good night"],["🌅","Buenos días","Good morning"],["🙏","Gracias","Thank you"]]},
@@ -332,7 +334,9 @@ const ES_UNITS = [
    {q:["Escucha y toca","Listen and tap"], say:"hola", po:[["👋","¡Hola!","Hello!"],["🚶","Adiós","Goodbye"],["🌇","Buenas tardes","Good afternoon"]]},
    {q:["Son las 9 de la mañana. Dices…","It's 9 in the morning. You say…"], pic:"🌅", o:[["Buenos días","Good morning"],["Buenas noches","Good night"],["Adiós","Goodbye"]]},
    {q:["—¿Qué tal? —…","—How are you? —…"], o:[["Bien, gracias.","Fine, thanks."],["Me llamo Ana.","My name is Ana."],["Adiós.","Goodbye."]]},
-   {q:["Te vas a casa. Dices…","You are going home. You say…"], pic:"🚶", o:[["Hasta mañana","See you tomorrow"],["Hola","Hello"],["Buenos días","Good morning"]]}
+   {q:["Te vas a casa. Dices…","You are going home. You say…"], pic:"🚶", o:[["Hasta mañana","See you tomorrow"],["Hola","Hello"],["Buenos días","Good morning"]]},
+   {q:["Escucha y toca","Listen and tap"], say:"mal", po:[["👎","Mal","Not well"],["👍","Bien","Fine"],["😐","Regular","So-so"]]},
+   {q:["Chocas con una persona en la guagua. Dices…","You bump into someone on the bus. You say…"], pic:"🙇", o:[["Perdón","Sorry"],["Mucho gusto","Nice to meet you"],["Buenas noches","Good night"]]}
   ],
   practice:[["Saluda a tres compañeros: «¡Hola! ¿Qué tal?».","Greet three classmates: «Hi! How are you?»."],["Al salir, di «Hasta mañana» a tu docente.","When you leave, say «See you tomorrow» to your teacher."]],
   trace:[["👋","hola"],["🙏","gracias"],["🚶","adiós"]]
@@ -342,7 +346,9 @@ const ES_UNITS = [
   learn:[
    {h:["Me presento","Introducing myself"], pics:[["🙋","Me llamo…","My name is…"],["🌍","Soy de…","I'm from…"],["🏠","Vivo en…","I live in…"],["🗣️","Hablo…","I speak…"]]},
    {h:["Países","Countries"], pics:[["🇪🇸","España","Spain"],["🇳🇬","Nigeria","Nigeria"],["🇬🇲","Gambia","The Gambia"],["🇸🇳","Senegal","Senegal"],["🇲🇱","Malí","Mali"],["🇲🇦","Marruecos","Morocco"]]},
-   {h:["Preguntas y respuestas","Questions and answers"], lines:[["¿Cómo te llamas?","What's your name?"],["Me llamo Ana.","My name is Ana."],["¿De dónde eres?","Where are you from?"],["Soy de Senegal.","I'm from Senegal."],["Vivo en Las Palmas.","I live in Las Palmas."]]}
+   {h:["Preguntas y respuestas","Questions and answers"], lines:[["¿Cómo te llamas?","What's your name?"],["Me llamo Ana.","My name is Ana."],["¿De dónde eres?","Where are you from?"],["Soy de Senegal.","I'm from Senegal."],["Vivo en Las Palmas.","I live in Las Palmas."]]},
+   {h:["Más palabras: sobre ti","More words: about you"], pics:[["🎂","Tengo… años","I'm… years old"],["👩‍🎓","estudiante","student"],["🏙️","ciudad","city"],["🏘️","pueblo","village"]],
+     lines:[["Tengo treinta años.","I'm thirty years old."],["Soy estudiante en el centro de adultos.","I'm a student at the adult education centre."],["Mi familia vive en un pueblo.","My family lives in a village."]]}
   ],
   quiz:[
    {q:["—¿Cómo te llamas? —…","—What's your name? —…"], o:[["Me llamo Kofi.","My name is Kofi."],["Soy de Gambia.","I'm from The Gambia."],["Vivo en Las Palmas.","I live in Las Palmas."]]},
@@ -350,7 +356,10 @@ const ES_UNITS = [
    {q:["Escucha y toca","Listen and tap"], say:"Soy de Marruecos", po:[["🇲🇦","Marruecos","Morocco"],["🇸🇳","Senegal","Senegal"],["🇪🇸","España","Spain"]]},
    {q:["Escucha y toca","Listen and tap"], say:"Vivo en Las Palmas", po:[["🏠","Vivo en Las Palmas","I live in Las Palmas"],["🌍","Soy de Malí","I'm from Mali"],["🙋","Me llamo Luis","My name is Luis"]]},
    {q:["—¿Dónde vives? —…","—Where do you live? —…"], o:[["Vivo en Schamann.","I live in Schamann."],["Soy de Ghana.","I'm from Ghana."],["Hasta mañana.","See you tomorrow."]]},
-   {q:["—¿Qué idiomas hablas? —…","—Which languages do you speak? —…"], o:[["Hablo inglés y un poco de español.","I speak English and a little Spanish."],["Me llamo Fátima.","My name is Fátima."],["Bien, gracias.","Fine, thanks."]]}
+   {q:["—¿Qué idiomas hablas? —…","—Which languages do you speak? —…"], o:[["Hablo inglés y un poco de español.","I speak English and a little Spanish."],["Me llamo Fátima.","My name is Fátima."],["Bien, gracias.","Fine, thanks."]]},
+   {q:["Escucha y toca","Listen and tap"], say:"ciudad", po:[["🏙️","ciudad","city"],["🏘️","pueblo","village"],["👩‍🎓","estudiante","student"]]},
+   {q:["Vas a clase para aprender. Eres…","You go to class to learn. You are a…"], pic:"👩‍🎓", o:[["estudiante","student"],["médico","doctor"],["camarero","waiter"]]},
+   {q:["—¿Cuántos años tienes? —…","—How old are you? —…"], pic:"🎂", o:[["Tengo treinta años.","I'm thirty years old."],["Vivo en un pueblo.","I live in a village."],["Me llamo Luis.","My name is Luis."]]}
   ],
   practice:[["Preséntate a un compañero: nombre, país y dónde vives.","Introduce yourself to a classmate: name, country and where you live."],["Escribe tu nombre y tu país en el cuaderno.","Write your name and your country in your notebook."]],
   trace:[["🙋","me llamo"],["🌍","soy de"],["🏠","vivo en"]]
@@ -360,7 +369,9 @@ const ES_UNITS = [
   learn:[
    {h:["Del 1 al 10","1 to 10"], pics:[["1️⃣","uno","one"],["2️⃣","dos","two"],["3️⃣","tres","three"],["4️⃣","cuatro","four"],["5️⃣","cinco","five"],["6️⃣","seis","six"],["7️⃣","siete","seven"],["8️⃣","ocho","eight"],["9️⃣","nueve","nine"],["🔟","diez","ten"]]},
    {h:["Del 11 al 20","11 to 20"], p:["11 once · 12 doce · 13 trece · 14 catorce · 15 quince · 16 dieciséis · 17 diecisiete · 18 dieciocho · 19 diecinueve · 20 veinte. Y el <b>0 es cero</b>.","11 once · 12 doce · 13 trece · 14 catorce · 15 quince · 16 dieciséis · 17 diecisiete · 18 dieciocho · 19 diecinueve · 20 veinte. And <b>0 is cero</b>."], tiles:["cero","once","doce","trece","catorce","quince","dieciséis","diecisiete","dieciocho","diecinueve","veinte"]},
-   {h:["Con números","Using numbers"], lines:[["Son cinco euros.","It's five euros."],["Tengo dos hijos.","I have two children."],["¿Cuántos años tienes? Tengo veinte años.","How old are you? I'm twenty."]]}
+   {h:["Con números","Using numbers"], lines:[["Son cinco euros.","It's five euros."],["Tengo dos hijos.","I have two children."],["¿Cuántos años tienes? Tengo veinte años.","How old are you? I'm twenty."]]},
+   {h:["Más palabras: primero, segundo, tercero","More words: first, second, third"], pics:[["🥇","primero","first"],["🥈","segundo","second"],["🥉","tercero","third"],["💯","cien","one hundred"]],
+     lines:[["Vivo en el segundo piso.","I live on the second floor."],["Tengo cien euros.","I have one hundred euros."]]}
   ],
   quiz:[
    {q:["Escucha y toca","Listen and tap"], say:"tres", po:[["3️⃣","tres","three"],["8️⃣","ocho","eight"],["6️⃣","seis","six"]]},
@@ -368,7 +379,9 @@ const ES_UNITS = [
    {q:["Escucha y elige el número","Listen and choose the number"], say:"quince", o:[["15"],["50"],["5"]]},
    {q:["Escucha y elige el número","Listen and choose the number"], say:"doce", o:[["12"],["2"],["20"]]},
    {q:["2 + 3 = …","2 + 3 = …"], o:[["cinco","five"],["seis","six"],["cuatro","four"]]},
-   {q:["¿Cuántos euros hay?","How many euros are there?"], pic:"💶💶💶💶", o:[["cuatro","four"],["tres","three"],["cinco","five"]]}
+   {q:["¿Cuántos euros hay?","How many euros are there?"], pic:"💶💶💶💶", o:[["cuatro","four"],["tres","three"],["cinco","five"]]},
+   {q:["Escucha y toca","Listen and tap"], say:"tercero", po:[["🥉","tercero","third"],["🥇","primero","first"],["🥈","segundo","second"]]},
+   {q:["Escucha y elige el número","Listen and choose the number"], say:"cien", o:[["100"],["10"],["15"]]}
   ],
   practice:[["Di tu número de teléfono en español a un compañero.","Say your phone number in Spanish to a classmate."],["Cuenta en voz alta del 0 al 20.","Count aloud from 0 to 20."]],
   trace:[["1️⃣","uno"],["2️⃣","dos"],["3️⃣","tres"],["🔟","diez"]]
@@ -378,7 +391,9 @@ const ES_UNITS = [
   learn:[
    {h:["Los colores","Colours"], pics:[["🔴","rojo","red"],["🔵","azul","blue"],["🟢","verde","green"],["🟡","amarillo","yellow"],["⚫","negro","black"],["⚪","blanco","white"]]},
    {h:["La ropa","Clothes"], pics:[["👕","camiseta","T-shirt"],["👖","pantalón","trousers"],["👟","zapatillas","trainers"],["🧥","chaqueta","jacket"],["👗","vestido","dress"],["🧦","calcetines","socks"]]},
-   {h:["En la tienda","In the shop"], lines:[["Una camiseta roja.","A red T-shirt."],["Un pantalón azul.","Blue trousers."],["¿Cuánto cuesta? Diez euros.","How much is it? Ten euros."]]}
+   {h:["En la tienda","In the shop"], lines:[["Una camiseta roja.","A red T-shirt."],["Un pantalón azul.","Blue trousers."],["¿Cuánto cuesta? Diez euros.","How much is it? Ten euros."]]},
+   {h:["Más palabras: más colores","More words: more colours"], pics:[["🟤","marrón","brown"],["🟣","morado","purple"]],
+     lines:[["Quiero la camiseta morada.","I want the purple T-shirt."],["Mis zapatos son marrones.","My shoes are brown."]]}
   ],
   quiz:[
    {q:["Escucha y toca","Listen and tap"], say:"verde", po:[["🟢","verde","green"],["🔴","rojo","red"],["🔵","azul","blue"]]},
@@ -386,7 +401,9 @@ const ES_UNITS = [
    {q:["Escucha y toca","Listen and tap"], say:"pantalón", po:[["👖","pantalón","trousers"],["👗","vestido","dress"],["🧦","calcetines","socks"]]},
    {q:["¿De qué color es?","What colour is it?"], pic:"⚫", o:[["negro","black"],["blanco","white"],["amarillo","yellow"]]},
    {q:["¿De qué color es el limón?","What colour is the lemon?"], pic:"🍋", o:[["amarillo","yellow"],["azul","blue"],["negro","black"]]},
-   {q:["«¿Cuánto cuesta?» es para preguntar…","«¿Cuánto cuesta?» is for asking…"], o:[["el precio","the price"],["el color","the colour"],["el nombre","the name"]]}
+   {q:["«¿Cuánto cuesta?» es para preguntar…","«¿Cuánto cuesta?» is for asking…"], o:[["el precio","the price"],["el color","the colour"],["el nombre","the name"]]},
+   {q:["Escucha y toca","Listen and tap"], say:"morado", po:[["🟣","morado","purple"],["🟤","marrón","brown"],["🔵","azul","blue"]]},
+   {q:["¿De qué color es el chocolate?","What colour is chocolate?"], pic:"🍫", o:[["marrón","brown"],["verde","green"],["azul","blue"]]}
   ],
   practice:[["Di el color de tu ropa de hoy: «Mi camiseta es…».","Say the colour of your clothes today: «My T-shirt is…»."],["Pregunta un precio en una tienda: «¿Cuánto cuesta?».","Ask a price in a shop: «How much is it?»."]],
   trace:[["🔴","rojo"],["🔵","azul"],["👕","camiseta"],["👖","pantalón"]]
@@ -395,7 +412,9 @@ const ES_UNITS = [
   goal:["Hablar de tu familia: quién es quién y cuántos hijos o hermanos tienes.","Talk about your family: who is who and how many children or siblings you have."],
   learn:[
    {h:["Mi familia","My family"], pics:[["👩","madre","mother"],["👨","padre","father"],["👦","hijo","son"],["👧","hija","daughter"],["🧑‍🤝‍🧑","hermanos","brothers and sisters"],["👵","abuela","grandmother"]]},
-   {h:["Hablamos de la familia","Talking about the family"], lines:[["Tengo dos hijos.","I have two children."],["Mi madre vive en Nigeria.","My mother lives in Nigeria."],["Mi hija se llama Ana.","My daughter's name is Ana."],["¿Tienes hijos? Sí, tengo una hija.","Do you have children? Yes, I have a daughter."]], tip:["Mi madre y mi padre son <b>mis padres</b>. Mis hijos y mis hijas son <b>mis hijos</b>.","My mother and my father are <b>mis padres</b>. My sons and daughters are <b>mis hijos</b>."]}
+   {h:["Hablamos de la familia","Talking about the family"], lines:[["Tengo dos hijos.","I have two children."],["Mi madre vive en Nigeria.","My mother lives in Nigeria."],["Mi hija se llama Ana.","My daughter's name is Ana."],["¿Tienes hijos? Sí, tengo una hija.","Do you have children? Yes, I have a daughter."]], tip:["Mi madre y mi padre son <b>mis padres</b>. Mis hijos y mis hijas son <b>mis hijos</b>.","My mother and my father are <b>mis padres</b>. My sons and daughters are <b>mis hijos</b>."]},
+   {h:["Más palabras: la familia y el cariño","More words: family and affection"], pics:[["👴","abuelo","grandfather"],["👩👨","padres","parents"],["👦👧","hijos","children"],["👶","bebé","baby"],["🤗","abrazo","hug"],["😘","beso","kiss"],["❤️","te quiero","I love you"]],
+     lines:[["Tengo un hermano y dos hermanas.","I have a brother and two sisters."],["Mis padres viven lejos.","My parents live far away."],["Un beso, mamá. Te quiero.","A kiss, Mum. I love you."]]}
   ],
   quiz:[
    {q:["Escucha y toca","Listen and tap"], say:"padre", po:[["👨","padre","father"],["👩","madre","mother"],["👵","abuela","grandmother"]]},
@@ -403,7 +422,9 @@ const ES_UNITS = [
    {q:["La madre de mi madre es mi…","My mother's mother is my…"], o:[["abuela","grandmother"],["hermana","sister"],["hija","daughter"]]},
    {q:["—¿Tienes hijos? —…","—Do you have children? —…"], o:[["Sí, tengo dos.","Yes, I have two."],["Soy de Senegal.","I'm from Senegal."],["Buenas tardes.","Good afternoon."]]},
    {q:["Es mi…","He is my…"], pic:"👦", o:[["hijo","son"],["madre","mother"],["abuela","grandmother"]]},
-   {q:["Mi madre y mi padre son mis…","My mother and father are my…"], o:[["padres","parents"],["hijos","children"],["abuelos","grandparents"]]}
+   {q:["Mi madre y mi padre son mis…","My mother and father are my…"], o:[["padres","parents"],["hijos","children"],["abuelos","grandparents"]]},
+   {q:["Escucha y toca","Listen and tap"], say:"abuelo", po:[["👴","abuelo","grandfather"],["👵","abuela","grandmother"],["👶","bebé","baby"]]},
+   {q:["¿Qué es?","What is it?"], pic:"🤗", o:[["un abrazo","a hug"],["un beso","a kiss"],["un bebé","a baby"]]}
   ],
   practice:[["Enseña una foto de tu familia y di quién es quién.","Show a photo of your family and say who is who."],["Escribe cuántos hijos o hermanos tienes.","Write how many children or siblings you have."]],
   trace:[["👩","madre"],["👨","padre"],["👦","hijo"],["👧","hija"]]
@@ -412,7 +433,9 @@ const ES_UNITS = [
   goal:["Nombrar alimentos básicos y comprar en una tienda.","Name basic foods and buy in a shop."],
   learn:[
    {h:["Alimentos","Food"], pics:[["🥖","pan","bread"],["🥛","leche","milk"],["🥚","huevos","eggs"],["🍚","arroz","rice"],["🍌","plátanos","bananas"],["🐟","pescado","fish"],["🍗","pollo","chicken"],["💧","agua","water"]]},
-   {h:["En la tienda","In the shop"], lines:[["Una barra de pan, por favor.","A loaf of bread, please."],["Quiero un kilo de plátanos.","I'd like a kilo of bananas."],["¿Cuánto es?","How much is it?"],["Son tres euros.","It's three euros."]], tip:["El plátano de Canarias es famoso en toda España.","Canary Island bananas are famous all over Spain."]}
+   {h:["En la tienda","In the shop"], lines:[["Una barra de pan, por favor.","A loaf of bread, please."],["Quiero un kilo de plátanos.","I'd like a kilo of bananas."],["¿Cuánto es?","How much is it?"],["Son tres euros.","It's three euros."]], tip:["El plátano de Canarias es famoso en toda España.","Canary Island bananas are famous all over Spain."]},
+   {h:["Más palabras: en la cesta","More words: in the basket"], pics:[["🍎🍌🍇","fruta","fruit"],["🥬","lechuga","lettuce"],["🧃","zumo","juice"],["🧈","mantequilla","butter"],["🥪","bocadillo","sandwich"],["🏪","tienda","shop"]],
+     lines:[["Un bocadillo de queso, por favor.","A cheese sandwich, please."],["La tienda abre a las nueve.","The shop opens at nine."]]}
   ],
   quiz:[
    {q:["Escucha y toca","Listen and tap"], say:"huevos", po:[["🥚","huevos","eggs"],["🥛","leche","milk"],["🍚","arroz","rice"]]},
@@ -420,7 +443,9 @@ const ES_UNITS = [
    {q:["Escucha y toca","Listen and tap"], say:"agua", po:[["💧","agua","water"],["🥖","pan","bread"],["🥚","huevos","eggs"]]},
    {q:["Para pedir algo con educación dices…","To ask for something politely you say…"], o:[["…, por favor.","…, please."],["Adiós.","Goodbye."],["Buenas noches.","Good night."]]},
    {q:["«¿Cuánto es?» quiere decir…","«¿Cuánto es?» means…"], o:[["¿Cuánto tengo que pagar?","How much do I have to pay?"],["¿Qué hora es?","What time is it?"],["¿Dónde vives?","Where do you live?"]]},
-   {q:["Pagas con dos billetes de 5 euros. Son…","You pay with two 5-euro notes. That's…"], pic:"💶💶", o:[["diez euros","ten euros"],["cinco euros","five euros"],["dos euros","two euros"]]}
+   {q:["Pagas con dos billetes de 5 euros. Son…","You pay with two 5-euro notes. That's…"], pic:"💶💶", o:[["diez euros","ten euros"],["cinco euros","five euros"],["dos euros","two euros"]]},
+   {q:["Escucha y toca","Listen and tap"], say:"zumo", po:[["🧃","zumo","juice"],["🥛","leche","milk"],["💧","agua","water"]]},
+   {q:["Compras el pan en la…","You buy bread at the…"], pic:"🏪", o:[["tienda","shop"],["fruta","fruit"],["cama","bed"]]}
   ],
   practice:[["Haz la lista de la compra con cinco alimentos en español.","Make a shopping list with five foods in Spanish."],["Compra algo en una tienda del barrio hablando en español.","Buy something in a local shop speaking Spanish."]],
   trace:[["🥖","pan"],["🥛","leche"],["💧","agua"],["🥚","huevos"]]
@@ -429,7 +454,9 @@ const ES_UNITS = [
   goal:["Nombrar las partes de la casa y los objetos más comunes.","Name the parts of the home and common objects."],
   learn:[
    {h:["En casa","At home"], pics:[["🏠","casa","house"],["🛏️","cama","bed"],["🛁","baño","bathroom"],["🍳","cocina","kitchen"],["🛋️","sofá","sofa"],["🚪","puerta","door"],["🪟","ventana","window"],["🔑","llave","key"]]},
-   {h:["Mi casa","My home"], lines:[["Vivo en un piso pequeño.","I live in a small flat."],["Tengo dos habitaciones.","I have two bedrooms."],["La cocina está a la derecha.","The kitchen is on the right."]]}
+   {h:["Mi casa","My home"], lines:[["Vivo en un piso pequeño.","I live in a small flat."],["Tengo dos habitaciones.","I have two bedrooms."],["La cocina está a la derecha.","The kitchen is on the right."]]},
+   {h:["Más palabras: dentro y fuera de casa","More words: inside and outside the home"], pics:[["📺","televisión","television"],["🏡","jardín","garden"],["🚗🏠","garaje","garage"],["🧹","escoba","broom"],["🧽","esponja","sponge"],["🧻","papel higiénico","toilet paper"]],
+     lines:[["La escoba está en la cocina.","The broom is in the kitchen."],["No hay papel higiénico en el baño.","There's no toilet paper in the bathroom."]]}
   ],
   quiz:[
    {q:["Escucha y toca","Listen and tap"], say:"cama", po:[["🛏️","cama","bed"],["🛋️","sofá","sofa"],["🚪","puerta","door"]]},
@@ -437,7 +464,9 @@ const ES_UNITS = [
    {q:["Escucha y toca","Listen and tap"], say:"cocina", po:[["🍳","cocina","kitchen"],["🛁","baño","bathroom"],["🛏️","cama","bed"]]},
    {q:["Para dormir uso la…","To sleep I use the…"], o:[["cama","bed"],["cocina","kitchen"],["ventana","window"]]},
    {q:["¿Qué es?","What is it?"], pic:"🛁", o:[["el baño","the bathroom"],["la puerta","the door"],["la llave","the key"]]},
-   {q:["Para abrir la puerta uso la…","To open the door I use the…"], o:[["llave","key"],["cama","bed"],["leche","milk"]]}
+   {q:["Para abrir la puerta uso la…","To open the door I use the…"], o:[["llave","key"],["cama","bed"],["leche","milk"]]},
+   {q:["Escucha y toca","Listen and tap"], say:"escoba", po:[["🧹","escoba","broom"],["🧽","esponja","sponge"],["🧻","papel higiénico","toilet paper"]]},
+   {q:["¿Qué es?","What is it?"], pic:"📺", o:[["la televisión","the television"],["la ventana","the window"],["el garaje","the garage"]]}
   ],
   practice:[["Dibuja tu casa y escribe el nombre de cada parte.","Draw your home and write the name of each room."],["Explica a un compañero cuántas habitaciones tiene tu casa.","Tell a classmate how many bedrooms your home has."]],
   trace:[["🏠","casa"],["🛏️","cama"],["🔑","llave"],["🚪","puerta"]]
@@ -447,7 +476,9 @@ const ES_UNITS = [
   learn:[
    {h:["El cuerpo","The body"], pics:[["👁️","ojo","eye"],["👂","oreja","ear"],["👃","nariz","nose"],["🦷","diente","tooth"],["✋","mano","hand"],["💪","brazo","arm"],["🦵","pierna","leg"],["🦶","pie","foot"]]},
    {h:["En el centro de salud","At the health centre"], pics:[["🤒","fiebre","fever"],["💊","pastillas","pills"],["📅","cita","appointment"],["🏥","centro de salud","health centre"]]},
-   {h:["Qué te pasa","What's wrong"], lines:[["Me duele la cabeza.","I have a headache."],["Me duele el pie.","My foot hurts."],["Tengo fiebre.","I have a temperature."],["Quiero pedir cita con el médico.","I want to make an appointment with the doctor."]], tip:["Si es muy grave, llama al <b>112</b>. Es gratis y te atienden también en inglés.","If it is very serious, call <b>112</b>. It is free and they also speak English."]}
+   {h:["Qué te pasa","What's wrong"], lines:[["Me duele la cabeza.","I have a headache."],["Me duele el pie.","My foot hurts."],["Tengo fiebre.","I have a temperature."],["Quiero pedir cita con el médico.","I want to make an appointment with the doctor."]], tip:["Si es muy grave, llama al <b>112</b>. Es gratis y te atienden también en inglés.","If it is very serious, call <b>112</b>. It is free and they also speak English."]},
+   {h:["Más palabras: la cabeza y la mascarilla","More words: head and face mask"], pics:[["🤕","cabeza","head"],["😷","mascarilla","face mask"]],
+     lines:[["Me duele mucho la cabeza.","My head hurts a lot."],["Tengo tos y llevo mascarilla.","I have a cough and I'm wearing a face mask."]]}
   ],
   quiz:[
    {q:["Escucha y toca","Listen and tap"], say:"pierna", po:[["🦵","pierna","leg"],["💪","brazo","arm"],["🦶","pie","foot"]]},
@@ -455,7 +486,9 @@ const ES_UNITS = [
    {q:["Escucha y toca","Listen and tap"], say:"Tengo fiebre", po:[["🤒","Tengo fiebre","I have a temperature"],["🦷","Me duele un diente","I have toothache"],["💊","Las pastillas","The pills"]]},
    {q:["Te duele aquí. Dices…","It hurts here. You say…"], pic:"🦷", o:[["Me duele un diente.","I have toothache."],["Me duele el pie.","My foot hurts."],["Tengo frío.","I'm cold."]]},
    {q:["Para ir al médico, primero pides…","To see the doctor, first you ask for…"], o:[["cita","an appointment"],["pan","bread"],["una llave","a key"]]},
-   {q:["Si es muy grave, llamas al…","If it is very serious, you call…"], o:[["112","112"],["010","010"],["020","020"]]}
+   {q:["Si es muy grave, llamas al…","If it is very serious, you call…"], o:[["112","112"],["010","010"],["020","020"]]},
+   {q:["Escucha y toca","Listen and tap"], say:"mascarilla", po:[["😷","mascarilla","face mask"],["💊","pastillas","pills"],["🤒","fiebre","fever"]]},
+   {q:["Te duele aquí. Te duele la…","It hurts here. The part that hurts is your…"], pic:"🤕", o:[["cabeza","head"],["pierna","leg"],["mano","hand"]]}
   ],
   practice:[["Señala y nombra cinco partes del cuerpo.","Point to and name five parts of the body."],["Practica en pareja: «¿Qué te pasa? —Me duele…».","Practise in pairs: «What's wrong? —My … hurts»."]],
   trace:[["✋","mano"],["🦶","pie"],["👁️","ojo"],["🦷","diente"]]
