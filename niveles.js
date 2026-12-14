@@ -11,7 +11,8 @@ const NIVELES = {
     { k: "INI", t: ["Inicial", "Beginner"], blocks: ["L", "H", "HR"] },
     { k: "A1", t: ["A1", "A1"], blocks: ["A1", "A1R"] },
     { k: "A2", t: ["A2", "A2"], blocks: ["A2", "A2R", "D2"] },
-    { k: "CCSE", t: ["CCSE", "CCSE"], blocks: ["CC", "CS"] }
+    { k: "CCSE", t: ["CCSE", "CCSE"], blocks: ["CC", "CS"] },
+    { k: "B1", t: ["B1", "B1"], blocks: ["B1"] }
   ] }
 };
 // El valor si es un nivel de ese curso; si no (o el curso no tiene niveles), null

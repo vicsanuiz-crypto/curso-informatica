@@ -426,6 +426,9 @@ details.nav-block > summary::-webkit-details-marker{display:none}
 .exam-task[hidden]{display:none}
 .x-ins{font-weight:600}
 .x-txt{background:var(--surface-2);border:1px solid var(--line);border-radius:10px;padding:12px 14px;white-space:pre-line;line-height:1.55;max-width:70ch}
+.t-intro{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;margin-bottom:12px}
+.t-q{white-space:pre-line}
+.t-trans{display:grid;gap:8px;margin-top:8px;white-space:normal}
 .x-letras{display:grid;gap:8px}
 .x-letras p{background:var(--surface-2);border:1px solid var(--line);border-radius:10px;padding:10px 12px;white-space:pre-line;line-height:1.5}
 .x-item{border-top:1px solid var(--line);padding-top:10px;display:grid;gap:8px}
@@ -562,6 +565,7 @@ const B = {
  A2:["A2 · Situaciones de la vida diaria","A2 · Daily life situations"],
  A2R:["A2 · Repaso de vocabulario","A2 · Vocabulary review"],
  D2:["DELE A2 · Simulacros","DELE A2 · Mock exams"],
+ B1:["B1 · Talleres del DELE","B1 · DELE workshops"],
  CC:["CCSE · España: leyes y sociedad","CCSE · Spain: laws and society"],
  CS:["CCSE · Simulacros","CCSE · Mock exams"]
 };
@@ -575,8 +579,8 @@ const COURSES = {
       d:["Usar la inteligencia artificial sin miedo: hablarle, pedirle bien, crear imágenes y vídeos y que no te engañen. Tres niveles.","Use artificial intelligence without fear: talk to it, ask well, create images and videos, and don't get tricked. Three levels."]},
  lo: {t:["LibreOffice","LibreOffice"], ic:"📝", blocks:["W","K"], word:["Unidad","Unit"], pernum:true,
       d:["El documento de texto (Writer) y la hoja de cálculo (Calc): cartas, currículum, tablas, sumas, gráficos y un presupuesto.","Text documents (Writer) and spreadsheets (Calc): letters, CV, tables, sums, charts and a budget."]},
- esp:{t:["Español interactivo","Interactive Spanish"], ic:"🗣️", blocks:["L","H","HR","A1","A1R","A2","A2R","D2","CC","CS"], word:["Lección","Lesson"], pernum:true,
-      d:["Desde cero hasta el CCSE: las letras, las primeras palabras, situaciones reales del día a día y la preparación del DELE A2 y del CCSE. Con dibujos, diálogos y audio.","From scratch to the CCSE: letters, first words, real everyday situations and preparation for the DELE A2 and the CCSE. With pictures, dialogues and audio."]}
+ esp:{t:["Español interactivo","Interactive Spanish"], ic:"🗣️", blocks:["L","H","HR","A1","A1R","A2","A2R","D2","CC","CS","B1"], word:["Lección","Lesson"], pernum:true,
+      d:["Desde cero hasta el CCSE: las letras, las primeras palabras, situaciones reales del día a día y la preparación del DELE A2, del CCSE y del DELE B1. Con dibujos, diálogos y audio.","From scratch to the CCSE: letters, first words, real everyday situations and preparation for the DELE A2, the CCSE and the DELE B1. With pictures, dialogues and audio."]}
 };
 const CKEYS = Object.keys(COURSES);
 
@@ -942,7 +946,7 @@ if (typeof ES_UNITS !== "undefined") U.push(...ES_UNITS);
 const unitsOf = c => U.filter(u=>u.c===c);
 function unitNum(u){ const C = COURSES[u.c], list = C.pernum ? U.filter(x=>x.c===u.c && x.b===u.b) : unitsOf(u.c); return list.indexOf(u) + 1; }
 // Los bloques de repaso de vocabulario (A1R…) numeran «Repaso 1, 2…» en vez de «Lección»
-function unitLabel(u){ const w = u.c === "esp" && /R$/.test(u.b) ? ["Repaso","Review"] : COURSES[u.c].word; return [`${w[0]} ${unitNum(u)}`, `${w[1]} ${unitNum(u)}`]; }
+function unitLabel(u){ const w = u.b === "B1" ? ["Taller","Workshop"] : u.c === "esp" && /R$/.test(u.b) ? ["Repaso","Review"] : COURSES[u.c].word; return [`${w[0]} ${unitNum(u)}`, `${w[1]} ${unitNum(u)}`]; }
 let CUR_C = "inf";   // curso que se está viendo
 let NIVEL = {ia:null, esp:null}; // nivel que asigna el docente en los cursos con niveles (ver niveles.js)
 // Bloques del nivel del alumno (o del nivel por defecto); null en los cursos sin niveles
@@ -1044,7 +1048,7 @@ function renderEntrar(){
    Se puede seguir probando hasta acertar (para aprender), pero ya no suma. */
 let ATT = null; // intento en curso: {u, first:{key:bool}}
 const RETRY = {}; // unidades en las que se ha pulsado "Repetir"
-function qTotal(u){ if (u.exam) return examItems(u).length; return u.quiz.length + (u.sort ? u.sort.items.length : 0); }
+function qTotal(u){ if (u.exam) return examItems(u).length; return u.quiz.length + (u.sort ? u.sort.items.length : 0) + (u.tarea ? u.tarea.items.length : 0); }
 function fmtNota(n){ return (Math.round(n*10)/10).toLocaleString("es-ES"); }
 function verdict(n){
   if (n >= 9) return ["¡Sobresaliente!","Outstanding!"];
@@ -1231,7 +1235,7 @@ function lwCls(s, max = 9){ return String(s).split(" ").some(w=>w.length > max) 
 function emCls(s){ if (!SEG_EM || !s) return ""; const g = [...SEG_EM.segment(String(s).replace(/\s+/g, ""))].map(x=>x.segment);
   return g.length > 1 && new Set(g).size > 1 ? " n" + Math.min(g.length, 3) : ""; }
 function learnCard(l){
-  let body = "";
+  let body = l.txt ? `<div class="x-txt"><span class="es">${l.txt}</span></div>` : "";
   if (l.p) body += `<p>${bi(l.p)}</p>`;
   if (l.list) body += `<ul class="terms">${l.list.map(x=>`<li><span class="es"><b>${x[0]}</b> ${x[1]}</span>${x[3]?`<span class="en" lang="en"><b>${x[2]}</b> ${x[3]}</span>`:""}</li>`).join("")}</ul>`;
   if (l.steps) body += `<ol class="howto-steps">${l.steps.map(s=>`<li>${bi(s)}</li>`).join("")}</ol>`;
@@ -1259,6 +1263,37 @@ function quizHTML(u){
       ? `<button class="opt opt-pic${lwCls(o[1])}" data-ok="${oi===0}" data-say="${escA(o[1])}"><span class="em${emCls(o[0])}" aria-hidden="true">${o[0]}</span>${bi([o[1],o[2]])}</button>`
       : `<button class="opt" data-ok="${oi===0}"${esp ? ` data-say="${escA(o[0])}"` : ""}>${bi(o)}</button>`).join("");
     return `<div class="q ${q.kind==="case"?"q-case":""}" data-u="${u.id}" data-q="${qi}">${head}${media}<div class="opts${isPic ? " opts-pic" : short ? " opts-short" : ""}">${btns}</div><p class="fb" hidden></p></div>`; }).join("");
+}
+/* ---------- B1 · la tarea del examen dentro de un taller ----------
+   Mismo formato que una tarea de simulacro (u.exam.tareas), pero sin reloj y con corrección al momento:
+   al acertar salen la explicación (w) y lo que se oía. El texto de la tarea va solo en español, como en el examen. */
+function qItem(u, k){ return k[0] === "t" ? u.tarea.items[+k.slice(1)] : u.quiz[+k]; }
+// En un programa de noticias, la persona de cada turno es «Noticia 1», «Noticia 2»…: hay un botón para cada una
+function esNoticias(t){ return (t.dlg || []).some(x=>x[0] === "Noticia 1"); }
+// Audio: "t" = entero; "i0" = el de la pregunta 1 (o la noticia 1)
+function tareaTurns(t, k){ if (k === "t") return t.dlg || []; const i = +k.slice(1); return t.items[i].dlg || (t.dlg || []).filter(x=>x[0] === "Noticia " + (i + 1)); }
+// Las noticias alternan las dos voces, como en la radio
+function tareaVoces(turns){ return turns.map(([w, x])=>{ const m = /^Noticia (\d+)$/.exec(w); return [m ? "voz" + (m[1] % 2) : w, x]; }); }
+function tPlayBtn(k, lab){ return `<button class="btn ghost x-play" data-tplay="${k}" data-lab="🔊 ${lab}">🔊 ${lab}</button>`; }
+// Transcripción: los turnos seguidos de la misma persona van juntos
+function transHTML(turns){ const g = []; turns.forEach(([w, x])=>{ const l = g[g.length-1]; if (l && l[0] === w) l[1] += " " + x; else g.push([w, x]); });
+  return `<div class="x-txt t-trans">${g.map(([w, x])=>`<p><b>${w}:</b> ${x}</p>`).join("")}</div>`; }
+function letrasHTML(t){ return t.letras ? `<div class="x-letras">${t.letras.map(([l, x])=>`<p><b>${l}.</b> ${x}</p>`).join("")}</div>` : ""; }
+function tareaHTML(u){
+  const t = u.tarea, n0 = u.quiz.length, nt = esNoticias(t);
+  const items = t.items.map((it, ii)=>{
+    const opts = it.o ? shuffle(it.o, u.id+"t"+ii).map(([o, oi], k)=>`<button class="opt" data-ok="${oi===0}"><b>${"ABC"[k]})</b> ${o}</button>`)
+                      : t.letras.map(([l])=>`<button class="opt" data-ok="${l===it.ok}">${l}</button>`);
+    const play = it.dlg ? tPlayBtn("i"+ii, "Escuchar") : nt ? tPlayBtn("i"+ii, "Escuchar la noticia " + (ii+1)) : "";
+    return `<div class="q" data-u="${u.id}" data-q="t${ii}"><p class="t-q"><b>${n0+ii+1}.</b> ${it.q}</p>${play ? `<div class="q-media">${play}</div>` : ""}<div class="opts${it.o ? "" : " opts-short"}">${opts.join("")}</div><p class="fb" hidden></p></div>`; }).join("");
+  return `<p class="sub">${bi(["La tarea del examen","The exam task"])}</p><p class="small-note">${bi(["Sin reloj. Cuando aciertes, lee la explicación.","No clock. When you get it right, read the explanation."])}</p>
+    <div class="tarea" data-u="${u.id}"><div class="card t-intro"><h3>${t.h}</h3><p class="x-ins">${t.ins}</p>${t.dlg ? tPlayBtn("t", nt ? "Escuchar el programa entero" : "Escuchar") : ""}${(t.txt || []).map(x=>`<div class="x-txt">${x}</div>`).join("")}${letrasHTML(t)}</div>${items}</div>`;
+}
+function tareaSolved(u, qd){
+  const k = qd.dataset.q; if (!u.tarea || k[0] !== "t") return;
+  const t = u.tarea, i = +k.slice(1), box = qd.closest(".tarea"); qd.dataset.solved = "1";
+  if (t.items[i].dlg || esNoticias(t)) qd.insertAdjacentHTML("beforeend", transHTML(tareaTurns(t, "i"+i)));
+  else if (t.dlg && !box.querySelector(".q:not([data-solved])")) box.insertAdjacentHTML("beforeend", `<div class="card"><h3>${bi(["Lo que se oía","What you heard"])}</h3>${transHTML(t.dlg)}</div>`);
 }
 function sortHTML(u){
   const s = u.sort;
@@ -1291,6 +1326,7 @@ function renderUnit(u){
     ${u.sim ? `<div class="sim" data-sim="${u.sim}" data-u="${u.id}">${SIMS[u.sim].html(u)}</div>` : ""}
     ${u.sort ? `<p class="sub">${bi(["Clasifique","Sort"])}</p>${sortHTML(u)}` : ""}
     <p class="sub">${bi(u.quiz.some(q=>q.kind==="case") ? ["Preguntas y supuestos prácticos","Questions and practical cases"] : ["Preguntas","Questions"])}</p>${quizHTML(u)}
+    ${u.tarea ? tareaHTML(u) : ""}
     ${scoreHTML(u)}
   </section>
   <section class="part"><h2><span class="pnum">${++p}</span> ${where[0]} <span class="en-inline">${where[1]}</span></h2>
@@ -1752,7 +1788,7 @@ function fichaESP(u){
   let n = 1;
   let h = `<section class="ficha f-esp"><div class="f-head"><div><p class="f-eyebrow">Aula Digital EIPA · ${C.t[0]} · ${B[u.b][0]} · ${lab[0]}</p><h2>${u.ic ? u.ic+" " : ""}${u.t[0]}</h2>${en(u.t[1])}</div><div class="f-id"><p>Nombre: ______________________</p><p>Fecha: _____________</p></div></div>`;
   const tr = u.trace || espPics(u).slice(0, 4).map(p=>[p[0], p[1]]);
-  h += `<h3>${n++}. Repasa y copia.${en("Trace and copy.")}</h3><table class="f-tr">${tr.map(t=>`<tr><td class="f-em">${t[0]}</td><td><span class="f-trace">${t[1]}</span></td><td class="f-copy-td"><div class="f-copy"></div></td></tr>`).join("")}</table>`;
+  if (u.b !== "B1") h += `<h3>${n++}. Repasa y copia.${en("Trace and copy.")}</h3><table class="f-tr">${tr.map(t=>`<tr><td class="f-em">${t[0]}</td><td><span class="f-trace">${t[1]}</span></td><td class="f-copy-td"><div class="f-copy"></div></td></tr>`).join("")}</table>`;
   const dg = (u.learn.find(l=>l.dlg) || {}).dlg;
   if (dg) h += `<h3>${n++}. Lee el diálogo.${en("Read the dialogue.")}</h3>${dg.map(t=>`<p class="f-dlg"><b>${t[0]}:</b> ${t[1]}${en(t[2])}</p>`).join("")}`;
   const pics = espPics(u), psh = shuffle(pics, u.id+"m");
@@ -1764,19 +1800,31 @@ function fichaESP(u){
   u.quiz.forEach((q,qi)=>{ const isPic = !!q.po, opts = shuffle(q.po || q.o, u.id+"q"+qi);
     const ask = q.say ? ["👂 Escucha a tu docente y marca.","Listen to your teacher and tick."] : q.q;
     h += `<div class="f-q"><p><b>${qi+1}.</b> ${ask[0]}${en(ask[1])}${q.pic ? ` <span class="f-em">${q.pic}</span>` : ""}</p>${q.txt ? `<p class="f-txt">${q.txt}</p>` : ""}${opts.map(([o])=>`<span class="f-opt"><span class="box">☐</span> ${isPic ? `<span class="f-em-s">${o[0]}</span> ${o[1]}` : o[0]}</span>`).join("")}</div>`; });
+  if (u.tarea) h += tareaFicha(u, n++);
   const ln = espLines(u);
   if (ln.length) h += `<h3>${n}. Lee y copia la frase.${en("Read and copy the sentence.")}</h3>${ln.map(x=>`<div class="f-lc"><p class="f-model">${x[0]}${en(x[1])}</p><div class="f-copy"></div></div>`).join("")}`;
   else h += `<h3>${n}. Escribe tu nombre.${en("Write your name.")}</h3><div class="f-copy"></div><div class="f-copy"></div>`;
   return h + `</section>`;
 }
+// La tarea del examen en papel. El audio se oye en el curso; las respuestas y la transcripción van solo en el solucionario.
+function tareaFicha(u, n){
+  const t = u.tarea, n0 = u.quiz.length, oye = t.dlg || t.items.some(it=>it.dlg);
+  return `<h3>${n}. La tarea del examen.${en("The exam task.")}</h3><p><b>${t.h}.</b> ${t.ins}</p>${oye ? `<p>👂 Escucha el audio en el curso, en este mismo taller.${en("Listen to the audio in the course, in this same workshop.")}</p>` : ""}${(t.txt || []).map(x=>`<p class="f-txt">${x}</p>`).join("")}${(t.letras || []).map(([l, x])=>`<p class="f-txt f-letra"><b>${l}.</b> ${x}</p>`).join("")}`
+    + t.items.map((it, ii)=>`<div class="f-q"><p class="t-q"><b>${n0+ii+1}.</b> ${it.q}</p>${(it.o ? shuffle(it.o, u.id+"t"+ii).map(([o], k)=>`${"ABC"[k]}) ${o}`) : t.letras.map(([l])=>l)).map(o=>`<span class="f-opt"><span class="box">☐</span> ${o}</span>`).join("")}</div>`).join("");
+}
+function tareaSol(u, n){
+  const t = u.tarea, n0 = u.quiz.length, au = t.dlg ? t.dlg : t.items.flatMap((it, ii)=>(it.dlg || []).map(([w, x])=>[`${n0+ii+1} · ${w}`, x]));
+  return `<p><b>${n}.</b> ${t.items.map((it, ii)=>`${n0+ii+1}: ${it.o ? "ABC"[shuffle(it.o, u.id+"t"+ii).findIndex(([,oi])=>oi===0)] + ") " + it.o[0] : it.ok}`).join(" · ")}</p>${au.length ? `<p><b>Audio.</b></p>${transHTML(au)}` : ""}`;
+}
 function solESP(u){
-  const lab = unitLabel(u); let n = u.learn.some(l=>l.dlg) ? 3 : 2;
+  const lab = unitLabel(u); let n = (u.learn.some(l=>l.dlg) ? 3 : 2) - (u.b === "B1" ? 1 : 0);
   let h = `<div class="sol-u"><h3>${COURSES[u.c].t[0]} · ${B[u.b][0]} · ${lab[0]}. ${u.t[0]}</h3>`;
   const pics = espPics(u);
   if (pics.length){ const psh = shuffle(pics, u.id+"m"), pos = {}; psh.forEach(([w,oi],i)=>{ pos[oi] = LETTERS[i]; });
     h += `<p><b>${n++}.</b> ${pics.map((p,i)=>`${i+1}-${pos[i]}`).join(" · ")}</p>`; }
   h += `<p><b>${n}.</b> ${u.quiz.map((q,qi)=>{ const opts = shuffle(q.po || q.o, u.id+"q"+qi), k = opts.findIndex(([,oi])=>oi===0), ok = q.po ? q.po[0][1] : q.o[0][0];
     return `${qi+1}: ${q.say ? `di «${q.say}» → ` : ""}${ok} (opción ${k+1})`; }).join(" · ")}</p>`;
+  if (u.tarea) h += tareaSol(u, n + 1);
   return h + `</div>`;
 }
 function fichaHTML(u){
@@ -1827,7 +1875,7 @@ function guideTable(c){
 function renderGuia(){
   return `<div class="prose">
   <h2>Guía docente · Aula Digital EIPA</h2>
-  <p>El Aula Digital reúne tres cursos de informática en orden: <b>1. Informática básica</b> (16 unidades), <b>2. La IA y Yo</b> (3 niveles de 12 sesiones) y <b>3. LibreOffice</b> (12 unidades de Writer y 12 de Calc). Además, <b>4. Español interactivo</b> va desde cero hasta el CCSE: empieza por las letras y sigue con el A1, el A2 (con simulacros del DELE A2) y la preparación del CCSE. Todos funcionan igual: explicación con botón «Escuchar», ejercicios con nota sobre 10 (cuenta el primer intento), tareas reales para marcar y ficha imprimible. Todos los textos llevan subtítulos en inglés.</p>
+  <p>El Aula Digital reúne tres cursos de informática en orden: <b>1. Informática básica</b> (16 unidades), <b>2. La IA y Yo</b> (3 niveles de 12 sesiones) y <b>3. LibreOffice</b> (12 unidades de Writer y 12 de Calc). Además, <b>4. Español interactivo</b> va desde cero hasta el CCSE: empieza por las letras y sigue con el A1, el A2 (con simulacros del DELE A2), la preparación del CCSE y el B1 (con talleres para el DELE B1). Todos funcionan igual: explicación con botón «Escuchar», ejercicios con nota sobre 10 (cuenta el primer intento), tareas reales para marcar y ficha imprimible. Todos los textos llevan subtítulos en inglés.</p>
   <p><b>Códigos de clase y panel.</b> Con un solo código, cada alumno guarda su progreso de los tres cursos. En el <a href="panel.html" target="_blank" rel="noopener">panel docente</a> ve las notas de cada curso en su pestaña y, en La IA y Yo, asigna el nivel de cada persona.</p>
   <p><b>Registro.</b> Informática y LibreOffice tratan de usted; La IA y Yo y Español interactivo tutean.</p>
   <ul class="toc"><li><a href="#g-inf">1. Informática básica</a></li><li><a href="#g-ia">2. La IA y Yo</a></li><li><a href="#g-lo">3. LibreOffice</a></li><li><a href="#g-esp">4. Español interactivo</a></li></ul>
@@ -1870,7 +1918,7 @@ function renderGuia(){
   ${guideTable("lo")}
 
   <h2 id="g-esp">4 · Español interactivo</h2>
-  <p>Curso de alfabetización y primeros pasos en español (pre-A1 → A2) para quien empieza de cero con el idioma o con la lectura. Todo se puede hacer tocando dibujos y escuchando: cada palabra, sílaba y frase suena al tocarla (voz del aparato en español).</p>
+  <p>Curso de alfabetización y primeros pasos en español (pre-A1 → B1) para quien empieza de cero con el idioma o con la lectura. Todo se puede hacer tocando dibujos y escuchando: cada palabra, sílaba y frase suena al tocarla (voz del aparato en español).</p>
   <ul>
    <li><b>Leer y escribir (L1–L16):</b> las vocales y las letras m, p, l, s, t, n, d, f, r suave, c/qu, b/v, g/gu, j, ll/y, ñ y ch, con sílabas, palabras con dibujo y frases cortas. Es el mismo orden que siguen las fichas de iniciación a la lectura.</li>
    <li><b>Hablar y entender (H1–H8):</b> saludos, presentarse, números hasta el 20, colores y ropa, familia, comida y compras, la casa, y el cuerpo y el médico.</li>
@@ -1879,9 +1927,10 @@ function renderGuia(){
    <li><b>DELE A2 · Simulacros (S1–S3):</b> tres exámenes de práctica con el formato del DELE A2. Leer (60 min, 4 tareas, 25 preguntas) y Escuchar (40 min, 4 tareas, 25 preguntas) se hacen en la app, cada prueba en una sesión distinta: hay reloj, no hay subtítulos ni corrección hasta entregar, y cada audio se puede escuchar dos veces. Si se recarga la página, la prueba sigue donde estaba. La app da la nota sobre 10 y los puntos DELE sobre 25, que se ven en el panel. Escribir (45 min) y Hablar (12 min y otros 12 de preparación) van en la ficha imprimible de cada simulacro y los corrige el docente con su plantilla. Para el «Apto» hacen falta 30 puntos en Leer + Escribir y otros 30 en Escuchar + Hablar. Las voces del aparato suenan más artificiales que las grabaciones del examen: conviene avisar al alumnado. Para ver la próxima convocatoria: <a href="https://cervantes.org/es/examenes/dele" target="_blank" rel="noopener">exámenes DELE del Instituto Cervantes</a>.</li>
    <li><b>CCSE · Lecciones (CC·1–CC·12):</b> doce lecciones para preparar el CCSE (Conocimientos Constitucionales y Socioculturales de España): la Constitución, el Rey y las lenguas; las Cortes, el Gobierno y las elecciones; la justicia y la seguridad; comunidades, cabildos y ayuntamientos; derechos y libertades; deberes e igualdad; el territorio; la geografía; historia, monumentos, fiestas y música; literatura, cine, ciencia y deporte; documentos, trámites y servicios; y la vida diaria. Las preguntas de la app son propias y solo enseñan lo que dice el manual oficial. El examen usa las 300 preguntas literales de ese manual: cada lección dice cuáles practicar en paralelo («Haz en el manual las preguntas…») y entre las doce se cubren todas. El manual y la información del examen están en <a href="https://cervantes.org/es/examenes/ccse" target="_blank" rel="noopener">el CCSE del Instituto Cervantes</a>.</li>
    <li><b>CCSE · Simulacros (S1–S3):</b> tres exámenes de práctica, cada uno con 25 preguntas propias en 45 minutos, repartidas por las cinco tareas del examen (10, 3, 2, 3 y 7). Se hacen en la app sin subtítulos ni corrección hasta entregar; si se recarga la página, la prueba sigue donde estaba. El resultado da los aciertos sobre 25 y el «Apto» con 15 aciertos, y cada fallo trae una frase que explica la respuesta. El tiempo, el número de preguntas y los aciertos para el «Apto» son las cifras que circulan sobre el examen y no se han confirmado en una fuente oficial. Como el examen real usa las preguntas literales del manual, conviene acabar la preparación con ellas: <a href="https://cervantes.org/es/examenes/ccse" target="_blank" rel="noopener">el CCSE del Instituto Cervantes</a>.</li>
+   <li><b>B1 · Talleres del DELE (Taller 1–10):</b> un taller por cada tarea de Leer (1–5) y de Escuchar (6–10) del DELE B1. Cada taller explica la tarea, trae las palabras de un tema, un punto de gramática y un ejemplo resuelto, y termina con seis preguntas cortas y una tarea completa como la del examen, con otras seis. La tarea se hace sin reloj y se corrige al momento: cada acierto trae una frase que explica la respuesta. El audio se puede repetir y lo que se oía sale escrito después de contestar. Los textos y los audios son propios y tienen la extensión de los del examen. Las voces del aparato suenan más planas que las grabaciones y no tienen los acentos de España y de América del examen: conviene oír también los audios oficiales. Una de las tareas de clase prepara Escribir o Hablar. Para ver la próxima convocatoria: <a href="https://cervantes.org/es/examenes/dele" target="_blank" rel="noopener">exámenes DELE del Instituto Cervantes</a>.</li>
    <li><b>Repasos de vocabulario (R1…):</b> al final de los niveles Inicial (2), A1 (4) y A2 (4). Cada repaso junta por temas palabras ya vistas en las lecciones con otras nuevas, y tiene su cuestionario con nota y su ficha.</li>
-   <li><b>Niveles:</b> el nivel de cada alumno (Inicial, A1, A2 o CCSE) se elige en el panel, pestaña Español. El curso le abre ese nivel; los demás siguen disponibles, plegados.</li>
-   <li><b>Ficha imprimible:</b> repaso de palabras en letra punteada, unir dibujo y palabra, las preguntas de la lección y una frase para copiar.</li>
+   <li><b>Niveles:</b> el nivel de cada alumno (Inicial, A1, A2, CCSE o B1) se elige en el panel, pestaña Español. El curso le abre ese nivel; los demás siguen disponibles, plegados.</li>
+   <li><b>Ficha imprimible:</b> repaso de palabras en letra punteada, unir dibujo y palabra, las preguntas de la lección y una frase para copiar. En los talleres del B1 no hay letra punteada y la ficha lleva también la tarea del examen.</li>
   </ul>
   <p><b>Sesión tipo:</b> presentar las palabras con el proyector y repetirlas en voz alta (10 min) · cada persona toca y escucha en su aparato, con auriculares si hay (15 min) · preguntas con nota (10 min) · ficha en papel (15 min) · cierre con una frase de la lección (5 min). Si el aparato no tiene voz en español, la lección lo avisa: se puede instalar en los ajustes de voz del sistema.</p>
   ${guideTable("esp")}
@@ -1951,6 +2000,7 @@ const TR_PAT = [
   [/^Practise these questions in the official manual \(pages (.+)\)\.$/, m=>`Entraîne-toi à ces questions dans le manuel officiel (pages ${m[1]}).`],
   [/^Mock exam (\d+)$/, m=>`Examen blanc ${m[1]}`],
   [/^Mock exam (\d+) · (Reading|Listening)$/, m=>`Examen blanc ${m[1]} · ${m[2]==="Reading" ? "Lecture" : "Écoute"}`],
+  [/^Workshop (\d+)$/, m=>`Atelier ${m[1]}`],
   [/^Right answers: (\d+) of (\d+)\.$/, m=>`Bonnes réponses : ${m[1]} sur ${m[2]}.`],
   [/^✔ Well done! ?([\s\S]*)$/, m=>"✔ Très bien ! " + trEN(m[1])],
   [/^Quizzes done: (\d+) of (\d+)\.(?: Average \(best marks\): ([\d.,]+)\.)?$/, m=>`Questionnaires faits : ${m[1]} sur ${m[2]}.` + (m[3] ? ` Moyenne (meilleures notes) : ${m[3]}.` : "")],
@@ -2024,14 +2074,18 @@ document.addEventListener("click", e=>{
     if (e.target.closest("[data-exam-start]")){ examStart(exU); return; }
     if (e.target.closest("[data-exam-deliver]")){ if (confirm("¿Entregar la prueba? Ya no podrás cambiar las respuestas.")) examDeliver(exU); return; }
   }
+  const tp = e.target.closest("[data-tplay]");
+  if (tp){ const on = tp.dataset.on; hush(); if (on) return; // al callar, el botón que sonaba vuelve a su texto
+    const u = U.find(x=>x.id===tp.closest(".tarea").dataset.u); tp.dataset.on = "1"; tp.textContent = "⏹ Parar";
+    speakDialog(tareaVoces(tareaTurns(u.tarea, tp.dataset.tplay)), ()=>{ delete tp.dataset.on; tp.textContent = tp.dataset.lab; }); return; }
   const sy = e.target.closest("[data-say]");
   if (sy && !sy.classList.contains("opt")){ speak(sy.dataset.say, sayRate(sy.dataset.say), +sy.dataset.sp || 0); return; }
   const opt = e.target.closest(".opt");
   if (opt && opt.dataset.say) speak(opt.dataset.say, sayRate(opt.dataset.say));
-  if (opt && !opt.disabled){ const qd = opt.closest(".q"), u = U.find(x=>x.id===qd.dataset.u), q = u.quiz[+qd.dataset.q], fb = qd.querySelector(".fb");
+  if (opt && !opt.disabled){ const qd = opt.closest(".q"), u = U.find(x=>x.id===qd.dataset.u), q = qItem(u, qd.dataset.q), fb = qd.querySelector(".fb");
     fb.hidden = false;
     recordAnswer(u, "q"+qd.dataset.q, opt.dataset.ok==="true");
-    if (opt.dataset.ok==="true"){ opt.classList.add("ok"); qd.querySelectorAll(".opt").forEach(b=>b.disabled = true); fb.className = "fb ok"; fb.innerHTML = okHTML(q.w); }
+    if (opt.dataset.ok==="true"){ opt.classList.add("ok"); qd.querySelectorAll(".opt").forEach(b=>b.disabled = true); fb.className = "fb ok"; fb.innerHTML = okHTML(q.w); tareaSolved(u, qd); }
     else { opt.classList.add("bad"); fb.className = "fb bad"; fb.innerHTML = bi(u.c==="esp" ? ["✘ No. Prueba otra vez.","✘ No. Try again."] : ["✘ No es correcto. Inténtelo otra vez.","✘ Not correct. Try again."]); }
     return; }
   const sb = e.target.closest(".sbtn");
@@ -2052,7 +2106,7 @@ document.addEventListener("click", e=>{
   const rt = e.target.closest("[data-retry]");
   if (rt){ const id = rt.dataset.retry, u = U.find(x=>x.id===id);
     // nuevo intento: la nota guardada se mantiene hasta terminar el siguiente
-    RETRY[id] = true; ATT = null;
+    RETRY[id] = true; ATT = null; if (u.tarea) hush();
     $("#main").innerHTML = renderUnit(u); $("#main").querySelectorAll("[data-sim]").forEach(el=>SIMS[el.dataset.sim].init(el));
     const first = document.querySelector(".sort-item, .q"); if (first) first.scrollIntoView({block:"center"});
     return; }
