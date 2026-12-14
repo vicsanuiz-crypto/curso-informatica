@@ -307,7 +307,8 @@ body.esp-on main{font-size:1.06rem}
 .f-dlg{margin:4px 0;font-size:13pt}
 .f-foto{max-width:440px;margin:6px auto}
 .f-foto svg{width:100%;height:auto;display:block}
-.f-chk{margin:3px 0}
+.f-chks{columns:2;column-gap:24px;break-inside:avoid}.ficha .f-chk{margin:0 0 6px}
+.f-junto,.f-esq tr{break-inside:avoid}
 .f-esq{width:100%;border-collapse:collapse;margin-top:6px}
 .f-esq td{border:1px solid #777;padding:6px 8px;height:52px;vertical-align:top}
 .f-esq td:first-child{width:34%}
@@ -1823,7 +1824,7 @@ function fichaESP(u){
   if (pt) h += `<h3>${n++}. ${fo ? "Mira la foto y lee" : "Lee"} el texto de ejemplo.${en(fo ? "Look at the picture and read the model text." : "Read the model text.")}</h3>${fo ? `<div class="f-foto">${SVG[fo.img]}</div>` : ""}${pt.partes.map(([es, tr, tx])=>`<p class="f-dlg">${es ? `<b>${es}.</b> ` : ""}${tx}</p>`).join("")}`;
   const pics = espPics(u), psh = shuffle(pics, u.id+"m");
   if (pics.length){
-    h += `<h3>${n++}. Une el dibujo con la palabra. Escribe la letra.${en("Match the picture with the word. Write the letter.")}</h3><table class="f-match f-match-esp">`;
+    h += `<h3>${n++}. Une el dibujo con la palabra. Escribe la letra.${en("Match the picture with the word. Write the letter.")}</h3><table class="f-match f-match-esp${/^cc/.test(u.id) ? "" : " f-junto"}">`;
     pics.forEach((p,i)=>{ const w = psh[i][0]; h += `<tr><td>____ ${i+1}. <span class="f-em">${p[0]}</span></td><td><b>${LETTERS[i]}.</b> <span class="f-word">${w[1]}</span></td></tr>`; });
     h += `</table>`; }
   h += `<h3>${n++}. Marca la respuesta.${en("Tick the answer.")}</h3>`;
@@ -1841,8 +1842,8 @@ function fichaESP(u){
 function exprFicha(u, n){
   const x = u.expr;
   return `<h3>${n}. La tarea del examen.${en("The exam task.")}</h3><p><b>${x.h} · ${x.med}.</b> ${x.ins}</p>${x.img ? `<div class="f-foto">${SVG[x.img]}</div>` : ""}${(x.txt || []).map(t=>`<p class="f-txt">${t}</p>`).join("")}`
-    + (x.lineas ? `<div class="f-lines">${'<div class="f-line"></div>'.repeat(x.lineas)}</div><p><b>Antes de entregarlo, comprueba:</b>${en("Before you hand it in, check:")}</p>${x.lista.map(t=>`<p class="f-chk"><span class="box">☐</span> ${t[0]}${en(t[1])}</p>`).join("")}`
-      : `<p><b>Tu esquema.</b> Escribe solo palabras, no frases enteras.${en("Your outline. Write only words, not whole sentences.")}</p><table class="f-esq">${x.esquema.map(t=>`<tr><td>${t[0]}${en(t[1])}</td><td></td></tr>`).join("")}</table>`);
+    + (x.lineas ? `<div class="f-lines">${'<div class="f-line"></div>'.repeat(x.lineas)}</div><div class="f-junto"><p><b>Antes de entregarlo, comprueba:</b>${en("Before you hand it in, check:")}</p><div class="f-chks">${x.lista.map(t=>`<p class="f-chk"><span class="box">☐</span> ${t[0]}${en(t[1])}</p>`).join("")}</div></div>`
+      : `<div class="f-junto"><p><b>Tu esquema.</b> Escribe solo palabras, no frases enteras.${en("Your outline. Write only words, not whole sentences.")}</p><table class="f-esq">${x.esquema.map(t=>`<tr><td>${t[0]}${en(t[1])}</td><td></td></tr>`).join("")}</table></div>`);
 }
 // La tarea del examen en papel. El audio se oye en el curso; las respuestas y la transcripción van solo en el solucionario.
 function tareaFicha(u, n){
@@ -1863,6 +1864,7 @@ function solESP(u){
   h += `<p><b>${n}.</b> ${u.quiz.map((q,qi)=>{ const opts = shuffle(q.po || q.o, u.id+"q"+qi), k = opts.findIndex(([,oi])=>oi===0), ok = q.po ? q.po[0][1] : q.o[0][0];
     return `${qi+1}: ${q.say ? `di «${q.say}» → ` : ""}${ok} (opción ${k+1})`; }).join(" · ")}</p>`;
   if (u.tarea) h += tareaSol(u, n + 1);
+  if (u.expr) h += `<p><b>${n + 1}.</b> ${u.expr.h}: la corrige el docente.</p>`;
   return h + `</div>`;
 }
 function fichaHTML(u){
