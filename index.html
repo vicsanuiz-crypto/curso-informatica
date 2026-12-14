@@ -115,7 +115,7 @@ main{min-width:0}
 /* Unidad */
 .unit-head{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:22px}
 .eyebrow{font-size:.85rem;color:var(--muted);font-weight:700;letter-spacing:.03em}
-.unit-head h1{margin-top:4px}
+.unit-head h1{margin-top:4px}.unit-head h1.lw{font-size:1.6rem;font-size:min(2rem,7.1vw)}
 .unit-head .h1en{font-size:1.1rem}
 .goal{margin-top:12px;padding:10px 14px;background:var(--surface-2);border-radius:10px;border-left:5px solid var(--mark)}
 .toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:14px}
@@ -559,6 +559,7 @@ const B = {
  A1:["A1 · Situaciones de cada día","A1 · Everyday situations"],
  A1R:["A1 · Repaso de vocabulario","A1 · Vocabulary review"],
  A2:["A2 · Situaciones de la vida diaria","A2 · Daily life situations"],
+ A2R:["A2 · Repaso de vocabulario","A2 · Vocabulary review"],
  D2:["DELE A2 · Simulacros","DELE A2 · Mock exams"],
  CC:["CCSE · España: leyes y sociedad","CCSE · Spain: laws and society"],
  CS:["CCSE · Simulacros","CCSE · Mock exams"]
@@ -573,7 +574,7 @@ const COURSES = {
       d:["Usar la inteligencia artificial sin miedo: hablarle, pedirle bien, crear imágenes y vídeos y que no te engañen. Tres niveles.","Use artificial intelligence without fear: talk to it, ask well, create images and videos, and don't get tricked. Three levels."]},
  lo: {t:["LibreOffice","LibreOffice"], ic:"📝", blocks:["W","K"], word:["Unidad","Unit"], pernum:true,
       d:["El documento de texto (Writer) y la hoja de cálculo (Calc): cartas, currículum, tablas, sumas, gráficos y un presupuesto.","Text documents (Writer) and spreadsheets (Calc): letters, CV, tables, sums, charts and a budget."]},
- esp:{t:["Español interactivo","Interactive Spanish"], ic:"🗣️", blocks:["L","H","A1","A1R","A2","D2","CC","CS"], word:["Lección","Lesson"], pernum:true,
+ esp:{t:["Español interactivo","Interactive Spanish"], ic:"🗣️", blocks:["L","H","A1","A1R","A2","A2R","D2","CC","CS"], word:["Lección","Lesson"], pernum:true,
       d:["Desde cero hasta el CCSE: las letras, las primeras palabras, situaciones reales del día a día y la preparación del DELE A2 y del CCSE. Con dibujos, diálogos y audio.","From scratch to the CCSE: letters, first words, real everyday situations and preparation for the DELE A2 and the CCSE. With pictures, dialogues and audio."]}
 };
 const CKEYS = Object.keys(COURSES);
@@ -1224,8 +1225,8 @@ function renderCourse(c){
 // Dibujo combinado (👰💔🤵): 2 o 3 emojis distintos se ven más pequeños para caber en el móvil.
 // El mismo emoji repetido (💶💶) es para contar y se queda como está.
 const SEG_EM = typeof Intl !== "undefined" && Intl.Segmenter ? new Intl.Segmenter("es", {granularity:"grapheme"}) : null;
-// Palabra larga (11 letras o más): la letra se ajusta al ancho de la tarjeta para que no se parta a media palabra
-function lwCls(s){ return String(s).split(" ").some(w=>w.length > 10) ? " lw" : ""; }
+// Palabra larga (10 letras o más): la letra se ajusta al ancho de la tarjeta para que no se parta a media palabra
+function lwCls(s, max = 9){ return String(s).split(" ").some(w=>w.length > max) ? " lw" : ""; }
 function emCls(s){ if (!SEG_EM || !s) return ""; const g = [...SEG_EM.segment(String(s).replace(/\s+/g, ""))].map(x=>x.segment);
   return g.length > 1 && new Set(g).size > 1 ? " n" + Math.min(g.length, 3) : ""; }
 function learnCard(l){
@@ -1275,7 +1276,7 @@ function renderUnit(u){
   let p = 0;
   let h = `<div class="unit-head">
     <p class="eyebrow">${C.t[0]} · ${B[u.b][0]} · ${lab[0]}${u.c==="inf" ? " · " + DEV[u.dev][0] : ""}</p>
-    <h1>${u.ic ? `<span class="u-ic" aria-hidden="true">${u.ic}</span> ` : ""}${u.t[0]}</h1><p class="en h1en" lang="en">${u.t[1]}</p>
+    <h1 class="${lwCls(u.t[0], 12)}">${u.ic ? `<span class="u-ic" aria-hidden="true">${u.ic}</span> ` : ""}${u.t[0]}</h1><p class="en h1en" lang="en">${u.t[1]}</p>
     ${u.goal ? `<p class="goal"><b>${u.c==="ia" || u.c==="esp" ? "Vas a aprender:" : "Va a aprender:"}</b> ${bi(u.goal)}</p>` : ""}
     ${u.c==="esp" ? `<p class="tip no-print" id="novoice" hidden>🔇 ${bi(["Este aparato no tiene voz en español. Pide ayuda a tu docente.","This device has no Spanish voice. Ask your teacher for help."])}</p>` : ""}
     <div class="toolbar no-print">
@@ -1326,7 +1327,7 @@ function examPractice(u){
 function examHead(u, sub){
   const C = COURSES[u.c];
   return `<div class="unit-head"><p class="eyebrow">${C.t[0]} · ${B[u.b][0]}</p>
-    <h1>${u.ic ? `<span class="u-ic" aria-hidden="true">${u.ic}</span> ` : ""}${u.t[0]}</h1>${sub ? `<p class="en h1en" lang="en">${u.t[1]}</p>` : ""}`;
+    <h1 class="${lwCls(u.t[0], 12)}">${u.ic ? `<span class="u-ic" aria-hidden="true">${u.ic}</span> ` : ""}${u.t[0]}</h1>${sub ? `<p class="en h1en" lang="en">${u.t[1]}</p>` : ""}`;
 }
 function examEntry(u){
   const E = u.exam, esc = E.prueba==="escuchar";
