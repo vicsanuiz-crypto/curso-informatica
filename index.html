@@ -315,6 +315,7 @@ body.esp-on main{font-size:1.06rem}
 .opt.opt-pic{display:flex;flex-direction:column;align-items:center;text-align:center;gap:2px;padding:10px 6px}
 .opt-pic .em{font-size:2.5rem}
 .opt-pic .es{font-weight:700}
+.pic.lw .es{font-size:1rem;font-size:min(1.15rem,12.5cqi)}.opt-pic.lw .es{font-size:.95rem;font-size:min(1em,12.5cqi)}
 body.esp-on .opt{font-size:1.12rem}
 .opts.opts-short{grid-template-columns:repeat(auto-fill,minmax(88px,1fr))}
 body.esp-on .opts-short .opt{font-size:1.8rem;font-weight:700;text-align:center;padding:8px 10px}
@@ -1223,6 +1224,8 @@ function renderCourse(c){
 // Dibujo combinado (👰💔🤵): 2 o 3 emojis distintos se ven más pequeños para caber en el móvil.
 // El mismo emoji repetido (💶💶) es para contar y se queda como está.
 const SEG_EM = typeof Intl !== "undefined" && Intl.Segmenter ? new Intl.Segmenter("es", {granularity:"grapheme"}) : null;
+// Palabra larga (11 letras o más): la letra se ajusta al ancho de la tarjeta para que no se parta a media palabra
+function lwCls(s){ return String(s).split(" ").some(w=>w.length > 10) ? " lw" : ""; }
 function emCls(s){ if (!SEG_EM || !s) return ""; const g = [...SEG_EM.segment(String(s).replace(/\s+/g, ""))].map(x=>x.segment);
   return g.length > 1 && new Set(g).size > 1 ? " n" + Math.min(g.length, 3) : ""; }
 function learnCard(l){
@@ -1231,8 +1234,8 @@ function learnCard(l){
   if (l.list) body += `<ul class="terms">${l.list.map(x=>`<li><span class="es"><b>${x[0]}</b> ${x[1]}</span>${x[3]?`<span class="en" lang="en"><b>${x[2]}</b> ${x[3]}</span>`:""}</li>`).join("")}</ul>`;
   if (l.steps) body += `<ol class="howto-steps">${l.steps.map(s=>`<li>${bi(s)}</li>`).join("")}</ol>`;
   if (l.android) body += `<div class="dev-only android"><span class="devtag">Android</span><p>${bi(l.android)}</p></div><div class="dev-only iphone"><span class="devtag">iPhone</span><p>${bi(l.iphone)}</p></div>`;
-  if (l.pics) body += `<div class="pics">${l.pics.map(p=>`<button class="pic" data-say="${escA(p[1])}"><span class="em${emCls(p[0])}" aria-hidden="true">${p[0]}</span>${bi([p[1],p[2]])}</button>`).join("")}</div>`;
-  if (l.words) body += `<div class="pics">${l.words.map(w=>`<button class="pic word" data-say="${escA(w[0])}">${bi([w[0],w[1]])}</button>`).join("")}</div>`;
+  if (l.pics) body += `<div class="pics">${l.pics.map(p=>`<button class="pic${lwCls(p[1])}" data-say="${escA(p[1])}"><span class="em${emCls(p[0])}" aria-hidden="true">${p[0]}</span>${bi([p[1],p[2]])}</button>`).join("")}</div>`;
+  if (l.words) body += `<div class="pics">${l.words.map(w=>`<button class="pic word${lwCls(w[0])}" data-say="${escA(w[0])}">${bi([w[0],w[1]])}</button>`).join("")}</div>`;
   if (l.tiles) body += `<div class="tiles">${l.tiles.map(t=>`<button class="tile" data-say="${escA(t)}">${t}</button>`).join("")}</div>`;
   if (l.dlg){ const who = [...new Set(l.dlg.map(t=>t[0]))];
     body += `<div class="dlg">${l.dlg.map(t=>{ const sp = who.indexOf(t[0]) === 1 ? 1 : 0;
@@ -1251,7 +1254,7 @@ function quizHTML(u){
     const media = q.pic || q.say ? `<div class="q-media">${q.pic ? `<span class="q-pic${emCls(q.pic)}" aria-hidden="true">${q.pic}</span>` : ""}${q.say ? `<button class="say-btn big" data-say="${escA(q.say)}">🔊 Escucha <span class="en-inline">Listen</span></button>` : ""}</div>` : "";
     const short = esp && !isPic && opts.every(([o])=>o[0].length<=4);
     const btns = opts.map(([o,oi])=> isPic
-      ? `<button class="opt opt-pic" data-ok="${oi===0}" data-say="${escA(o[1])}"><span class="em${emCls(o[0])}" aria-hidden="true">${o[0]}</span>${bi([o[1],o[2]])}</button>`
+      ? `<button class="opt opt-pic${lwCls(o[1])}" data-ok="${oi===0}" data-say="${escA(o[1])}"><span class="em${emCls(o[0])}" aria-hidden="true">${o[0]}</span>${bi([o[1],o[2]])}</button>`
       : `<button class="opt" data-ok="${oi===0}"${esp ? ` data-say="${escA(o[0])}"` : ""}>${bi(o)}</button>`).join("");
     return `<div class="q ${q.kind==="case"?"q-case":""}" data-u="${u.id}" data-q="${qi}">${head}${media}<div class="opts${isPic ? " opts-pic" : short ? " opts-short" : ""}">${btns}</div><p class="fb" hidden></p></div>`; }).join("");
 }
