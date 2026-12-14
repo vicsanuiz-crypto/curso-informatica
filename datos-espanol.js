@@ -493,6 +493,64 @@ const ES_UNITS = [
   practice:[["Señala y nombra cinco partes del cuerpo.","Point to and name five parts of the body."],["Practica en pareja: «¿Qué te pasa? —Me duele…».","Practise in pairs: «What's wrong? —My … hurts»."]],
   trace:[["✋","mano"],["🦶","pie"],["👁️","ojo"],["🦷","diente"]]
 },
+{ id:"ehr1", c:"esp", b:"HR", ic:"😀", t:["Las personas, la ropa y la comida","People, clothes and food"],
+  goal:["Repasar las palabras de la familia, el cuerpo, la ropa y la comida, y aprender otras nuevas.","Review the words for family, the body, clothes and food, and learn new ones."],
+  learn:[
+   {h:["La familia y cómo estás","Family and how you feel"], pics:[["👩","madre","mother"],["👨","padre","father"],["👧","hija","daughter"],["👴","abuelo","grandfather"],["😀","feliz","happy"],["😂","reír","to laugh"],["😭","llorar","to cry"],["😴","tengo sueño","I'm sleepy"]],
+     lines:[["Mi hija está muy feliz.","My daughter is very happy."],["Tengo sueño. Me voy a la cama.","I'm sleepy. I'm going to bed."]]},
+   {h:["El cuerpo y la salud","The body and health"], pics:[["🤕","cabeza","head"],["✋","mano","hand"],["🦶","pie","foot"],["💊","pastillas","pills"],["😖","me duele…","my… hurts"],["🧼✋","lavarse las manos","to wash your hands"],["🚭","no fumar","no smoking"],["🦽","silla de ruedas","wheelchair"]],
+     lines:[["Me duele la mano.","My hand hurts."],["Me lavo las manos antes de comer.","I wash my hands before eating."]]},
+   {h:["La ropa y los colores","Clothes and colours"], pics:[["🔴","rojo","red"],["🔵","azul","blue"],["👕","camiseta","T-shirt"],["👖","pantalón","trousers"],["👒","sombrero","hat"],["🧣","bufanda","scarf"],["👡","sandalias","sandals"],["🩳","pantalón corto","shorts"]],
+     lines:[["En la playa llevo sandalias y sombrero.","At the beach I wear sandals and a hat."],["La bufanda es roja.","The scarf is red."]]},
+   {h:["La comida","Food"], pics:[["🥖","pan","bread"],["🥛","leche","milk"],["🍚","arroz","rice"],["🐟","pescado","fish"],["🍟","papas fritas","chips"],["🍦","helado","ice cream"],["🍓","fresas","strawberries"],["🦐","gambas","prawns"]],
+     lines:[["Quiero pescado con papas fritas.","I'd like fish and chips."],["Un helado de fresa, por favor.","A strawberry ice cream, please."]]}
+  ],
+  quiz:[
+   {q:["Escucha y toca","Listen and tap"], say:"pantalón corto", po:[["🩳","pantalón corto","shorts"],["👖","pantalón","trousers"],["👕","camiseta","T-shirt"]]},
+   {q:["Escucha y toca","Listen and tap"], say:"llorar", po:[["😭","llorar","to cry"],["😂","reír","to laugh"],["😀","feliz","happy"]]},
+   {q:["Escucha y toca","Listen and tap"], say:"gambas", po:[["🦐","gambas","prawns"],["🐟","pescado","fish"],["🍓","fresas","strawberries"]]},
+   {q:["Escucha y toca","Listen and tap"], say:"silla de ruedas", po:[["🦽","silla de ruedas","wheelchair"],["🧼✋","lavarse las manos","to wash your hands"],["🚭","no fumar","no smoking"]]},
+   {q:["Escucha y toca","Listen and tap"], say:"abuelo", po:[["👴","abuelo","grandfather"],["👨","padre","father"],["👩","madre","mother"]]},
+   {q:["Hace mucho frío. ¿Qué te pones?","It's very cold. What do you put on?"], po:[["🧣","bufanda","scarf"],["👡","sandalias","sandals"],["🩳","pantalón corto","shorts"]]},
+   {q:["¿Qué te pones en la cabeza?","What do you put on your head?"], po:[["👒","sombrero","hat"],["👡","sandalias","sandals"],["👕","camiseta","T-shirt"]]},
+   {q:["¿Qué comida está muy fría?","Which food is very cold?"], po:[["🍦","helado","ice cream"],["🥖","pan","bread"],["🍟","papas fritas","chips"]]},
+   {q:["¿Qué no es ropa?","Which one is not clothing?"], po:[["🍚","arroz","rice"],["👒","sombrero","hat"],["🧣","bufanda","scarf"]]},
+   {q:["Es muy tarde. Dices…","It's very late. You say…"], pic:"😴", o:[["Tengo sueño.","I'm sleepy."],["Tengo fiebre.","I have a temperature."],["Mucho gusto.","Nice to meet you."]]},
+   {q:["¿Qué dice este cartel?","What does this sign say?"], pic:"🚭", o:[["No fumar","No smoking"],["No comer","No eating"],["No correr","No running"]]},
+   {q:["Antes de comer, me lavo las…","Before eating, I wash my…"], pic:"🧼✋", o:[["manos","hands"],["pastillas","pills"],["sandalias","sandals"]]}
+  ],
+  practice:[["Di tres cosas que llevas hoy y su color: «Mi camiseta es azul».","Say three things you are wearing today and their colour: «My T-shirt is blue»."],["Pregunta a un compañero qué le gusta comer.","Ask a classmate what they like to eat."]],
+  trace:[["😀","feliz"],["👒","sombrero"],["🍦","helado"]]
+},
+{ id:"ehr2", c:"esp", b:"HR", ic:"🚦", t:["La calle, la clase y la naturaleza","The street, the classroom and nature"],
+  goal:["Repasar las palabras de la ciudad, la clase y la naturaleza, y aprender otras nuevas.","Review the words for the city, the classroom and nature, and learn new ones."],
+  learn:[
+   {h:["En la calle","In the street"], pics:[["🚌","guagua","bus"],["🚗","coche","car"],["🏙️","ciudad","city"],["🏪","tienda","shop"],["🚦","semáforo","traffic light"],["🅿️","aparcamiento","car park"],["🚧","obras","roadworks"],["🚛","camión","lorry"]],
+     lines:[["El semáforo está en rojo.","The traffic light is red."],["Hay obras en mi calle.","There are roadworks in my street."]]},
+   {h:["En clase","In class"], pics:[["📚","libro","book"],["✂️","tijeras","scissors"],["👩‍🎓","estudiante","student"],["📞","teléfono","phone"],["🖊️","bolígrafo","pen"],["✍️","escribir","to write"],["🎧","auriculares","headphones"],["🤫","silencio","silence"]],
+     lines:[["¿Me dejas un bolígrafo, por favor?","Can I borrow a pen, please?"],["Escribo mi nombre en el libro.","I write my name in the book."]]},
+   {h:["Los animales y la naturaleza","Animals and nature"], pics:[["☀️","sol","sun"],["🌧️","lluvia","rain"],["🌊","mar","sea"],["🌸","flor","flower"],["🐕","perro","dog"],["🐈","gato","cat"],["🐎","caballo","horse"],["🐄","vaca","cow"]],
+     lines:[["Tengo un perro y un gato.","I have a dog and a cat."],["Hoy hace sol en la playa.","It's sunny at the beach today."]]},
+   {h:["Cosas que haces cada día","Things you do every day"], pics:[["🚪","puerta","door"],["🔑","llave","key"],["💧","agua","water"],["📸","foto","photo"],["🔑🚪","abrir","to open"],["🔒🚪","cerrar","to close"],["👀","mirar","to look"],["⏳","esperar","to wait"]],
+     lines:[["Abro la puerta con la llave.","I open the door with the key."],["Espero la guagua en la parada.","I wait for the bus at the stop."]]}
+  ],
+  quiz:[
+   {q:["Escucha y toca","Listen and tap"], say:"semáforo", po:[["🚦","semáforo","traffic light"],["🅿️","aparcamiento","car park"],["🚧","obras","roadworks"]]},
+   {q:["Escucha y toca","Listen and tap"], say:"bolígrafo", po:[["🖊️","bolígrafo","pen"],["✂️","tijeras","scissors"],["📚","libro","book"]]},
+   {q:["Escucha y toca","Listen and tap"], say:"cerrar", po:[["🔒🚪","cerrar","to close"],["👀","mirar","to look"],["⏳","esperar","to wait"]]},
+   {q:["Escucha y toca","Listen and tap"], say:"caballo", po:[["🐎","caballo","horse"],["🐄","vaca","cow"],["🐕","perro","dog"]]},
+   {q:["Escucha y toca","Listen and tap"], say:"camión", po:[["🚛","camión","lorry"],["🚗","coche","car"],["🚌","guagua","bus"]]},
+   {q:["¿Qué animal da leche?","Which animal gives milk?"], po:[["🐄","vaca","cow"],["🐕","perro","dog"],["🐈","gato","cat"]]},
+   {q:["¿Dónde dejas el coche?","Where do you leave the car?"], po:[["🅿️","aparcamiento","car park"],["🚦","semáforo","traffic light"],["🏪","tienda","shop"]]},
+   {q:["¿Qué usas para oír música?","What do you use to listen to music?"], po:[["🎧","auriculares","headphones"],["✂️","tijeras","scissors"],["🖊️","bolígrafo","pen"]]},
+   {q:["¿Qué no es un animal?","Which one is not an animal?"], po:[["🌸","flor","flower"],["🐈","gato","cat"],["🐎","caballo","horse"]]},
+   {q:["¿Qué pide este dibujo?","What does this picture ask for?"], pic:"🤫", o:[["silencio","silence"],["agua","water"],["ayuda","help"]]},
+   {q:["El semáforo está en rojo. Tienes que…","The traffic light is red. You have to…"], pic:"🚦", o:[["esperar","wait"],["correr","run"],["escribir","write"]]},
+   {q:["Con la llave puedes…","With the key you can…"], pic:"🔑", o:[["abrir la puerta","open the door"],["escribir tu nombre","write your name"],["mirar una foto","look at a photo"]]}
+  ],
+  practice:[["En la calle, busca cinco cosas de esta lección y di su nombre en español.","In the street, find five things from this lesson and say their names in Spanish."],["Pide algo a un compañero: «¿Me dejas un bolígrafo?».","Ask a classmate for something: «Can I borrow a pen?»."]],
+  trace:[["🐈","gato"],["🐕","perro"],["🔑🚪","abrir"]]
+},
 /* === A1 · SITUACIONES DE CADA DÍA === */
 { id:"a1s1", c:"esp", b:"A1", ic:"🏛️", t:["En la oficina: tus datos","At the office: your details"],
   goal:["Dar tus datos en una oficina: nombre, apellido, dirección y teléfono.","Give your details at an office: name, surname, address and phone number."],

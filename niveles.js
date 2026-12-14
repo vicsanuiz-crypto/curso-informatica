@@ -8,7 +8,7 @@ const NIVELES = {
     { k: 3, t: ["Nivel 3", "Level 3"], blocks: ["N3"] }
   ] },
   esp: { campo: "nivelEsp", def: "INI", lista: [
-    { k: "INI", t: ["Inicial", "Beginner"], blocks: ["L", "H"] },
+    { k: "INI", t: ["Inicial", "Beginner"], blocks: ["L", "H", "HR"] },
     { k: "A1", t: ["A1", "A1"], blocks: ["A1", "A1R"] },
     { k: "A2", t: ["A2", "A2"], blocks: ["A2", "A2R", "D2"] },
     { k: "CCSE", t: ["CCSE", "CCSE"], blocks: ["CC", "CS"] }
