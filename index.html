@@ -248,7 +248,7 @@ body.dev-android .dev-only.android, body.dev-iphone .dev-only.iphone{display:blo
 .f-id p{white-space:nowrap;margin-bottom:6px}
 .f-match{width:100%;border-collapse:collapse}
 .f-match td{padding:4px 6px;vertical-align:top;width:50%}
-.f-q{margin-bottom:8px;break-inside:avoid}
+.f-q{margin-bottom:8px;break-inside:avoid}.f-lc{break-inside:avoid}.ficha h3{break-inside:avoid;break-after:avoid}.ficha p{break-inside:avoid}
 .f-q p{margin-bottom:2px}
 .f-opt{display:block;padding-left:18px}
 .f-tbl{width:100%;border-collapse:collapse}
@@ -1764,7 +1764,7 @@ function fichaESP(u){
     const ask = q.say ? ["👂 Escucha a tu docente y marca.","Listen to your teacher and tick."] : q.q;
     h += `<div class="f-q"><p><b>${qi+1}.</b> ${ask[0]}${en(ask[1])}${q.pic ? ` <span class="f-em">${q.pic}</span>` : ""}</p>${q.txt ? `<p class="f-txt">${q.txt}</p>` : ""}${opts.map(([o])=>`<span class="f-opt"><span class="box">☐</span> ${isPic ? `<span class="f-em-s">${o[0]}</span> ${o[1]}` : o[0]}</span>`).join("")}</div>`; });
   const ln = espLines(u);
-  if (ln.length) h += `<h3>${n}. Lee y copia la frase.${en("Read and copy the sentence.")}</h3>${ln.map(x=>`<p class="f-model">${x[0]}${en(x[1])}</p><div class="f-copy"></div>`).join("")}`;
+  if (ln.length) h += `<h3>${n}. Lee y copia la frase.${en("Read and copy the sentence.")}</h3>${ln.map(x=>`<div class="f-lc"><p class="f-model">${x[0]}${en(x[1])}</p><div class="f-copy"></div></div>`).join("")}`;
   else h += `<h3>${n}. Escribe tu nombre.${en("Write your name.")}</h3><div class="f-copy"></div><div class="f-copy"></div>`;
   return h + `</section>`;
 }

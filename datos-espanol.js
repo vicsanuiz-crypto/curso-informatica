@@ -1432,7 +1432,7 @@ const ES_UNITS = [
 { id:"a2r1", c:"esp", b:"A2R", ic:"💬", t:["Personas, vida y sentimientos","People, life and feelings"],
   goal:["Repasar y ampliar las palabras para hablar de tu vida, del carácter, de los sentimientos y del cuerpo.","Review and expand the words for talking about your life, character, feelings and the body."],
   learn:[
-   {h:["Etapas de la vida","Stages of life"], pics:[["👶🎂","nací en 1990","I was born in 1990"],["🧒🏘️","crecí en un pueblo","I grew up in a village"],["👵👴","los abuelos","the grandparents"],["📦🏠","me mudé","I moved house"],["🤰","embarazada","pregnant"],["👶🏼👶🏽","los gemelos","the twins"],["👰👵","la suegra","the mother-in-law"]],
+   {h:["Etapas de la vida","Stages of life"], pics:[["👶🎂","nací en 1990","I was born in 1990"],["🧒🏘️","crecí en un pueblo","I grew up in a village"],["👵👴","los abuelos","the grandparents"],["📦🏠","me mudé","I moved house"],["🤰","embarazada","pregnant"],["👶🍼👶","los gemelos","the twins"],["👰👵","la suegra","the mother-in-law"]],
      words:[["la infancia","childhood"],["viudo","widowed"]],
      lines:[["Mi hermana está embarazada: va a tener gemelos.","My sister is pregnant: she's going to have twins."],["Mi suegro es viudo y vive con nosotros.","My father-in-law is widowed and lives with us."]]},
    {h:["¿Cómo es tu carácter?","What are you like?"], pics:[["😂","divertido","funny"],["😐","serio","serious"],["🙈","tímido","shy"],["😌","tranquilo","calm"],["💪💼","trabajador","hard-working"],["🧠💡","inteligente","clever"],["🎁😊","generoso","generous"]],
@@ -1448,7 +1448,7 @@ const ES_UNITS = [
      lines:[["Anoche quedé con una amiga y jugamos a juegos de mesa.","Last night I met up with a friend and we played board games."],["La semana pasada dormí la siesta todos los días.","Last week I had a nap every day."]]}
   ],
   quiz:[
-   {q:["Escucha y toca","Listen and tap"], say:"embarazada", po:[["🤰","embarazada","pregnant"],["👶🏼👶🏽","los gemelos","the twins"],["👰👵","la suegra","the mother-in-law"]]},
+   {q:["Escucha y toca","Listen and tap"], say:"embarazada", po:[["🤰","embarazada","pregnant"],["👶🍼👶","los gemelos","the twins"],["👰👵","la suegra","the mother-in-law"]]},
    {q:["Escucha y toca","Listen and tap"], say:"tímido", po:[["🙈","tímido","shy"],["😂","divertido","funny"],["😐","serio","serious"]]},
    {q:["Escucha y toca","Listen and tap"], say:"preocupado", po:[["😟","preocupado","worried"],["😲","sorprendido","surprised"],["😍","enamorado","in love"]]},
    {q:["Escucha y toca","Listen and tap"], say:"oír", po:[["👂🎶","oír","to hear"],["🌹👃","oler","to smell"],["👃🌬️","respirar","to breathe"]]},
@@ -1529,7 +1529,7 @@ const ES_UNITS = [
    {q:["Hombres y mujeres tienen los mismos derechos. Eso es…","Men and women have the same rights. That's…"], o:[["la igualdad","equality"],["la cola","the queue"],["la deuda","the debt"]]}
   ],
   practice:[["Haz tu presupuesto de un mes con datos inventados: cuánto ganas, cuánto gastas y en qué.","Make a one-month budget with made-up figures: how much you earn, how much you spend and on what."],["En pareja: cuenta un trámite que hiciste: qué papeles llevaste, cuánto esperaste y qué pasó (2 minutos).","In pairs: talk about some paperwork you did: what papers you took, how long you waited and what happened (2 minutes)."]],
-  trace:[["⌨️","el teclado"],["⚖️📖","la ley"],["🔨👨","el carpintero"]]
+  trace:[["⌨️","el teclado"],["🕊️","la paz"],["🔬","la ciencia"]]
 },
 { id:"a2r4", c:"esp", b:"A2R", ic:"🦎", t:["La isla, la ropa y las fiestas","The island, clothes and festivals"],
   goal:["Repasar y ampliar las palabras del tiempo, los animales, la ropa, las fiestas, la religión y el arte.","Review and expand the words for weather, animals, clothes, festivals, religion and art."],
