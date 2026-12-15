@@ -994,6 +994,16 @@ function save(){
 // FB_CFG y APPCHECK_KEY están en firebase-config.js
 const FB_URL = "https://www.gstatic.com/firebasejs/10.12.2/";
 let FB = null, CODE = null, LOCALP = null, pushT = null;
+// Borrado de resultados desde el panel: el docente escribe «reinicio» (un número) en el documento del alumno.
+// REINI es el último que conoce este aparato y BASE, lo que hay guardado en la nube según este aparato.
+let REINI = null, BASE = null;
+const progreso = () => JSON.parse(JSON.stringify({scores:S.scores, done:S.done, checks:S.checks}));
+const reinicioDe = d => typeof d.reinicio === "number" ? d.reinicio : null;
+// Lo de la nube y, encima, solo lo que cambió en este aparato desde «base»
+function mezcla(nube, local, base){ const r = {};
+  for (const x of ["scores","done","checks"]) { r[x] = Object.assign({}, nube[x]);
+    for (const [k, v] of Object.entries(local[x] || {})) if (JSON.stringify(v) !== JSON.stringify(((base || {})[x] || {})[k])) r[x][k] = v; }
+  return r; }
 let FBP = null;
 function fbInit(){
   if (FB) return Promise.resolve(FB);
@@ -1028,13 +1038,14 @@ async function cloudLogin(code, remember){
   const d = snap.data();
   if (!CODE) LOCALP = {done:S.done, checks:S.checks, scores:S.scores};
   CODE = code; S.done = limpiaMarcas(d.done); S.checks = limpiaMarcas(d.checks); S.scores = limpiaNotas(d.scores);
+  REINI = reinicioDe(d); BASE = progreso();
   NIVEL = {ia:nivelValido("ia", d.nivelIA), esp:nivelValido("esp", d.nivelEsp)};
   try { sessionStorage.setItem("cib-code", code); if (remember) localStorage.setItem("cib-code", code); } catch(e) {}
   accUI(); setSync("ok");
 }
 function cloudLogout(){
   if (LOCALP){ S.done = LOCALP.done; S.checks = LOCALP.checks; S.scores = LOCALP.scores; }
-  CODE = null; LOCALP = null; NIVEL = {ia:null, esp:null}; clearTimeout(pushT);
+  CODE = null; LOCALP = null; NIVEL = {ia:null, esp:null}; clearTimeout(pushT); REINI = null; BASE = null;
   try { sessionStorage.removeItem("cib-code"); localStorage.removeItem("cib-code"); } catch(e) {}
   accUI();
 }
@@ -1042,9 +1053,21 @@ function pushCloud(){
   clearTimeout(pushT); setSync("saving");
   pushT = setTimeout(async ()=>{
     const code = CODE; if (!code) return;
-    try { const {fs, db} = await fbInit();
-      await fs.updateDoc(fs.doc(db, "alumnos", code), {scores:S.scores, done:S.done, checks:S.checks, actualizado:fs.serverTimestamp()});
-      if (CODE === code) setSync("ok");
+    try { const {fs, db} = await fbInit(), ref = fs.doc(db, "alumnos", code);
+      // En una transacción: si el docente ha borrado resultados desde el panel (cambia «reinicio»),
+      // no se suben las notas viejas que este aparato tenía en memoria; solo lo hecho aquí después.
+      const g = await fs.runTransaction(db, async tx => {
+        const snap = await tx.get(ref); if (!snap.exists()) throw new Error("nf");
+        const d = snap.data(), r = reinicioDe(d), local = progreso();
+        const p = r === REINI ? local : mezcla({scores:limpiaNotas(d.scores), done:limpiaMarcas(d.done), checks:limpiaMarcas(d.checks)}, local, BASE);
+        tx.update(ref, {scores:p.scores, done:p.done, checks:p.checks, actualizado:fs.serverTimestamp()});
+        return {p, r, local};
+      });
+      if (CODE !== code) return;
+      if (g.r !== REINI){ // se queda lo guardado y lo que se haya hecho aquí mientras se guardaba
+        const m = mezcla(g.p, progreso(), g.local); S.scores = m.scores; S.done = m.done; S.checks = m.checks; REINI = g.r; }
+      BASE = JSON.parse(JSON.stringify(g.p));
+      setSync("ok");
     } catch(e) { if (CODE === code) setSync("err"); }
   }, 700);
 }
