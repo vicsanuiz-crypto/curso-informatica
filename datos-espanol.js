@@ -1464,7 +1464,7 @@ const ES_UNITS = [
      ["Moussa","¿Y ahora? ¿Todavía vas?","And now? Do you still go?"],
      ["Pino","Ahora voy menos. Antes salía toda la noche; ahora voy por la tarde con mis nietos.","Now I go less. Before I used to go out all night; now I go in the afternoon with my grandchildren."],
      ["Moussa","En mi país también teníamos fiestas con música y bailes.","In my country we also had festivals with music and dancing."],
-     ["Pino","¿Sí? ¿Y qué comíais?","Really? And what did you use to eat?"],
+     ["Pino","¿Sí? ¿Y qué comían?","Really? And what did you use to eat?"],
      ["Moussa","Comíamos arroz con pescado y bebíamos té muy dulce.","We used to eat rice with fish and drink very sweet tea."],
      ["Pino","Aquí en las fiestas comemos sancocho. ¿Lo probaste?","Here at festivals we eat sancocho. Did you try it?"],
      ["Moussa","Sí, ¡con mojo y gofio! Me encanta.","Yes, with mojo and gofio! I love it."],
@@ -1483,7 +1483,7 @@ const ES_UNITS = [
    {q:["Escucha y toca","Listen and tap"], say:"el disfraz", po:[["🎭👗","el disfraz","the costume"],["🎺🥁","la banda de música","the band"],["🍬","los dulces","the sweets"]]},
    {q:["La noche del 31 de diciembre es…","The night of 31 December is…"], o:[["Nochevieja","New Year's Eve"],["el Carnaval","the Carnival"],["la Bajada de la Rama","the Bajada de la Rama (branch festival)"]]}
   ],
-  practice:[["Escribe cómo era una fiesta de tu país: qué hacíais, qué comíais y qué ropa llevabais (60-70 palabras).","Write what a festival in your country was like: what you used to do, eat and wear (60-70 words)."],["En pareja: cuenta qué hacías antes los domingos y qué haces ahora (2 minutos).","In pairs: say what you used to do on Sundays and what you do now (2 minutes)."]],
+  practice:[["Escribe cómo era una fiesta de tu país: qué hacían, qué comían y qué ropa llevaban (60-70 palabras).","Write what a festival in your country was like: what you used to do, eat and wear (60-70 words)."],["En pareja: cuenta qué hacías antes los domingos y qué haces ahora (2 minutos).","In pairs: say what you used to do on Sundays and what you do now (2 minutes)."]],
   trace:[["🎭","el Carnaval"],["🌿","la Rama"],["🌾","el gofio"]]
 },
 { id:"a2s12", c:"esp", b:"A2", ic:"🎯", t:["Planes y futuro","Plans and the future"],
@@ -1747,7 +1747,7 @@ const ES_UNITS = [
       {q:"Anuncio 2. En el supermercado, esta semana…", o:["hay una oferta en las naranjas.","la fruta es gratis para todos.","solo venden fruta."],
        dlg:[["Locutor","¡Semana de la fruta en Supermercados Ejemplo! Si compras dos kilos de naranjas, el tercero es gratis. Y con la tarjeta del supermercado, tienes un diez por ciento de descuento en toda la fruta."]]},
       {q:"Anuncio 3. La fiesta del barrio…", o:["cambia de sitio este año.","es el domingo.","no tiene actividades para niños."],
-       dlg:[["Locutora","Este año la fiesta del barrio no es en la plaza, porque están arreglando el suelo. La verbena y los juegos para los niños son en el campo de fútbol. ¡Os esperamos el viernes desde las ocho!"]]},
+       dlg:[["Locutora","Este año la fiesta del barrio no es en la plaza, porque están arreglando el suelo. La verbena y los juegos para los niños son en el campo de fútbol. ¡Los esperamos el viernes desde las ocho!"]]},
       {q:"Anuncio 4. Los cursos de informática…", o:["empiezan en octubre.","son solo por la mañana.","solo se pueden pedir en octubre."],
        dlg:[["Locutor","Academia Ejemplo: cursos de informática para personas adultas. Grupos pequeños, de mañana o de tarde. Las clases empiezan en octubre, pero ya puedes apuntarte por teléfono. Llama al seis cero cero, cero cero cero, cero cero cero."]]},
       {q:"Anuncio 5. Mañana, en el norte de la isla…", o:["va a llover por la tarde.","va a hacer treinta grados.","no va a hacer viento."],
@@ -1756,7 +1756,7 @@ const ES_UNITS = [
        dlg:[["Locutor","Muebles Ejemplo cierra su tienda de Telde y abre una nueva, más grande, en Ingenio. Hasta final de mes, todos los muebles de la tienda de Telde están a mitad de precio."]]}]},
     {h:"Tarea 3", ins:"Vas a escuchar una conversación entre dos amigos, Yeray y Carmen. Puedes escucharla dos veces. ¿Cada frase habla de Yeray (A), de Carmen (B) o de ninguno de los dos (C)?",
      letras:[["A","Yeray"],["B","Carmen"],["C","Ninguno de los dos"]],
-     dlg:[["Yeray","¡Carmen! ¡Cuánto tiempo! ¿Qué tal estás?"],["Carmen","¡Hola, Yeray! Muy bien. Ahora vivo en Arucas, con mi pareja. Nos mudamos en enero."],["Yeray","¡Qué bien! Yo sigo en el mismo piso, pero ahora trabajo desde casa tres días a la semana."],["Carmen","¡Qué suerte! Yo tengo que coger dos guaguas para ir al trabajo. Por eso estoy sacando el carné de conducir."],["Yeray","Yo lo saqué el año pasado, pero no tengo coche. ¿Y tus clases de inglés?"],["Carmen","Las dejé, no tenía tiempo. ¿Y tú? ¿Sigues haciendo deporte?"],["Yeray","Sí, voy a nadar los lunes y los jueves. Y los domingos salgo a caminar por la montaña con mi hermano."],["Carmen","Pues un domingo voy con vosotros. Me encanta la montaña."],["Yeray","¡Claro! Te llamo esta semana."]],
+     dlg:[["Yeray","¡Carmen! ¡Cuánto tiempo! ¿Qué tal estás?"],["Carmen","¡Hola, Yeray! Muy bien. Ahora vivo en Arucas, con mi pareja. Nos mudamos en enero."],["Yeray","¡Qué bien! Yo sigo en el mismo piso, pero ahora trabajo desde casa tres días a la semana."],["Carmen","¡Qué suerte! Yo tengo que coger dos guaguas para ir al trabajo. Por eso estoy sacando el carné de conducir."],["Yeray","Yo lo saqué el año pasado, pero no tengo coche. ¿Y tus clases de inglés?"],["Carmen","Las dejé, no tenía tiempo. ¿Y tú? ¿Sigues haciendo deporte?"],["Yeray","Sí, voy a nadar los lunes y los jueves. Y los domingos salgo a caminar por la montaña con mi hermano."],["Carmen","Pues un domingo voy con ustedes. Me encanta la montaña."],["Yeray","¡Claro! Te llamo esta semana."]],
      items:[
       {q:"Se ha cambiado de casa.", ok:"B"},
       {q:"Trabaja algunos días en casa.", ok:"A"},
@@ -1837,7 +1837,7 @@ const ES_UNITS = [
     {h:"Tarea 1", pal:"60-70 palabras", lineas:10,
      ins:"La semana que viene no puedes ir a clase de español. Escribe un correo a tu profesora, Ana. En tu correo:\n– salúdala;\n– explica por qué no puedes ir;\n– pregunta qué tareas tienes que hacer;\n– di qué día vuelves a clase;\n– despídete."},
     {h:"Tarea 2", pal:"70-80 palabras", lineas:12,
-     ins:"Elige una opción.\nOPCIÓN 1. Escribe sobre una persona importante en tu vida: quién es, cómo es, qué hacíais juntos y por qué es importante para ti.\nOPCIÓN 2. Mira las imágenes y escribe qué le pasó a Fatou el lunes pasado: a qué hora se despertó, qué pasó, cómo llegó al trabajo y cómo terminó el día.",
+     ins:"Elige una opción.\nOPCIÓN 1. Escribe sobre una persona importante en tu vida: quién es, cómo es, qué hacían juntos y por qué es importante para ti.\nOPCIÓN 2. Mira las imágenes y escribe qué le pasó a Fatou el lunes pasado: a qué hora se despertó, qué pasó, cómo llegó al trabajo y cómo terminó el día.",
      lamina:"⏰ 🌧️ 🚌 🏃‍♀️ 😓 ☕", desc:"Opción 2: Fatou se despierta tarde, llueve, pierde la guagua, llega corriendo al trabajo, está muy cansada y al final toma un café con una compañera."}]},
   practice:[["Escribe la tarea 1 de la ficha: un correo de 60-70 palabras.","Write task 1 on the worksheet: an email of 60-70 words."],["Escribe la tarea 2 de la ficha: elige la opción 1 o la 2 (70-80 palabras).","Write task 2 on the worksheet: choose option 1 or 2 (70-80 words)."]]
 },
@@ -1888,8 +1888,8 @@ const ES_UNITS = [
      letras:[["A","Cambian el día de una reunión."],["B","Una persona va a llegar tarde."],["C","Ofrecen un descuento."],["D","Piden ayuda para cambiarse de casa."],["E","Piden llevar un documento."],["F","Han encontrado algo perdido."],["G","Invitan a una boda."],["H","Un médico da un resultado."],["I","Felicitan a alguien."],["J","Preguntan por una dirección."]],
      items:[
       {q:"Mensaje 1", ok:"E", dlg:[["Voz","Hola, Bilal. Soy Sergio, de la tienda de móviles. Para cambiar tu contrato tienes que traer el pasaporte; sin él no podemos hacerlo. Te esperamos mañana."]]},
-      {q:"Mensaje 2", ok:"B", dlg:[["Voz","Hola, Nadia, soy Rubén. Hay mucho tráfico en la autopista y voy a llegar unos veinte minutos tarde. Empezad sin mí."]]},
-      {q:"Mensaje 3", ok:"D", dlg:[["Voz","¡Hola! Soy Adama. El sábado me cambio de piso y necesito ayuda para bajar los muebles. ¿Puedes venir a las nueve? Después os invito a comer."]]},
+      {q:"Mensaje 2", ok:"B", dlg:[["Voz","Hola, Nadia, soy Rubén. Hay mucho tráfico en la autopista y voy a llegar unos veinte minutos tarde. Empiecen sin mí."]]},
+      {q:"Mensaje 3", ok:"D", dlg:[["Voz","¡Hola! Soy Adama. El sábado me cambio de piso y necesito ayuda para bajar los muebles. ¿Puedes venir a las nueve? Después los invito a comer."]]},
       {q:"Mensaje 4", ok:"F", dlg:[["Voz","Buenas tardes. Le llamamos de la piscina municipal. Hemos encontrado una mochila azul con su nombre. Puede venir a buscarla a la recepción."]]},
       {q:"Mensaje 5", ok:"C", dlg:[["Voz","Hola, te llamamos de Zapatería Ejemplo. Esta semana, por ser cliente, tienes un veinte por ciento menos en todos los zapatos."]]},
       {q:"Mensaje 6", ok:"A", dlg:[["Voz","Buenas tardes, familias. La reunión de madres y padres ya no es el martes: la cambiamos al jueves, a la misma hora. Gracias."]]},
@@ -1957,7 +1957,7 @@ const ES_UNITS = [
     {h:"Tarea 1", pal:"60-70 palabras", lineas:10,
      ins:"Vas a hacer una fiesta por tu cumpleaños. Escribe un correo a tu amigo Rubén. En tu correo:\n– salúdalo;\n– invítalo a la fiesta;\n– di el día, la hora y el lugar;\n– explica cómo llegar;\n– pídele que lleve algo;\n– despídete."},
     {h:"Tarea 2", pal:"70-80 palabras", lineas:12,
-     ins:"Elige una opción.\nOPCIÓN 1. Escribe cómo era tu casa en tu país: dónde estaba, cómo era, con quién vivías y qué hacíais allí.\nOPCIÓN 2. Mira las imágenes y escribe qué le pasó a Samuel el domingo en la playa: qué hizo, qué perdió, qué hizo después y cómo terminó el día.",
+     ins:"Elige una opción.\nOPCIÓN 1. Escribe cómo era tu casa en tu país: dónde estaba, cómo era, con quién vivías y qué hacían allí.\nOPCIÓN 2. Mira las imágenes y escribe qué le pasó a Samuel el domingo en la playa: qué hizo, qué perdió, qué hizo después y cómo terminó el día.",
      lamina:"🏖️ 📱 😟 👮 📞 😊", desc:"Opción 2: Samuel está en la playa, deja el móvil en la toalla, después no lo encuentra, habla con un policía, recibe una llamada y al final recupera el móvil."}]},
   practice:[["Escribe la tarea 1 de la ficha: un correo de 60-70 palabras.","Write task 1 on the worksheet: an email of 60-70 words."],["Escribe la tarea 2 de la ficha: elige la opción 1 o la 2 (70-80 palabras).","Write task 2 on the worksheet: choose option 1 or 2 (70-80 words)."]]
 },
