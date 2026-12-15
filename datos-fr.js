@@ -4742,6 +4742,7 @@ const FR = {
 /* Español interactivo · A2 */
 "A2 · Daily life situations": "A2 · Situations de la vie quotidienne",
 "DELE A2 · Mock exams": "DELE A2 · Examens blancs",
+"DELE B1 · Mock exams": "DELE B1 · Examens blancs",
 "What did you do at the weekend?": "Qu'est-ce que tu as fait le week-end ?",
 "Say what you did at the weekend.": "Raconter ce que tu as fait le week-end.",
 "The weekend": "Le week-end",
@@ -5820,6 +5821,13 @@ const FR = {
 /* Español interactivo · Simulacros DELE A2 */
 "Do the Reading test as in the DELE A2 exam.": "Faire l'épreuve de lecture comme à l'examen DELE A2.",
 "Do the Listening test as in the DELE A2 exam.": "Faire l'épreuve d'écoute comme à l'examen DELE A2.",
+"Do the Reading test as in the DELE B1 exam.": "Faire l'épreuve de lecture comme à l'examen DELE B1.",
+"Do the Listening test as in the DELE B1 exam.": "Faire l'épreuve d'écoute comme à l'examen DELE B1.",
+"Write task 1 on the worksheet: an email of 100-120 words.": "Écris la tâche 1 de la fiche : un e-mail de 100 à 120 mots.",
+"Write task 1 on the worksheet: a message of 100-120 words.": "Écris la tâche 1 de la fiche : un message de 100 à 120 mots.",
+"Write task 2 on the worksheet: choose option 1 or 2 (130-150 words).": "Écris la tâche 2 de la fiche : choisis l'option 1 ou 2 (130 à 150 mots).",
+"Prepare Speaking tasks 1 and 2 on the worksheet in 15 minutes.": "Prépare les tâches 1 et 2 d'oral de la fiche en 15 minutes.",
+"Do the four Speaking tasks with your teacher or a classmate (15 minutes).": "Fais les quatre tâches d'oral avec ton professeur ou avec un camarade (15 minutes).",
 "It is like the exam: the clock runs and, at 0, it is handed in automatically.": "C'est comme à l'examen : le chrono tourne et, à 0, l'épreuve est rendue automatiquement.",
 "During the test there is no translation and you are not told if you are right.": "Pendant l'épreuve, il n'y a pas de traduction et on ne te dit pas si tu as juste.",
 "You can go back and forth between tasks and change your answers.": "Tu peux avancer et revenir entre les tâches et changer tes réponses.",
