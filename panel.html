@@ -79,6 +79,14 @@ td input.apodo{width:120px;padding:4px 6px;border-width:1px}
 .tabs button[aria-selected="true"]{color:var(--accent);border-bottom-color:var(--accent)}
 td select.lvl{padding:3px 4px;border:1px solid var(--line);border-radius:6px;background:var(--surface-2)}
 th.u small{display:block;font-weight:400}
+th.sel,td.sel{width:30px;text-align:center;padding-left:2px;padding-right:2px}
+th.sel input,td.sel input{width:18px;height:18px;cursor:pointer}
+dialog{border:1px solid var(--line);border-radius:var(--r);background:var(--surface);color:var(--ink);max-width:520px;width:calc(100% - 32px);padding:18px}
+dialog::backdrop{background:rgba(0,0,0,.45)}
+dialog h2{font-size:1.1rem;margin-bottom:8px}
+.dlg-codes{font-family:var(--font-display);font-weight:700;letter-spacing:.04em;word-break:break-word}
+.dlg-opts{display:grid;gap:6px;margin:12px 0}
+.dlg-opts label{display:flex;gap:8px;align-items:center;border:1px solid var(--line);border-radius:8px;padding:8px 10px;background:var(--surface-2);cursor:pointer}
 @media (max-width:860px){ .wrap{grid-template-columns:1fr} }
 @media print{
   @page{size:A4;margin:10mm}
@@ -113,6 +121,7 @@ th.u small{display:block;font-weight:400}
   <main class="box" id="main"><p class="muted">Cree un grupo o elija uno de la lista.</p></main>
 </div>
 <div id="print-area"></div>
+<dialog id="reset-dlg" aria-labelledby="reset-h"></dialog>
 
 <script src="niveles.js"></script>
 <script src="datos-ia.js"></script>
@@ -144,6 +153,8 @@ const COLS = {
   ia: lvl => IAU.filter(u=>u.b==="N"+lvl).map((u,i)=>({id:u.id, lab:"S"+(i+1), t:`Nivel ${lvl} · ${u.t[0]}`}))
 };
 const CNAME = {inf:"Informática básica", ia:"La IA y Yo", lo:"LibreOffice", esp:"Español interactivo"};
+// Lecciones de cada curso (todas, de todos los niveles): sirven para borrar los resultados de un solo curso
+const IDS = {inf:COLS.inf.map(k=>k.id), ia:IAU.map(u=>u.id), lo:LOU.map(u=>u.id), esp:ESU.map(u=>u.id)};
 let curC = "inf";
 // Nivel de Español de un alumno (sin asignar = Inicial) y las lecciones de un nivel
 const espLvl = s => nivelValido("esp", s && s.nivelEsp) || NIVELES.esp.def;
@@ -166,6 +177,8 @@ const esApto = n => aciertos(n) >= CCSE_FMT.apto;
 const ccls = (k, n) => !k.ccse ? gcls(n) : esApto(n) ? "hi" : aciertos(n) >= CCSE_FMT.apto - 3 ? "md" : "lo";
 
 let groups = [], cur = null, students = [], unsubG = null, unsubS = null;
+// Códigos marcados con su casilla (se conservan al redibujar) y aviso que se mantiene en pantalla
+let sel = new Set(), flash = null;
 
 /* ---- Acceso ---- */
 $("#login").onclick = async ()=>{
@@ -204,11 +217,12 @@ $("#new-group").onsubmit = async e=>{
   $("#ng-name").value = ""; selectGroup(r.id);
 };
 function selectGroup(id){
-  cur = id; renderGroups();
+  cur = id; renderGroups(); sel = new Set(); flash = null;
   if (unsubS) unsubS();
   $("#main").innerHTML = `<p class="muted">Cargando…</p>`;
   unsubS = onSnapshot(query(collection(db, "alumnos"), where("grupo", "==", id)), snap=>{
     students = snap.docs.map(d=>({code:d.id, ...d.data()})).sort((a,b)=>(a.creadoMs||0)-(b.creadoMs||0) || a.code.localeCompare(b.code));
+    sel = new Set([...sel].filter(c=>students.some(s=>s.code===c)));
     renderMain();
   });
 }
@@ -237,8 +251,8 @@ function renderMain(){
     const cells = cols.map(k=>{ const v = sc[k.id]; return `<td class="u">${v ? `<span class="g ${ccls(k, v.best)}" title="${esc(k.t)}: mejor ${cellVal(k, v.best)}${k.dele ? " / 25 puntos DELE" : k.ccse ? " / 25 aciertos" + (esApto(v.best) ? " · Apto" : " · No apto todavía") : ""} · última ${cellVal(k, v.nota)}">${cellVal(k, v.best)}</span>` : `<span class="muted" title="${esc(k.t)}">·</span>`}</td>`; }).join("");
     const lvl = c==="esp" ? `<td><select class="lvl" data-lvl="${esc(s.code)}" data-campo="nivelEsp" title="Nivel de Español">${[["","Sin asignar (Inicial)"], ...NIVELES.esp.lista.map(l=>[l.k, l.t[0]])].map(([v,t])=>`<option value="${v}" ${(nivelValido("esp", s.nivelEsp) || "")===v?"selected":""}>${t}</option>`).join("")}</select></td>`
       : c==="ia" ? `<td><select class="lvl" data-lvl="${esc(s.code)}" data-campo="nivelIA" title="Nivel de La IA y Yo">${[0,1,2,3].map(l=>`<option value="${l}" ${(s.nivelIA||0)===l?"selected":""}>${l ? "Nivel "+l : "Sin asignar (N"+iaLevel(s)+")"}</option>`).join("")}</select></td>` : "";
-    return `<tr><td class="code">${esc(s.code)}</td><td><input class="apodo" data-apodo="${esc(s.code)}" value="${esc(s.apodo)}" placeholder="iniciales" maxlength="20"></td>${lvl}<td>${x.n}/${x.total}</td><td>${x.media!=null ? `<span class="g ${gcls(x.media)}">${fmt(x.media)}</span>` : "—"}</td>${cells}${lv ? `<td class="small muted">${x.otros || "—"}</td>` : ""}<td class="small muted">${x.last}</td><td><button class="del" data-del="${esc(s.code)}" title="Borrar este código">✕</button></td></tr>`; };
-  const table = (idx, head, k) => `<div class="tbl-wrap"><table${k ? ` data-nivel="${k}"` : ""}><thead><tr><th>Código</th><th>Apodo</th>${lv?"<th>Nivel</th>":""}<th>Cuestionarios</th><th>Media</th>${head}${lv?"<th>Otros niveles</th>":""}<th>Última vez</th><th></th></tr></thead><tbody>${idx.map(row).join("")}</tbody></table></div>`;
+    return `<tr><td class="sel"><input type="checkbox" class="sel" data-sel="${esc(s.code)}" ${sel.has(s.code)?"checked":""} aria-label="Marcar ${esc(s.code)}"></td><td class="code">${esc(s.code)}</td><td><input class="apodo" data-apodo="${esc(s.code)}" value="${esc(s.apodo)}" placeholder="iniciales" maxlength="20"></td>${lvl}<td>${x.n}/${x.total}</td><td>${x.media!=null ? `<span class="g ${gcls(x.media)}">${fmt(x.media)}</span>` : "—"}</td>${cells}${lv ? `<td class="small muted">${x.otros || "—"}</td>` : ""}<td class="small muted">${x.last}</td><td><button class="del" data-del="${esc(s.code)}" title="Borrar este código">✕</button></td></tr>`; };
+  const table = (idx, head, k) => `<div class="tbl-wrap"><table${k ? ` data-nivel="${k}"` : ""}><thead><tr><th class="sel"><input type="checkbox" class="sel-all" ${idx.every(i=>sel.has(students[i].code))?"checked":""} aria-label="Marcar a todo el alumnado de esta tabla" title="Marcar toda la tabla"></th><th>Código</th><th>Apodo</th>${lv?"<th>Nivel</th>":""}<th>Cuestionarios</th><th>Media</th>${head}${lv?"<th>Otros niveles</th>":""}<th>Última vez</th><th></th></tr></thead><tbody>${idx.map(row).join("")}</tbody></table></div>`;
   const all = students.map((s,i)=>i);
   // En Español, una tabla por nivel: cada alumno sale en la de su nivel, con las lecciones de ese nivel
   const tables = c==="esp" ? NIVELES.esp.lista.map(l=>{ const idx = all.filter(i=>espLvl(students[i])===l.k);
@@ -251,14 +265,52 @@ function renderMain(){
         <form class="row" id="add-form"><label for="add-n" class="small">Añadir alumnos:</label><input type="number" id="add-n" min="1" max="40" value="${students.length ? 1 : 12}" style="width:70px"><button class="btn" type="submit">Crear códigos</button></form>
         <button class="btn ghost" id="print" ${students.length?"":"disabled"}>🖨 Imprimir tarjetas</button>
         <button class="btn ghost" id="csv" ${students.length?"":"disabled"}>⬇ Excel (CSV)</button>
+        <button class="btn danger" id="reset" ${sel.size?"":"disabled"} title="Borra las notas de los códigos marcados; el código se queda">${resetLabel()}</button>
         <button class="btn danger" id="del-group">Borrar grupo</button>
       </div></div>
     <div class="tabs" role="tablist">${tabs}</div>
     <div class="stats"><div class="stat"><b>${students.length}</b>alumnos</div><div class="stat"><b>${st.filter(x=>x.n>0).length}</b>han hecho algún cuestionario de ${CNAME[c]}</div><div class="stat"><b>${avg!=null?fmt(avg):"—"}</b>nota media en ${CNAME[c]}</div></div>
     ${students.length ? `${tables}
     <p class="small muted" style="margin-top:8px">${c==="ia" ? "Elija el nivel de cada alumno: el curso le abrirá ese nivel. Las columnas S1–S12 son las sesiones de su nivel; «Otros niveles» cuenta las sesiones con nota en los demás. " : c==="lo" ? "W1–W12 son las unidades de Writer y C1–C12 las de Calc. " : c==="esp" ? "Elija el nivel de cada alumno: el curso le abrirá ese nivel y aquí pasará a la tabla de ese nivel. Inicial: L1–L16 (leer y escribir), H1–H8 (hablar y entender) y R1–R2 (repasos de vocabulario). A1: A1·1–A1·12 y R1–R4 (repasos de vocabulario del nivel). A2: A2·1–A2·12, R1–R4 (repasos) y los simulacros del DELE (S1 L = Leer, S1 E = Escuchar), que muestran los puntos sobre 25. CCSE: CC·1–CC·12 (lecciones) y los simulacros S1–S3, que muestran los aciertos sobre 25: verde = Apto (15 aciertos o más), amarillo = cerca (12-14), rojo = menos de 12. B1: B1·1–B1·16 (talleres del DELE B1: 1–5, Leer; 6–10, Escuchar; 11–12, Escribir; 13–16, Hablar; en los dos últimos grupos la nota es la de las preguntas) y S1 L–S2 E (simulacros del DELE B1, en puntos sobre 25). «Cuestionarios» y «Media» cuentan su nivel; «Otros niveles», las lecciones con nota en los demás. " : ""}Cada casilla muestra la mejor nota. Pase el ratón por encima para ver el título y la última nota. Se actualiza sola mientras el alumnado trabaja.</p>` : `<p class="muted">Este grupo aún no tiene códigos. Escriba cuántos alumnos tiene y pulse «Crear códigos».</p>`}
-    <p class="msg" id="main-msg" hidden></p>`;
+    <p class="msg ${flash ? flash.cls : ""}" id="main-msg" ${flash ? "" : "hidden"}>${flash ? esc(flash.t) : ""}</p>`;
 }
+const resetLabel = ()=> "Borrar resultados" + (sel.size ? ` (${sel.size})` : "");
+// Al marcar o desmarcar: el botón y las casillas de cabecera, sin redibujar la tabla
+function updSel(){
+  const b = $("#reset"); if (b){ b.disabled = !sel.size; b.textContent = resetLabel(); }
+  document.querySelectorAll("#main table").forEach(t=>{ const all = t.querySelector("input.sel-all"), cs = [...t.querySelectorAll("input.sel")];
+    if (all) all.checked = cs.length > 0 && cs.every(c=>c.checked); });
+}
+/* ---- Borrar resultados: notas, lecciones terminadas y casillas de práctica; el código, el apodo y el nivel se quedan ---- */
+function openReset(){
+  const codes = students.map(s=>s.code).filter(c=>sel.has(c)); if (!codes.length) return;
+  const d = $("#reset-dlg");
+  d.innerHTML = `<h2 id="reset-h">Borrar resultados</h2>
+    <p>${codes.length===1 ? "Código" : codes.length + " códigos"}: <span class="dlg-codes">${codes.map(esc).join(", ")}</span></p>
+    <div class="dlg-opts" role="radiogroup" aria-label="Qué resultados se borran">
+      <label><input type="radio" name="alcance" value="curso" checked> Solo ${esc(CNAME[curC])}</label>
+      <label><input type="radio" name="alcance" value="todos"> Todos los cursos</label>
+    </div>
+    <p class="small muted">Se borran las notas, las lecciones terminadas y las casillas de práctica. El código, el apodo y el nivel se quedan. No se puede deshacer.</p>
+    <div class="row" style="justify-content:flex-end;margin-top:14px"><button class="btn ghost" type="button" id="reset-cancel">Cancelar</button><button class="btn danger" type="button" id="reset-ok">Borrar</button></div>`;
+  d.showModal();
+}
+$("#reset-dlg").addEventListener("click", async e=>{
+  const d = $("#reset-dlg");
+  if (e.target.closest("#reset-cancel")) return d.close();
+  if (!e.target.closest("#reset-ok")) return;
+  const todos = d.querySelector('input[name="alcance"]:checked').value === "todos", c = curC, ids = new Set(IDS[c]);
+  const fuera = (o, f) => Object.fromEntries(Object.entries(o || {}).filter(([k])=>!f(k)));
+  const deCurso = k => ids.has(k), casillaDe = k => ids.has(k.replace(/-\d+$/, ""));
+  const lista = students.filter(s=>sel.has(s.code)), b = writeBatch(db), r = Date.now();
+  // «reinicio» avisa al curso de que se han borrado resultados (ver pushCloud en index.html)
+  lista.forEach(s=>b.update(doc(db, "alumnos", s.code), todos ? {scores:{}, done:{}, checks:{}, reinicio:r}
+    : {scores:fuera(s.scores, deCurso), done:fuera(s.done, deCurso), checks:fuera(s.checks, casillaDe), reinicio:r}));
+  d.close();
+  try { await b.commit(); sel = new Set();
+    flash = {cls:"ok", t:`Resultados borrados: ${lista.length} ${lista.length===1 ? "código" : "códigos"} · ${todos ? "todos los cursos" : CNAME[c]}.`}; renderMain(); }
+  catch(err){ showMsg("No se borraron los resultados: " + (err.code || err.message), "bad"); }
+});
 $("#main").addEventListener("submit", async e=>{
   if (e.target.id !== "add-form") return; e.preventDefault();
   const n = Math.max(1, Math.min(40, +$("#add-n").value || 0)), btn = e.target.querySelector("button"); btn.disabled = true;
@@ -266,6 +318,10 @@ $("#main").addEventListener("submit", async e=>{
   btn.disabled = false;
 });
 $("#main").addEventListener("change", e=>{
+  const sa = e.target.closest("input.sel-all");
+  if (sa){ sa.closest("table").querySelectorAll("input.sel").forEach(c=>{ c.checked = sa.checked; sa.checked ? sel.add(c.dataset.sel) : sel.delete(c.dataset.sel); }); updSel(); return; }
+  const sc = e.target.closest("input.sel");
+  if (sc){ sc.checked ? sel.add(sc.dataset.sel) : sel.delete(sc.dataset.sel); updSel(); return; }
   const l = e.target.closest("[data-lvl]");
   if (l){ const campo = l.dataset.campo || "nivelIA", v = campo==="nivelIA" ? (+l.value || null) : (l.value || null);
     updateDoc(doc(db, "alumnos", l.dataset.lvl), {[campo]: v}).catch(err=>showMsg("No se guardó el nivel: " + err.code, "bad")); return; }
@@ -278,13 +334,14 @@ $("#main").addEventListener("click", async e=>{
   const tb = e.target.closest("[data-tab]"); if (tb){ curC = tb.dataset.tab; renderMain(); return; }
   if (e.target.closest("#print")) return printCards();
   if (e.target.closest("#csv")) return downloadCSV();
+  if (e.target.closest("#reset")) return openReset();
   if (e.target.closest("#del-group")){
     const g = groups.find(x=>x.id===cur);
     if (!confirm(`¿Borrar el grupo «${g.nombre}» con sus ${students.length} códigos y todas sus notas? No se puede deshacer.`)) return;
     const b = writeBatch(db); students.forEach(s=>b.delete(doc(db, "alumnos", s.code))); b.delete(doc(db, "grupos", cur)); await b.commit();
   }
 });
-function showMsg(t, cls){ const m = $("#main-msg"); if (!m) return; m.hidden = false; m.className = "msg " + cls; m.textContent = t; }
+function showMsg(t, cls){ flash = {t, cls}; const m = $("#main-msg"); if (!m) return; m.hidden = false; m.className = "msg " + cls; m.textContent = t; }
 
 /* ---- Códigos: 2 sílabas + 4 cifras, p. ej. MOLA-4821 ---- */
 const CONS = "BCDFGLMNPRSTV", VOW = "AEIOU", BAD = ["PUTA","PITO","CACA","PEDO","CULO","MEAR","MOCO","POLA","TETA","CAGA","MAMA","PAPA","NAZI"];
